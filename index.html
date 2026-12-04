@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clicou Web · Criação de sites para pequenos negócios</title>
+<meta name="description" content="Clicou Web — criação de sites profissionais e atendente de IA no WhatsApp para pequenos negócios. 100% online, atendemos todo o Brasil. Veja nossos trabalhos.">
+<meta property="og:title" content="Clicou Web · Sites que fazem seu negócio ser levado a sério">
+<meta property="og:description" content="Sites profissionais + atendente de IA no WhatsApp. Veja o portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14; --bg2:#121725; --card:#141a28;
+    --ink:#eef2fb; --muted:#9aa6bf; --line:rgba(255,255,255,.10);
+    --a1:#5b8cff; --a2:#9b6cff; --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .pad{padding:70px 0}
+  .grad{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1rem;padding:14px 24px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 30px rgba(91,140,255,.3);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(123,108,255,.42)}
+  .btn:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+  .btn svg{width:19px;height:19px}
+  .btn-o{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn-o:hover{border-color:var(--a1)}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:700;font-size:1.2rem}
+  .brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-size:1rem}
+  .nav .btn{padding:10px 18px;font-size:.92rem}
+
+  .hero{position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 0%,rgba(123,108,255,.22),rgba(123,108,255,0) 70%)}
+  .hero .wrap{position:relative;text-align:center;padding:84px 22px 70px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);padding:7px 15px;border-radius:999px;font-size:.86rem;color:var(--muted);font-weight:500}
+  .pill .dt{width:7px;height:7px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71}
+  .hero h1{font-size:clamp(2.3rem,6.5vw,4rem);font-weight:700;margin:22px auto 0;max-width:16ch}
+  .hero p{color:var(--muted);font-size:1.16rem;max-width:52ch;margin:20px auto 30px}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-size:.9rem}
+  .stats b{display:block;font-family:'Space Grotesk';font-size:1.5rem;color:var(--ink)}
+
+  .shead{text-align:center;max-width:46ch;margin:0 auto}
+  .shead .eye{color:var(--a1);font-weight:600;font-size:.92rem;letter-spacing:.02em}
+  .shead h2{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:700;margin-top:8px}
+  .shead p{color:var(--muted);margin-top:12px}
+
+  .grid{margin-top:42px;display:grid;gap:22px}
+  @media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .work:hover{transform:translateY(-4px);border-color:rgba(123,108,255,.5)}
+  .frame{background:#0a0d14;padding:12px 12px 0}
+  .bar{display:flex;align-items:center;gap:6px;padding-bottom:10px}
+  .bar i{width:10px;height:10px;border-radius:50%;background:#2a3346}
+  .bar .url{margin-left:8px;flex:1;background:#0f1420;border:1px solid var(--line);border-radius:7px;font-size:.68rem;color:var(--muted);padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .shot{aspect-ratio:16/10;display:grid;place-items:center;position:relative;border-radius:10px 10px 0 0;overflow:hidden}
+  .shot .big{font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:#fff;text-align:center;padding:0 14px;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.25))}
+  .s-fire{background:radial-gradient(120% 120% at 50% 0%,#ff7a2f,#b2160f)}
+  .s-igr{background:radial-gradient(120% 120% at 50% 0%,#3a4a63,#161d2b)}
+  .s-iran{background:radial-gradient(120% 120% at 50% 0%,#7b4bd6,#2a1b4d)}
+  .work .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .work .cat{color:var(--a1);font-size:.78rem;font-weight:600}
+  .work h3{font-size:1.2rem;font-weight:700}
+  .work p{color:var(--muted);font-size:.92rem;flex:1}
+  .work .go{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:.9rem;margin-top:6px}
+  .work .go:hover{color:var(--a1)}
+
+  .serv{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .serv-grid{margin-top:40px;display:grid;gap:20px}
+  @media(min-width:760px){.serv-grid{grid-template-columns:repeat(3,1fr)}}
+  .sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .sv .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(91,140,255,.2),rgba(123,108,255,.2));border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem}
+  .sv h3{font-size:1.15rem;font-weight:700;margin:14px 0 6px}
+  .sv p{color:var(--muted);font-size:.93rem}
+
+  .cta{text-align:center;padding:84px 0;background:radial-gradient(70% 120% at 50% 0%,rgba(123,108,255,.18),rgba(123,108,255,0) 60%)}
+  .cta h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:700}
+  .cta p{color:var(--muted);margin:16px auto 28px;max-width:44ch;font-size:1.1rem}
+
+  footer{border-top:1px solid var(--line);padding:34px 0}
+  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem}
+  .foot a:hover{color:var(--a1)}
+  .foot .r{display:flex;gap:18px;align-items:center}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">⚡</span> Clicou<span class="grad">Web</span></div>
+    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+      Fale conosco
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dt"></span> Atendemos todo o Brasil · 100% online</span>
+    <h1>Sites que fazem seu negócio <span class="grad">ser levado a sério</span></h1>
+    <p>Criação de sites profissionais e atendente de IA no WhatsApp para pequenos negócios. Rápido, bonito e pronto pra vender.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+        Quero meu site
+      </a>
+      <a class="btn btn-o" href="#trabalhos">Ver trabalhos</a>
+    </div>
+    <div class="stats">
+      <span><b>Sites no ar</b>projetos reais entregues</span>
+      <span><b>IA 24h</b>atendente no WhatsApp</span>
+      <span><b>Brasil todo</b>atendimento online</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="trabalhos">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eye">PORTFÓLIO</div>
+      <h2>Alguns trabalhos no ar</h2>
+      <p>Clique e veja funcionando de verdade — cada um pensado pro negócio do cliente.</p>
+    </div>
+    <div class="grid">
+      <article class="work">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">clicouweb.github.io/fire-burguer</span></div>
+          <div class="shot s-fire"><span class="big">🔥 Fire Burguer</span></div>
+        </div>
+        <div class="body">
+          <span class="cat">Hamburgueria · Guarulhos/SP</span>
+          <h3>Fire Burguer</h3>
+          <p>Site completo com cardápio, galeria de fotos, localização e uma atendente de IA que anota pedidos no WhatsApp.</p>
+          <a class="go" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">Ver site ao vivo →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">igr-estruturas.netlify.app</span></div>
+          <div class="shot s-igr"><span class="big">🏗️ I.G.R Estruturas</span></div>
+        </div>
+        <div class="body">
+          <span class="cat">Construção & Estruturas · Campo Grande/MS</span>
+          <h3>I.G.R Estruturas Metálicas</h3>
+          <p>Site institucional com portfólio de obras, serviços e contato direto — presença profissional pra fechar projetos.</p>
+          <a class="go" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">Ver site ao vivo →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url">iran-nogueira.netlify.app</span></div>
+          <div class="shot s-iran"><span class="big">🎤 Iran Nogueira</span></div>
+        </div>
+        <div class="body">
+          <span class="cat">Artista · Cantor Sertanejo</span>
+          <h3>Iran Nogueira</h3>
+          <p>Site artístico com a cara do show: músicas, redes sociais e contato pra agenda de eventos.</p>
+          <a class="go" href="https://iran-nogueira.netlify.app" target="_blank" rel="noopener">Ver site ao vivo →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pad serv">
+  <div class="wrap">
+    <div class="shead"><div class="eye">O QUE FAZEMOS</div><h2>Tudo pro seu negócio online</h2></div>
+    <div class="serv-grid">
+      <div class="sv"><div class="ic">🖥️</div><h3>Site profissional</h3><p>Rápido, bonito e no celular. Com seu cardápio/serviços, fotos, mapa e botão direto pro WhatsApp.</p></div>
+      <div class="sv"><div class="ic">🤖</div><h3>Atendente de IA</h3><p>Um atendente no WhatsApp que responde na hora, anota pedidos e nunca deixa cliente no vácuo — 24h.</p></div>
+      <div class="sv"><div class="ic">📈</div><h3>Presença no Google</h3><p>Seu negócio achável no Google e Instagram, com cara de quem é levado a sério.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Bora colocar seu negócio no ar?</h2>
+    <p>Me chama no WhatsApp que eu te mostro uma demonstração sem compromisso.</p>
+    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><span class="logo">⚡</span> Clicou<span class="grad">Web</span></div>
+    <div class="r">
+      <a href="https://www.instagram.com/clicouweb" target="_blank" rel="noopener">@clicouweb</a>
+      <a href="https://wa.me/5567992431483" target="_blank" rel="noopener">WhatsApp (67) 99243-1483</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
