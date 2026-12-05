@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embelleza Pet — O melhor banho e tosa de Arujá</title>
+<meta name="description" content="Embelleza Pet: especialistas em banho e tosa em Arujá-SP. Cuidado com a pele, busca e leva, cães e gatos. Agende pelo WhatsApp.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#2C0E4E;
+    --plum-2:#3E1570;
+    --grape:#6B2FA0;
+    --purple:#8A3FD1;
+    --purple-2:#A95FE6;
+    --lilac:#C79BEC;
+    --lilac-soft:#F3E8FD;
+    --lilac-bg:#FBF6FE;
+    --cream:#FFFDF9;
+    --ink:#271637;
+    --ink-soft:#63517C;
+    --wa:#25D366;--wa-dark:#1EA955;
+    --pink:#FF6FA3;--peach:#FF9E6B;--gold:#F6B93B;
+    --sh-sm:0 10px 24px -14px rgba(44,14,78,.5);
+    --sh-md:0 26px 48px -28px rgba(44,14,78,.5);
+    --sh-lg:0 48px 90px -40px rgba(44,14,78,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.brand-name,.display{font-family:'Fredoka',sans-serif;line-height:1.05;font-weight:700;letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .eptext{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .wa-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--wa);color:#fff;font-weight:800;padding:.78rem 1.4rem;border-radius:999px;font-size:1rem;box-shadow:0 14px 30px -10px rgba(37,211,102,.8);transition:transform .16s,box-shadow .16s}
+  .wa-btn:hover{background:var(--wa-dark);transform:translateY(-2px);box-shadow:0 20px 38px -12px rgba(37,211,102,.9)}
+  .wa-btn svg{width:19px;height:19px;fill:#fff;flex:none}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,253,249,.8);backdrop-filter:blur(16px);border-bottom:1px solid #eee0fa}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0}
+  .brand{display:flex;align-items:center;gap:.65rem}
+  .brand img{width:48px;height:48px;border-radius:50%;flex:none}
+  .brand-name{font-size:1.3rem;color:var(--plum);line-height:1}
+  .brand-name small{display:block;font-family:'Nunito';font-weight:800;font-size:.58rem;letter-spacing:.26em;color:var(--purple);margin-top:4px}
+  .nav-links{display:flex;align-items:center;gap:1.8rem;font-weight:800}
+  .nav-links a.menu{color:var(--ink-soft);font-size:.96rem}
+  .nav-links a.menu:hover{color:var(--purple)}
+  @media(max-width:860px){.nav-links .menu{display:none}}
+
+  /* Hero */
+  .hero{position:relative;padding:clamp(2.4rem,5vw,4.5rem) 0 clamp(3.5rem,7vw,6rem);background:linear-gradient(168deg,#efe0fc 0%,var(--lilac-bg) 55%,var(--cream));overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+  .blob.a{width:420px;height:420px;background:#d9a9f5;top:-120px;right:-80px}
+  .blob.b{width:360px;height:360px;background:#ffc6dd;bottom:-140px;left:-100px;opacity:.5}
+  .paws{position:absolute;inset:0;opacity:.45;pointer-events:none;background-image:radial-gradient(circle,rgba(138,63,209,.12) 2px,transparent 3px);background-size:48px 48px}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--grape);font-weight:800;font-size:.9rem;padding:.45rem 1rem;border-radius:999px;box-shadow:var(--sh-sm);margin-bottom:1.4rem}
+  .pill .star{color:var(--gold)}
+  .hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);color:var(--plum)}
+  .hero .lead{font-size:clamp(1.06rem,1.5vw,1.25rem);color:var(--ink-soft);max-width:37ch;margin:1.2rem 0 1.9rem;font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .ghost-btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;color:var(--grape);padding:.76rem 1.3rem;border-radius:999px;border:2px solid var(--lilac);background:#fff;transition:border-color .16s,color .16s}
+  .ghost-btn:hover{border-color:var(--purple);color:var(--purple)}
+  .stats{display:flex;gap:2rem;margin-top:2.1rem;flex-wrap:wrap}
+  .stats b{display:block;font-family:'Fredoka';font-size:1.55rem;color:var(--plum);line-height:1}
+  .stats span{font-weight:700;color:var(--ink-soft);font-size:.9rem}
+
+  .hero-visual{position:relative;display:grid;place-items:center}
+  .photo-main{position:relative;width:min(420px,82vw);aspect-ratio:4/5;border-radius:48% 48% 46% 46%/16% 16% 22% 22%;overflow:hidden;border:7px solid #fff;box-shadow:var(--sh-lg);background:#eadcfa;z-index:2}
+  .photo-main img{width:100%;height:100%;object-fit:cover}
+  .logo-badge{position:absolute;bottom:-14px;right:-10px;width:112px;height:112px;border-radius:50%;background:#fff;padding:7px;box-shadow:var(--sh-md);z-index:4}
+  .logo-badge img{width:100%;height:100%;border-radius:50%}
+  .chip{position:absolute;background:#fff;border-radius:16px;padding:.6rem .9rem;box-shadow:var(--sh-md);font-weight:800;font-size:.86rem;color:var(--plum);display:flex;align-items:center;gap:.5rem;z-index:5}
+  .chip .e{font-size:1.15rem}
+  .chip.c1{top:14px;left:-18px}
+  .chip.c2{bottom:70px;left:-26px}
+  .bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,rgba(199,155,236,.55));box-shadow:inset 0 0 10px rgba(255,255,255,.9);animation:float 6s ease-in-out infinite;z-index:3}
+  .b1{width:46px;height:46px;top:-10px;right:46px}.b2{width:26px;height:26px;top:60px;right:-10px;animation-delay:1.1s}.b3{width:34px;height:34px;bottom:50px;right:-16px;animation-delay:.6s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @media(prefers-reduced-motion:reduce){.bubble{animation:none}}
+  @media(max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero .lead{margin-inline:auto}.hero-cta,.stats{justify-content:center}
+    .hero-visual{order:-1;margin-bottom:.5rem}
+    .chip.c1{left:auto;right:-8px}.chip.c2{left:-8px}
+  }
+
+  /* Trust strip */
+  .trust{background:var(--plum);color:#fff;position:relative;z-index:3}
+  .trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:1.15rem 0}
+  .trust div{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.96rem;color:#eadcfa}
+  .trust svg{width:22px;height:22px;color:var(--purple-2);flex:none}
+
+  /* Sections */
+  .sec{padding:clamp(3.4rem,6.5vw,5.8rem) 0;position:relative}
+  .sec-head{max-width:50ch;margin-bottom:2.7rem}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .kicker{color:var(--purple);font-weight:800;font-size:.98rem;margin-bottom:.55rem;display:inline-flex;align-items:center;gap:.5rem}
+  .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--purple)}
+  .sec-head.center .kicker::before{display:none}
+  .sec h2{font-size:clamp(2rem,3.8vw,2.9rem);color:var(--plum)}
+  .sec h2 + p{color:var(--ink-soft);font-size:1.08rem;margin-top:.7rem;font-weight:600}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .card{position:relative;background:#fff;border:1px solid #efe4fa;border-radius:26px;padding:1.9rem 1.6rem;box-shadow:var(--sh-sm);transition:transform .2s,box-shadow .2s;overflow:hidden}
+  .card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--lilac-soft);opacity:0;transition:opacity .2s}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--sh-md)}
+  .card:hover::after{opacity:.6}
+  .ico{position:relative;z-index:2;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;margin-bottom:1.1rem;color:#fff;background:linear-gradient(145deg,var(--purple),var(--grape));box-shadow:0 14px 26px -12px rgba(138,63,209,.7)}
+  .ico svg{width:30px;height:30px}
+  .card:nth-child(2) .ico{background:linear-gradient(145deg,var(--peach),#e76f51)}
+  .card:nth-child(3) .ico{background:linear-gradient(145deg,var(--pink),#b23a86)}
+  .card:nth-child(4) .ico{background:linear-gradient(145deg,#38b48a,#1c8a63)}
+  .card:nth-child(5) .ico{background:linear-gradient(145deg,#f29ac4,#c84b9a)}
+  .card:nth-child(6) .ico{background:linear-gradient(145deg,#5a8fe0,#3559b8)}
+  .card h3{position:relative;z-index:2;font-size:1.3rem;color:var(--plum);margin-bottom:.35rem}
+  .card p{position:relative;z-index:2;color:var(--ink-soft);font-size:.99rem;font-weight:600}
+  @media(max-width:860px){.services{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.services{grid-template-columns:1fr}}
+
+  /* Antes e depois (dark feature) */
+  .showcase{background:linear-gradient(160deg,var(--plum-2),var(--plum));color:#fff;position:relative;overflow:hidden}
+  .showcase .blob.a{background:#7a3fc0;opacity:.5;top:-100px;left:-60px}
+  .showcase .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center;z-index:2}
+  .showcase .kicker{color:var(--purple-2)}.showcase .kicker::before{background:var(--purple-2)}
+  .showcase h2{color:#fff;font-size:clamp(2rem,3.8vw,2.9rem)}
+  .showcase p.b{color:#e4d4f7;font-weight:600;font-size:1.08rem;margin:1rem 0 1.7rem;max-width:42ch}
+  .ba-frame{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--sh-lg);border:4px solid rgba(255,255,255,.12)}
+  .ba-frame img{width:100%;display:block}
+  .ba-tag{position:absolute;top:1rem;left:1rem;background:var(--gold);color:#3a2600;font-weight:800;padding:.35rem .85rem;border-radius:999px;font-size:.85rem}
+  @media(max-width:820px){.showcase .wrap{grid-template-columns:1fr;text-align:center}.showcase p.b{margin-inline:auto}.showcase .kicker{justify-content:center}}
+
+  /* Diferenciais */
+  .diff{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .dcard{background:#fff;border:1px solid #efe4fa;border-radius:24px;padding:1.7rem 1.5rem;box-shadow:var(--sh-sm)}
+  .dcard .di{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--lilac-soft);margin-bottom:.9rem}
+  .dcard h3{color:var(--plum);font-size:1.18rem;margin-bottom:.3rem}
+  .dcard p{color:var(--ink-soft);font-weight:600;font-size:.98rem}
+  @media(max-width:760px){.diff{grid-template-columns:1fr}}
+
+  /* Galeria */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1rem}
+  .gtile{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh-sm);min-height:200px}
+  .gtile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .gtile:hover img{transform:scale(1.07)}
+  .gtile .tag{position:absolute;bottom:.7rem;left:.7rem;color:#fff;font-weight:800;font-size:.82rem;background:rgba(44,14,78,.5);padding:.26rem .72rem;border-radius:999px;backdrop-filter:blur(3px)}
+  .gtile.big{grid-column:span 2;grid-row:span 2}
+  .gtile.social{display:grid;place-items:center;text-align:center;color:#fff;padding:1rem}
+  .gtile.ig{background:linear-gradient(145deg,#f58529,#dd2a7b,#8134af)}
+  .gtile.tk{background:linear-gradient(145deg,#111,#444)}
+  .gtile.social .big2{font-size:2rem}.gtile.social b{font-family:'Fredoka';font-size:1.05rem;display:block;margin-top:.25rem}
+  .gtile.social span{font-weight:700;font-size:.82rem;opacity:.95}
+  @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.gtile.big{grid-column:span 2;grid-row:span 1}}
+
+  /* TikTok */
+  .tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .tkcard{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:1.1rem;color:#fff;box-shadow:var(--sh-md);transition:transform .18s}
+  .tkcard:hover{transform:translateY(-5px)}
+  .tkcard:nth-child(1){background:linear-gradient(160deg,var(--purple),var(--plum))}
+  .tkcard:nth-child(2){background:linear-gradient(160deg,var(--pink),#8a2f74)}
+  .tkcard:nth-child(3){background:linear-gradient(160deg,#2d2d2d,#555)}
+  .tkcard .pet{position:absolute;top:50%;left:50%;transform:translate(-50%,-64%);font-size:3.6rem;opacity:.92}
+  .tkcard .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(3px);border:2px solid rgba(255,255,255,.85);display:grid;place-items:center;font-size:1.5rem}
+  .tkcard b{font-family:'Fredoka';font-size:1.05rem;position:relative;z-index:2}
+  .tkcard span.s{font-weight:700;font-size:.85rem;opacity:.95;position:relative;z-index:2}
+  @media(max-width:760px){.tk-grid{grid-template-columns:1fr 1fr}.tk-grid a:nth-child(3){grid-column:span 2;aspect-ratio:16/9}}
+
+  /* Depoimentos */
+  .quotes{columns:3;column-gap:1.2rem}
+  .quote{break-inside:avoid;background:#fff;border:1px solid #efe4fa;border-radius:24px;padding:1.5rem;margin-bottom:1.2rem;box-shadow:var(--sh-sm)}
+  .quote .stars{color:var(--gold);font-size:.98rem;margin-bottom:.55rem}
+  .quote p{color:var(--ink);font-weight:600;font-size:1.01rem}
+  .quote .who{margin-top:.9rem;display:flex;align-items:center;gap:.6rem}
+  .quote .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,var(--purple),var(--pink));color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700}
+  .quote .who b{color:var(--plum);font-size:.95rem}.quote .who span{display:block;color:var(--ink-soft);font-size:.8rem;font-weight:600}
+  @media(max-width:900px){.quotes{columns:2}}@media(max-width:600px){.quotes{columns:1}}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:step}
+  .step{position:relative;background:#fff;border:1px solid #efe4fa;border-radius:24px;padding:1.7rem 1.5rem;box-shadow:var(--sh-sm)}
+  .step .n{counter-increment:step;font-family:'Fredoka';font-weight:700;color:#fff;font-size:1.15rem;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--purple),var(--grape));display:grid;place-items:center;box-shadow:0 12px 22px -10px rgba(138,63,209,.7);margin-bottom:1rem}
+  .step .n::before{content:"0" counter(step)}
+  .step h3{color:var(--plum);font-size:1.18rem;margin-bottom:.3rem}
+  .step p{color:var(--ink-soft);font-weight:600;font-size:.97rem}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* Localização */
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:stretch}
+  .loc-card{background:#fff;border:1px solid #efe4fa;border-radius:26px;padding:1.9rem;box-shadow:var(--sh-sm);display:flex;flex-direction:column;gap:1.1rem}
+  .loc-row{display:flex;gap:.85rem;align-items:flex-start}
+  .loc-row .i{font-size:1.35rem;flex:none}
+  .loc-row b{color:var(--plum);font-family:'Fredoka';display:block;margin-bottom:.1rem}
+  .loc-row p,.loc-row li{color:var(--ink-soft);font-weight:600;font-size:.97rem}
+  .hours{list-style:none;display:grid;gap:.28rem}
+  .hours li{display:flex;justify-content:space-between;max-width:270px}
+  .hours .off{color:var(--pink)}
+  .map{border-radius:26px;overflow:hidden;min-height:340px;box-shadow:var(--sh-sm);border:1px solid #efe4fa;position:relative;display:grid;place-items:center;text-align:center;color:#fff;padding:1.6rem;background:linear-gradient(150deg,var(--purple),var(--plum))}
+  .map::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.14) 2px,transparent 3px);background-size:40px 40px;opacity:.5}
+  .map .map-in{position:relative;z-index:2;display:grid;gap:.5rem;justify-items:center}
+  .map .pin{font-size:3rem}.map b{font-family:'Fredoka';font-size:1.45rem}.map .addr{font-weight:700;opacity:.95;max-width:26ch}
+  .map .mbtn{margin-top:.6rem;background:#fff;color:var(--grape);font-weight:800;padding:.62rem 1.25rem;border-radius:999px}
+  @media(max-width:820px){.loc{grid-template-columns:1fr}}
+
+  /* CTA final */
+  .cta-final{text-align:center;background:linear-gradient(150deg,var(--purple),var(--plum));color:#fff;border-radius:40px;padding:clamp(2.8rem,5.5vw,4.4rem) 1.5rem;position:relative;overflow:hidden}
+  .cta-final::after{content:"🐾";position:absolute;font-size:16rem;right:-2rem;bottom:-5rem;opacity:.08;transform:rotate(-16deg)}
+  .cta-final .kicker{color:var(--lilac);justify-content:center}.cta-final .kicker::before{display:none}
+  .cta-final h2{color:#fff;font-size:clamp(2rem,4.2vw,3rem);max-width:20ch;margin:0 auto .6rem}
+  .cta-final p{color:#e8daf8;font-weight:600;max-width:42ch;margin:0 auto 2rem;font-size:1.1rem}
+  .cta-final .wa-btn{font-size:1.15rem;padding:1rem 2rem}
+  .contact-row{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.7rem;font-weight:800;color:#fff}
+  .contact-row a{display:inline-flex;align-items:center;gap:.45rem;opacity:.92}
+  .contact-row a:hover{opacity:1}
+
+  /* Footer */
+  footer{background:#1f0a38;color:#d8c6ef;padding:3rem 0 2rem}
+  .foot{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+  .foot .brand img{width:56px;height:56px}.foot .brand-name{color:#fff}
+  .foot p{font-size:.92rem;color:#b9a3d9;font-weight:600;max-width:40ch}
+  .credits{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.4rem;text-align:center;font-size:.88rem;color:#b199d6}
+  .credits a{color:#fff;font-weight:800}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--wa);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;box-shadow:0 16px 32px -8px rgba(37,211,102,.85);transition:transform .16s}
+  .wa-float:hover{transform:scale(1.09)}
+  .wa-float svg{width:31px;height:31px;fill:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="img/logo.png" alt="Logo Embelleza Pet"><span class="brand-name">Embelleza Pet<small>BANHO &amp; TOSA</small></span></a>
+    <nav class="nav-links">
+      <a class="menu" href="#servicos">Serviços</a>
+      <a class="menu" href="#galeria">Galeria</a>
+      <a class="menu" href="#depoimentos">Depoimentos</a>
+      <a class="menu" href="#localizacao">Onde estamos</a>
+      <a class="wa-btn" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20banho%20e%20tosa%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        Agendar
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="blob a"></span><span class="blob b"></span><span class="paws"></span>
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="star">★</span> O melhor banho e tosa de Arujá</span>
+      <h1>Um banho de <span class="eptext">amor</span> no seu melhor amigo.</h1>
+      <p class="lead">Especialistas em banho e tosa com cuidado de verdade — da pelagem à saúde da pele. Cães e gatos, e a gente ainda busca e leva até você.</p>
+      <div class="hero-cta">
+        <a class="wa-btn" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20banho%20e%20tosa%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Agendar no WhatsApp
+        </a>
+        <a class="ghost-btn" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="stats">
+        <div><b>17,4 mil</b><span>curtidas no TikTok</span></div>
+        <div><b>+2.300</b><span>seguidores</span></div>
+        <div><b>5,0 ★</b><span>avaliações dos tutores</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+      <div class="chip c1"><span class="e">🚐</span> Busca e leva</div>
+      <div class="chip c2"><span class="e">🐾</span> Cães &amp; gatos</div>
+      <div class="photo-main"><img src="img/hero.jpg" alt="Cachorro tomando banho na Embelleza Pet"></div>
+      <div class="logo-badge"><img src="img/logo.png" alt="Logo Embelleza Pet"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9 6 13a6 6 0 0012 0c0-4-6-10.3-6-10.3z"/></svg> Produtos de alta qualidade</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Ambiente limpo e seguro</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 5a5.5 5.5 0 019.5 7c-2.5 4.5-9.5 9-9.5 9z"/></svg> Atendimento com carinho</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg> Buscamos e levamos</div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Nossos serviços</span>
+      <h2>Tudo que o seu pet precisa, num lugar só</h2>
+      <p>Do banho rápido à tosa completa, com produtos que respeitam a pele e o pelo de cada bichinho.</p>
+    </div>
+    <div class="services">
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9 6 13a6 6 0 0012 0c0-4-6-10.3-6-10.3z"/></svg></div><h3>Banho</h3><p>Banho completo com secagem, hidratação e perfuminho que dura dias.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg></div><h3>Tosa</h3><p>Tosa higiênica, na máquina ou na tesoura — do jeitinho que combina com o seu pet.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 11.5l1.8 1.8 3.2-3.3"/></svg></div><h3>Cuidado com a pele</h3><p>Tratamentos para coceira, alergias e problemas de pele, com atenção de quem entende.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/></svg></div><h3>Busca e leva</h3><p>A gente retira e devolve o seu pet em casa. Praticidade total pra você.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.3L18 9l-4.1 1.7L12 15l-1.9-4.3L6 9l4.1-1.7z"/><path d="M18 14l.9 1.9L21 17l-2.1.8L18 20l-.9-2.2L15 17l2.1-1.1z"/></svg></div><h3>Penteados e lacinhos</h3><p>Acabamento caprichado com lacinhos, bandanas e aquele charme extra.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l3 4M20 4l-3 4"/><path d="M4.5 9c0-1 1.3-2 3.5-2h8c2.2 0 3.5 1 3.5 2v5a6 6 0 01-12 0z"/><path d="M9 13h.01M15 13h.01"/></svg></div><h3>Atendimento felino</h3><p>Gatos têm vez aqui — banho e cuidados com todo o jeitinho que eles pedem.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section class="sec showcase">
+  <span class="blob a"></span>
+  <div class="wrap">
+    <div>
+      <span class="kicker">Transformações</span>
+      <h2>O capricho aparece no resultado</h2>
+      <p class="b">Cada pet sai daqui mais bonito, cheiroso e feliz. Veja o antes e o depois de quem já passou pelas nossas mãos.</p>
+      <a class="wa-btn" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Quero%20agendar%20um%20banho%20e%20tosa%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        Quero agendar
+      </a>
+    </div>
+    <div class="ba-frame"><span class="ba-tag">Antes &amp; depois</span><img src="img/antesdepois.jpg" alt="Antes e depois de tosa na Embelleza Pet"></div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="sec" id="diferenciais">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Por que escolher a Embelleza Pet</span>
+      <h2>Cuidado de verdade, do começo ao fim</h2>
+    </div>
+    <div class="diff">
+      <div class="dcard"><div class="di">🧴</div><h3>Pele em primeiro lugar</h3><p>Avaliamos a pele e o pelo antes de tudo, usando os produtos certos para cada caso.</p></div>
+      <div class="dcard"><div class="di">🚐</div><h3>Você não sai de casa</h3><p>Buscamos e levamos o seu pet com segurança e pontualidade.</p></div>
+      <div class="dcard"><div class="di">💜</div><h3>Carinho em cada detalhe</h3><p>Ambiente tranquilo e profissionais que tratam o seu bichinho como família.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="sec" id="galeria" style="background:var(--lilac-bg)">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">Nossos clientes</span><h2>Quem passa por aqui, sai de cara nova</h2></div>
+    <div class="gallery">
+      <div class="gtile big"><img src="img/pom.jpg" alt="Lulu da Pomerânia tosado"><span class="tag">Pet feliz</span></div>
+      <div class="gtile"><img src="img/banho.jpg" alt="Cachorro no banho"><span class="tag">Banho</span></div>
+      <div class="gtile"><img src="img/penteado.jpg" alt="Shih-tzu com penteado"><span class="tag">Penteados</span></div>
+      <a class="gtile social ig" href="https://instagram.com/embellezapet" target="_blank" rel="noopener"><div><div class="big2">📷</div><b>@embellezapet</b><span>Ver no Instagram</span></div></a>
+      <a class="gtile social tk" href="https://www.tiktok.com/@embellezapet" target="_blank" rel="noopener"><div><div class="big2">🎵</div><b>@embellezapet</b><span>17,4 mil curtidas</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- TIKTOK -->
+<section class="sec" id="tiktok">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">No nosso TikTok</span><h2>Veja o antes e depois em vídeo</h2><p>Transformações, banhos e muita fofura — acompanhe a Embelleza Pet.</p></div>
+    <div class="tk-grid" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@embellezapet/video/7447929080231529734" data-video-id="7447929080231529734" style="max-width:325px;min-width:280px;margin:0"><section><a target="_blank" href="https://www.tiktok.com/@embellezapet">@embellezapet</a></section></blockquote>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@embellezapet/video/7447848144362048773" data-video-id="7447848144362048773" style="max-width:325px;min-width:280px;margin:0"><section><a target="_blank" href="https://www.tiktok.com/@embellezapet">@embellezapet</a></section></blockquote>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@embellezapet/video/7447543849867595013" data-video-id="7447543849867595013" style="max-width:325px;min-width:280px;margin:0"><section><a target="_blank" href="https://www.tiktok.com/@embellezapet">@embellezapet</a></section></blockquote>
+    </div>
+    <p style="text-align:center;margin-top:1.6rem"><a class="ghost-btn" href="https://www.tiktok.com/@embellezapet" target="_blank" rel="noopener">🎵 Ver tudo no TikTok</a></p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec" id="depoimentos" style="background:var(--lilac-bg)">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">O que dizem os tutores</span><h2>Clientes que viraram fãs</h2></div>
+    <div class="quotes">
+      <div class="quote"><div class="stars">★★★★★</div><p>"Meu amor, estou sem palavras. Que trabalho lindo, quanta dedicação! Encantado com o jeito que vocês tratam nossos meninos. São simplesmente incríveis! ❤️"</p><div class="who"><span class="av">C</span><div><b>Cliente Embelleza</b><span>Tutor de 2 pets</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"Que lindos, Josi! Seu capricho sempre é demais. Obrigada por cuidar tão bem dos meus bebês 🐾"</p><div class="who"><span class="av">L</span><div><b>Tutora da Luna</b><span>Cliente fiel</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"Indico de olhos fechados 🥰"</p><div class="who"><span class="av">G</span><div><b>Geisa</b><span>@geisa_lashdesigner</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"Muito obrigada pelo carinho 😍 Deus abençoe seus sonhos 🙏"</p><div class="who"><span class="av">S</span><div><b>Shislene Campisi</b><span>Tutora</span></div></div></div>
+      <div class="quote"><div class="stars">★★★★★</div><p>"Parabéns, vocês trabalham muito bem e com muito amor com nossos pequenos de 4 patinhas ❤️"</p><div class="who"><span class="av">C</span><div><b>Cliente Embelleza</b><span>Tutor</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO AGENDAR -->
+<section class="sec" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">É simples assim</span><h2>Como agendar</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n"></div><h3>Chame no WhatsApp</h3><p>Conte o porte do seu pet e o serviço que você quer. A gente combina o melhor horário.</p></div>
+      <div class="step"><div class="n"></div><h3>A gente busca</h3><p>Se preferir, retiramos o seu pet em casa no horário marcado.</p></div>
+      <div class="step"><div class="n"></div><h3>Devolvemos cheiroso</h3><p>Seu bichinho volta limpinho, tosado e feliz — pronto pra receber muito carinho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="sec" id="localizacao" style="background:var(--lilac-bg)">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">Onde estamos</span><h2>Venha nos visitar em Arujá</h2></div>
+    <div class="loc">
+      <div class="loc-card">
+        <div class="loc-row"><span class="i">📍</span><div><b>Endereço</b><p>Rua Nossa Senhora da Conceição, 525A<br>Arujá – SP</p></div></div>
+        <div class="loc-row"><span class="i">🕒</span><div><b>Horário de funcionamento</b>
+          <ul class="hours">
+            <li><span>Terça a sexta</span><span>08h – 18h</span></li>
+            <li><span>Sábado</span><span>08h – 18h</span></li>
+            <li><span>Domingo</span><span class="off">Fechado</span></li>
+            <li><span>Segunda</span><span class="off">Fechado</span></li>
+          </ul></div></div>
+        <div class="loc-row"><span class="i">💰</span><div><b>Valores</b><p>Depende do porte e do pelo do seu pet. Chame no WhatsApp que a gente passa o orçamento na hora.</p></div></div>
+        <a class="wa-btn" style="align-self:flex-start" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20valores%20de%20banho%20e%20tosa%20%F0%9F%90%BE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Pedir orçamento
+        </a>
+      </div>
+      <div class="map" style="background:none;padding:0;display:block">
+        <iframe title="Mapa Embelleza Pet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua%20Nossa%20Senhora%20da%20Concei%C3%A7%C3%A3o%2C%20525A%2C%20Aruj%C3%A1%20-%20SP&output=embed" style="width:100%;height:100%;min-height:340px;border:0;display:block"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="sec" id="contato">
+  <div class="wrap">
+    <div class="cta-final">
+      <span class="kicker">Bora cuidar do seu pet?</span>
+      <h2>Agende o banho e tosa agora mesmo</h2>
+      <p>Responder é rapidinho. Chame no WhatsApp e garanta o horário do seu bichinho.</p>
+      <a class="wa-btn" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20banho%20e%20tosa%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        (11) 96363-3267
+      </a>
+      <div class="contact-row">
+        <a href="https://instagram.com/embellezapet" target="_blank" rel="noopener">📷 @embellezapet</a>
+        <a href="https://www.tiktok.com/@embellezapet" target="_blank" rel="noopener">🎵 TikTok</a>
+        <a href="#localizacao">📍 Arujá – SP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#" class="brand"><img src="img/logo.png" alt="Logo Embelleza Pet"><span class="brand-name">Embelleza Pet</span></a>
+      <p>💜 Especialistas em banho e tosa em Arujá – SP · Buscamos e levamos · Cães e gatos.</p>
+    </div>
+    <div class="credits">Site criado por <a href="https://wa.me/5567992431483" target="_blank" rel="noopener">Renato Costa — Clicou Web</a> · WhatsApp (67) 99243-1483</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511963633267?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Embelleza%20Pet%20%F0%9F%90%BE" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.52 5.26l-.999 3.648 3.748-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>
