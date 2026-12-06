@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K5 Instalações — Ar-condicionado & Elétrica</title>
+<meta name="description" content="K5 Instalações — Serviços de ar-condicionado e elétrica em geral. Instalação, manutenção, limpeza, recarga de gás, desinstalação, eventos e serviços elétricos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04070f;--bg-2:#070c1a;--panel:#0a1120;
+  --cyan:#2fe6ff;--cyan-2:#5ff0ff;--cyan-deep:#0098c9;
+  --white:#eaf2ff;--mut:#8ea0c4;--line:rgba(120,180,255,.12);--wa:#25d366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 520px at 78% 8%,rgba(47,230,255,.16),transparent 60%),radial-gradient(680px 520px at 10% 32%,rgba(0,110,180,.18),transparent 62%),radial-gradient(900px 700px at 60% 100%,rgba(47,230,255,.08),transparent 60%);animation:drift 16s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(120,180,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.045) 1px,transparent 1px);background-size:54px 54px;mask:radial-gradient(circle at 50% 30%,#000,transparent 80%);-webkit-mask:radial-gradient(circle at 50% 30%,#000,transparent 80%)}
+@keyframes drift{to{transform:translate3d(0,-26px,0) scale(1.05)}}
+h1,h2,h3,.head{font-family:'Sora','Inter',sans-serif}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;border-radius:999px;padding:13px 24px;font-size:14.5px;transition:.25s;cursor:pointer;border:none;font-family:'Inter';white-space:nowrap}
+.btn-wa{background:var(--wa);color:#04371a;box-shadow:0 10px 25px -8px rgba(37,211,102,.5)}
+.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan-deep));color:#02222e;box-shadow:0 0 0 1px rgba(47,230,255,.4),0 14px 34px -10px rgba(47,230,255,.6)}
+.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(47,230,255,.6),0 18px 44px -10px rgba(47,230,255,.8)}
+.btn-ghost{background:rgba(120,180,255,.06);color:#fff;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(120,180,255,.14);border-color:rgba(47,230,255,.4)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;padding:14px 0}
+header.scrolled{background:rgba(5,9,18,.85);backdrop-filter:blur(14px);padding:8px 0;border-bottom:1px solid var(--line);box-shadow:0 10px 40px -20px #000}
+.nav{display:flex;align-items:center;justify-content:flex-end;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:50px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+header.scrolled .brand img{height:42px}
+.brand .bn{display:flex;flex-direction:column;line-height:1.02}
+.brand .bn b{font-family:'Sora';font-weight:800;font-size:15px;letter-spacing:.3px}
+.brand .bn span{font-size:9.5px;color:var(--mut);letter-spacing:1.6px;text-transform:uppercase}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14px;color:var(--mut);font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--cyan-2)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:.32}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#04070f 0%,rgba(4,7,15,.92) 46%,rgba(4,7,15,.55) 100%)}
+#snow{position:fixed;inset:0;z-index:90;pointer-events:none}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;background:rgba(47,230,255,.08);border:1px solid rgba(47,230,255,.35);color:var(--cyan-2);padding:8px 16px;border-radius:999px;letter-spacing:.6px;margin-bottom:22px;box-shadow:0 0 24px rgba(47,230,255,.15)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(47,230,255,.25),0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,230,255,0),0 0 10px var(--cyan)}}
+.hero h1{font-weight:800;font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.03;letter-spacing:-1.4px;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--cyan-2),var(--cyan) 50%,#aef3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(47,230,255,.45))}
+.hero p.lead{font-size:clamp(1rem,2.2vw,1.18rem);color:#c3d2ee;max-width:560px;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-cta .btn{padding:16px 30px;font-size:15px}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap}
+.chip{background:rgba(10,17,32,.55);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:14px;padding:13px 18px;min-width:112px}
+.chip b{font-family:'Sora';font-weight:800;font-size:1.35rem;display:block;line-height:1;color:#fff}
+.chip b.c{color:var(--cyan-2);text-shadow:0 0 18px rgba(47,230,255,.6)}
+.chip span{font-size:11px;color:var(--mut)}
+/* hero logo + frost */
+.hero-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-logo .halo{position:absolute;top:-6%;left:0;right:0;margin:0 auto;width:min(560px,96%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(47,230,255,.22),transparent 62%);filter:blur(10px);animation:halo 4s ease-in-out infinite;z-index:1}
+@keyframes halo{50%{transform:scale(1.08);opacity:.75}}
+.logo-wrap{position:relative;z-index:2;width:min(470px,86%)}
+.logo-wrap img{width:100%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(47,230,255,.35));animation:logoGlow 3.8s ease-in-out infinite}
+@keyframes logoGlow{50%{filter:drop-shadow(0 10px 24px rgba(0,0,0,.6)) drop-shadow(0 0 46px rgba(47,230,255,.7))}}
+.logo-wrap .shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;-webkit-mask:url(img/logo-k5.png) center/contain no-repeat;mask:url(img/logo-k5.png) center/contain no-repeat}
+.logo-wrap .shine::before{content:"";position:absolute;top:-20%;left:-65%;width:45%;height:140%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.78),transparent);transform:skewX(-18deg);mix-blend-mode:screen;animation:sweep 4.8s ease-in-out infinite}
+@keyframes sweep{0%,100%{left:-65%}55%{left:135%}}
+.logo-sub{position:relative;z-index:2;font-family:'Sora';font-weight:700;font-size:clamp(.86rem,1.6vw,1.08rem);letter-spacing:.6px;color:#fff;text-align:center;-webkit-text-stroke:.7px #aeb9cf;text-shadow:0 1px 2px rgba(0,0,0,.65),0 0 12px rgba(47,230,255,.3)}
+
+/* MARQUEE */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(7,12,26,.5);padding:15px 0;overflow:hidden;position:relative;z-index:2}
+.marq-track{display:flex;gap:52px;width:max-content;animation:scroll 26s linear infinite;align-items:center}
+.marq span{font-family:'Sora';font-weight:700;font-size:1rem;color:#4a5c7e;letter-spacing:1px;white-space:nowrap}
+.marq .d{color:var(--cyan-deep)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* SECTION base */
+.sec{padding:92px 0;position:relative}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan-2);margin-bottom:13px;text-shadow:0 0 16px rgba(47,230,255,.4)}
+.sec-head h2{font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.08;letter-spacing:-.8px;margin-bottom:13px}
+.sec-head p{color:var(--mut);font-size:1.02rem}
+
+/* SERVICES badges */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:linear-gradient(170deg,rgba(18,30,56,.6),rgba(8,13,26,.55));border:1px solid var(--line);border-radius:22px;padding:32px 20px 26px;text-align:center;transition:.35s;position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.svc:hover{transform:translateY(-7px);border-color:rgba(47,230,255,.45);box-shadow:0 24px 60px -24px #000,0 0 40px -10px rgba(47,230,255,.35)}
+.ring{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;padding:3px;position:relative;background:conic-gradient(from 130deg,#f4f8ff,#8794ad,#eef3fb,#59667f,#f4f8ff,#7f8da6,#eef3fb);box-shadow:0 10px 26px -10px #000,0 0 0 1px rgba(255,255,255,.06);transition:.35s}
+.ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(47,230,255,.5),transparent 68%);opacity:0;transition:.35s;z-index:-1}
+.svc:hover .ring{transform:scale(1.05)}
+.svc:hover .ring::before{opacity:1}
+.ring-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 32%,#10294a,#050a15 72%);display:grid;place-items:center;box-shadow:inset 0 0 22px rgba(47,230,255,.28),inset 0 2px 6px rgba(0,0,0,.6)}
+.ring-in svg{width:40px;height:40px;stroke:var(--cyan-2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(47,230,255,.85))}
+.svc h3{font-family:'Sora';font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:.89rem;line-height:1.5}
+
+/* CAROUSEL (generic) */
+.car{position:relative}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{scroll-snap-align:center;flex:0 0 auto}
+.car-btn{position:absolute;top:calc(50% - 10px);transform:translateY(-50%);z-index:6;width:48px;height:48px;border-radius:50%;background:rgba(10,17,32,.82);border:1px solid rgba(47,230,255,.4);color:var(--cyan-2);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 0 22px -6px rgba(47,230,255,.6);transition:.2s}
+.car-btn:hover{background:rgba(47,230,255,.18);transform:translateY(-50%) scale(1.06)}
+.car-btn svg{width:22px;height:22px;stroke:var(--cyan-2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.car-prev{left:-8px}.car-next{right:-8px}
+.swipe-hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px}
+.swipe-hint svg{width:16px;height:16px;stroke:var(--cyan-2);fill:none;stroke-width:2}
+@media(max-width:600px){.car-btn{display:none}}
+
+/* DICAS */
+.dica{flex:0 0 min(440px,85%);background:linear-gradient(160deg,rgba(18,30,56,.72),rgba(7,12,26,.72));border:1px solid var(--line);border-radius:24px;padding:36px 32px;backdrop-filter:blur(6px);position:relative;overflow:hidden;min-height:300px}
+.dica::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(47,230,255,.16),transparent 70%)}
+.dica .num{font-family:'Orbitron';font-weight:900;font-size:4.6rem;line-height:.8;background:linear-gradient(180deg,#fff,#5ff0ff 60%,#0098c9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(47,230,255,.5));margin-bottom:14px}
+.dica h3{font-family:'Sora';font-size:1.18rem;font-weight:700;color:#fff;margin-bottom:12px;text-transform:uppercase;letter-spacing:.3px;line-height:1.2}
+.dica p{color:var(--mut);font-size:.96rem;line-height:1.6;position:relative;z-index:2}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.why-photo{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -30px #000,0 0 50px -20px rgba(47,230,255,.3)}
+.why-photo img{width:100%;height:100%;min-height:400px;object-fit:cover}
+.why-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,7,15,.55),transparent 55%);pointer-events:none}
+.why-photo .tag{position:absolute;left:18px;bottom:18px;background:rgba(6,11,22,.82);backdrop-filter:blur(8px);border:1px solid rgba(47,230,255,.3);border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:11px;z-index:2}
+.why-photo .tag svg{width:26px;height:26px;flex:none;stroke:var(--cyan-2);fill:none;stroke-width:2;filter:drop-shadow(0 0 6px rgba(47,230,255,.7))}
+.why-photo .tag>div{display:flex;flex-direction:column;line-height:1.25}
+.why-photo .tag b{font-family:'Sora';font-weight:800;font-size:1.05rem;line-height:1.1}
+.why-photo .tag span{font-size:11.5px;color:var(--mut)}
+.feat{display:flex;gap:16px;margin-bottom:24px}
+.feat-ic{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(47,230,255,.18),rgba(47,230,255,.04));border:1px solid rgba(47,230,255,.3);box-shadow:inset 0 0 14px rgba(47,230,255,.15)}
+.feat-ic svg{width:24px;height:24px;stroke:var(--cyan-2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(47,230,255,.6))}
+.feat h4{font-family:'Sora';font-size:1.06rem;font-weight:700;margin-bottom:3px}
+.feat p{color:var(--mut);font-size:.92rem}
+
+/* GALLERY album */
+.gslide{flex:0 0 min(500px,86%);height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:pointer}
+.gslide img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gslide:hover img{transform:scale(1.05)}
+.gslide .cap{position:absolute;left:16px;bottom:14px;z-index:2;font-weight:600;font-size:13.5px;color:#fff;background:rgba(6,11,22,.7);backdrop-filter:blur(4px);padding:6px 14px;border-radius:999px;border:1px solid rgba(47,230,255,.3)}
+.gslide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,7,15,.5),transparent 50%)}
+
+/* VIDEOS */
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vid-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:9/13;background:linear-gradient(170deg,rgba(18,30,56,.6),rgba(8,13,26,.6));display:grid;place-items:center;transition:.3s}
+.vid-card:hover{border-color:rgba(47,230,255,.45);box-shadow:0 0 36px -10px rgba(47,230,255,.5)}
+.vid-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.vid-card .play{position:relative;z-index:2;width:72px;height:72px;border-radius:50%;background:rgba(47,230,255,.15);border:1px solid rgba(47,230,255,.5);display:grid;place-items:center;backdrop-filter:blur(4px);box-shadow:0 0 30px -6px rgba(47,230,255,.6)}
+.vid-card .play svg{width:30px;height:30px;fill:var(--cyan-2);margin-left:4px}
+.vid-note{text-align:center;color:var(--mut);font-size:13.5px;margin-top:22px}
+
+/* INSTAGRAM band */
+.ig{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:66px 0;text-align:center}
+.ig::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 50% 50%,rgba(47,230,255,.18),transparent 70%)}
+.ig-ic{width:70px;height:70px;margin:0 auto 20px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#2fe6ff,#0098c9);box-shadow:0 0 40px -8px rgba(47,230,255,.7)}
+.ig-ic svg{width:38px;height:38px;stroke:#04222e;fill:none;stroke-width:2}
+.ig h2{font-family:'Sora';font-weight:800;font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:8px;letter-spacing:-.5px}
+.ig .handle{color:var(--cyan-2);font-size:1.1rem;font-weight:600;margin-bottom:24px;text-shadow:0 0 18px rgba(47,230,255,.4)}
+
+/* CONTACT */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ct-card{background:linear-gradient(160deg,rgba(18,30,56,.55),rgba(8,13,26,.5));border:1px solid var(--line);border-radius:22px;padding:34px;backdrop-filter:blur(6px)}
+.ct-item{display:flex;gap:15px;align-items:flex-start;margin-bottom:22px}
+.ct-item:last-child{margin-bottom:0}
+.ct-ic{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(47,230,255,.12);border:1px solid rgba(47,230,255,.3);box-shadow:inset 0 0 14px rgba(47,230,255,.14)}
+.ct-ic svg{width:23px;height:23px;stroke:var(--cyan-2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(47,230,255,.6))}
+.ct-item h4{font-family:'Sora';font-size:1rem;margin-bottom:2px}
+.ct-item p{color:var(--mut);font-size:.94rem}
+.ct-item a{color:var(--cyan-2);word-break:break-word}
+.hours{list-style:none;margin-top:4px}
+.hours li{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem;color:var(--mut)}
+.hours li:last-child{border-bottom:none}
+.hours li b{color:#fff;font-weight:600}
+.hours li.closed b{color:#ff7a7a}
+.ct-cta{display:flex;flex-direction:column;justify-content:center}
+.ct-cta h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.08;margin-bottom:14px}
+.ct-cta p.ph{color:var(--mut);margin-bottom:12px;font-style:italic}
+.ct-cta p{color:var(--mut);margin-bottom:24px}
+.ct-cta .btn{padding:17px 30px;font-size:16px;align-self:flex-start}
+
+/* FOOTER */
+footer{background:#03060d;border-top:1px solid var(--line);padding:44px 0 26px;position:relative;z-index:2}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+.foot img{height:56px}
+.foot .socs{display:flex;gap:12px}
+.foot .socs a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(120,180,255,.06);border:1px solid var(--line);transition:.2s}
+.foot .socs a:hover{background:rgba(47,230,255,.14);border-color:rgba(47,230,255,.45);box-shadow:0 0 20px -4px rgba(47,230,255,.5)}
+.foot .socs svg{width:19px;height:19px;fill:var(--cyan-2)}
+.foot-bottom{text-align:center;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:#4a5c7e;font-size:12.5px}
+
+/* FLOAT WA */
+.float-wa{position:fixed;right:20px;bottom:22px;z-index:200;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:bob 2.6s ease-in-out infinite}
+.float-wa svg{width:33px;height:33px;fill:#fff}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(3,6,14,.95);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88%;border-radius:12px;box-shadow:0 30px 80px -20px #000,0 0 60px -20px rgba(47,230,255,.4)}
+.lb .x{position:absolute;top:22px;right:26px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.svc-grid{grid-template-columns:repeat(3,1fr)}.vid-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:18px;text-align:center}
+  .hero-logo{margin-bottom:6px}
+  .logo-wrap{width:min(340px,80%)}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .why-grid,.ct-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .sec{padding:64px 0}
+  .svc-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .svc{padding:24px 12px 20px}.ring{width:80px;height:80px}
+  .vid-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .brand .bn{display:none}
+  .foot{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#galeria">Trabalhos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="img/tecnico.jpg" alt="Técnico K5 em serviço"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-logo">
+        <div class="halo"></div>
+        <div class="logo-wrap">
+          <img src="img/logo-k5.png" alt="Logo K5 Instalações">
+          <span class="shine"></span>
+        </div>
+        <div class="logo-sub">Serviços de ar-condicionado e elétrica</div>
+      </div>
+      <div class="hero-txt">
+        <span class="pill"><span class="dot"></span> ORÇAMENTO SEM COMPROMISSO</span>
+        <h1>Climatização e <em>elétrica</em> de alto nível.</h1>
+        <p class="lead">Instalação, manutenção, limpeza, recarga de gás, desinstalação e climatização para eventos — mais toda a parte elétrica. Serviço técnico, seguro e com acabamento impecável.</p>
+        <div class="hero-cta">
+          <a class="btn btn-cyan" href="https://wa.me/5567993248734?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20com%20a%20K5." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#02222e"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            Pedir orçamento grátis
+          </a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="hero-stats">
+          <div class="chip"><b class="c">Seg–Sáb</b><span>Atendimento</span></div>
+          <div class="chip"><b>AC + ⚡</b><span>Climatização & elétrica</span></div>
+          <div class="chip"><b class="c">100%</b><span>Serviço garantido</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq">
+  <div class="marq-track">
+    <span>TCL</span><span class="d">◆</span><span>PHILCO</span><span class="d">◆</span><span>HQ</span><span class="d">◆</span><span>MIDEA</span><span class="d">◆</span><span>SAMSUNG</span><span class="d">◆</span><span>LG</span><span class="d">◆</span><span>GREE</span><span class="d">◆</span><span>SPRINGER</span><span class="d">◆</span><span>ELGIN</span><span class="d">◆</span>
+    <span>TCL</span><span class="d">◆</span><span>PHILCO</span><span class="d">◆</span><span>HQ</span><span class="d">◆</span><span>MIDEA</span><span class="d">◆</span><span>SAMSUNG</span><span class="d">◆</span><span>LG</span><span class="d">◆</span><span>GREE</span><span class="d">◆</span><span>SPRINGER</span><span class="d">◆</span><span>ELGIN</span><span class="d">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Serviços completos de A a Z</h2>
+      <p>Tudo o que seu ar-condicionado e sua instalação elétrica precisam, com um só time de confiança.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg></div></div><h3>Elétrica</h3><p>Quadros, tomadas, disjuntores e fiação dentro da norma, residencial e comercial.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="10" rx="2"/><path d="M6 10h12M6 19c0-1.5 1-2 1-2M11 19c0-1.5 1-2 1-2M16 19c0-1.5 1-2 1-2"/></svg></div></div><h3>Ar Condicionado</h3><p>Instalação de split, inverter e multisplit com vácuo correto e teste final.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 4-4"/></svg></div></div><h3>Eventos</h3><p>Climatização e refrigeração para eventos e ambientes temporários.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><path d="M16 3l5 5M14 5l5 5-9 9H5v-5zM9 21h11"/></svg></div></div><h3>Limpeza</h3><p>Higienização completa e troca de filtros — ar mais gelado e saudável.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 2a6 6 0 00-4 10c.7.7 1 1.3 1 2h6c0-.7.3-1.3 1-2A6 6 0 0012 2z"/></svg></div></div><h3>Dicas</h3><p>Orientação técnica para usar e conservar seu equipamento do jeito certo.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="10" rx="2"/><path d="M6 11h8M18 3l3 3-3 3M21 6h-6"/></svg></div></div><h3>Desinstalação</h3><p>Retirada segura do aparelho para mudança ou reforma, sem danos.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg></div></div><h3>Manutenção</h3><p>Recarga de gás, motor de ventilador, vazamentos e reparos em geral.</p></div>
+      <div class="svc rv"><div class="ring"><div class="ring-in"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div></div><h3>Aquecimento & Ventilação</h3><p>Soluções de aquecimento e ventilação para o seu ambiente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DICAS slider -->
+<section class="sec" id="dicas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Dicas da K5</div>
+      <h2>4 dicas para usar o ar-condicionado de forma eficiente</h2>
+      <p>Pequenos cuidados que economizam energia e fazem seu aparelho durar muito mais.</p>
+    </div>
+    <div class="car" data-carousel>
+      <button class="car-btn car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="car-track rv">
+        <div class="dica"><div class="num">1</div><h3>Efetue a instalação de maneira correta</h3><p>Uma instalação mal feita pode causar problemas graves e até danos irreparáveis ao aparelho. Não deixe seu ar-condicionado nas mãos de amadores — escolha um especialista confiável para fazer o serviço.</p></div>
+        <div class="dica"><div class="num">2</div><h3>Configure na temperatura ideal</h3><p>Forçar o equipamento a temperaturas extremas liga e desliga o motor com mais frequência e pode danificá-lo. Mantenha uma temperatura equilibrada e prolongue a vida útil do aparelho.</p></div>
+        <div class="dica"><div class="num">3</div><h3>Faça limpeza e manutenção periódica</h3><p>Filtros sujos e falta de revisão reduzem o gelo, aumentam a conta de luz e forçam o compressor. Faça a limpeza com regularidade e uma manutenção preventiva para o aparelho render muito mais.</p></div>
+        <div class="dica"><div class="num">4</div><h3>Evite ligar e desligar rapidamente</h3><p>Ligar e desligar o aparelho em curtos intervalos sobrecarrega o compressor e pode causar danos a longo prazo. Deixe o equipamento estabilizar e funcionar de forma contínua.</p></div>
+      </div>
+      <button class="car-btn car-next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> arraste para o lado</div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap why-grid">
+    <div class="why-photo rv">
+      <img src="img/install-tcl.jpg" alt="Instalação profissional de ar-condicionado K5">
+      <div class="tag"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><div><b>Serviço garantido</b><span>Feito do jeito certo</span></div></div>
+    </div>
+    <div>
+      <div class="eyebrow rv">Por que a K5</div>
+      <h2 class="rv head" style="font-weight:800;font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.08;margin-bottom:30px;letter-spacing:-.6px">Confiança, agilidade e acabamento de verdade</h2>
+      <div class="feat rv"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg></div><div><h4>Atendimento ágil</h4><p>Retorno rápido pelo WhatsApp e visita técnica marcada sem enrolação.</p></div></div>
+      <div class="feat rv"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>Ferramentas e técnica certas</h4><p>Bomba de vácuo, manômetro e EPI — trabalho técnico, seguro e bem-feito.</p></div></div>
+      <div class="feat rv"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div><h4>Acabamento impecável</h4><p>Serpentina em cobre, fiação organizada e tudo limpo quando terminamos.</p></div></div>
+      <div class="feat rv"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 12l2.5 2.5L16 9"/></svg></div><div><h4>Residencial, comercial e predial</h4><p>Atendemos casas e empresas com o mesmo cuidado e preço justo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY album -->
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Trabalhos reais</div>
+      <h2>Serviços feitos pela K5</h2>
+      <p>Um álbum dos nossos serviços. Arraste para o lado e toque para ampliar.</p>
+    </div>
+    <div class="car" data-carousel>
+      <button class="car-btn car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="car-track rv">
+        <div class="gslide"><img src="img/install-tcl.jpg" alt="Instalação de ar-condicionado TCL"><span class="cap">Instalação de split</span></div>
+        <div class="gslide"><img src="img/hq-inverter.jpg" alt="Condensadora HQ Inverter"><span class="cap">Inverter 12.000 BTUs</span></div>
+        <div class="gslide"><img src="img/split-interno.jpg" alt="Evaporadora instalada"><span class="cap">Acabamento interno</span></div>
+        <div class="gslide"><img src="img/recarga-gas.jpg" alt="Recarga de gás R-410A"><span class="cap">Recarga de gás</span></div>
+        <div class="gslide"><img src="img/manometros.jpg" alt="Manômetros em serviço"><span class="cap">Leitura técnica</span></div>
+        <div class="gslide"><img src="img/eletrica.jpg" alt="Serviço elétrico"><span class="cap">Conexões elétricas</span></div>
+        <div class="gslide"><img src="img/ferramentas.jpg" alt="Ferramentas e bomba de vácuo"><span class="cap">Equipamento completo</span></div>
+        <div class="gslide"><img src="img/fiacao-externa.jpg" alt="Fiação organizada"><span class="cap">Fiação organizada</span></div>
+        <div class="gslide"><img src="img/limpeza.jpg" alt="Limpeza de ar-condicionado"><span class="cap">Limpeza completa</span></div>
+        <div class="gslide"><img src="img/andaime.jpg" alt="Trabalho em altura"><span class="cap">Trabalho em altura</span></div>
+      </div>
+      <button class="car-btn car-next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> arraste para o lado</div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Em ação</div>
+      <h2>Nossos vídeos</h2>
+      <p>Veja a K5 trabalhando de verdade. Mais vídeos no nosso Instagram.</p>
+    </div>
+    <div class="vid-grid rv">
+      <a class="vid-card" href="https://www.instagram.com/k5_instalacoes/" target="_blank" rel="noopener"><img src="img/tecnico.jpg" alt="Vídeo de instalação"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></a>
+      <a class="vid-card" href="https://www.instagram.com/k5_instalacoes/" target="_blank" rel="noopener"><img src="img/reparo.jpg" alt="Vídeo de manutenção"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></a>
+      <a class="vid-card" href="https://www.instagram.com/k5_instalacoes/" target="_blank" rel="noopener"><img src="img/andaime.jpg" alt="Vídeo de trabalho em altura"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></a>
+    </div>
+    <div class="vid-note">🎥 Em breve, vídeos dos nossos serviços aqui no site.</div>
+  </div>
+</section>
+
+<!-- INSTAGRAM band -->
+<section class="ig">
+  <div class="wrap rv">
+    <div class="ig-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#04222e" stroke="none"/></svg></div>
+    <h2>Acompanhe a K5 no Instagram</h2>
+    <div class="handle">@k5_instalacoes</div>
+    <a class="btn btn-cyan" href="https://www.instagram.com/k5_instalacoes/" target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contato">
+  <div class="wrap ct-grid">
+    <div class="ct-cta rv">
+      <div class="eyebrow">Fale com a gente</div>
+      <h2>Pronto para resolver? É só chamar.</h2>
+      <p class="ph">"Desenvolvido com o objetivo de assegurar um excelente atendimento técnico aos clientes e amigos."</p>
+      <p>Orçamento sem compromisso. Atendemos residências e empresas com agilidade e preço justo.</p>
+      <a class="btn btn-wa" href="https://wa.me/5567993248734?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K5%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        (67) 99324-8734
+      </a>
+    </div>
+    <div class="ct-card rv">
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2z"/></svg></div><div><h4>WhatsApp</h4><p><a href="https://wa.me/5567993248734" target="_blank" rel="noopener">(67) 99324-8734</a></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><h4>E-mail</h4><p><a href="mailto:one1.profissional@gmail.com">one1.profissional@gmail.com</a></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div style="flex:1"><h4>Horário de funcionamento</h4>
+        <ul class="hours">
+          <li><span>Segunda a sexta</span><b>07:00 – 18:30</b></li>
+          <li><span>Sábado</span><b>07:30 – 12:00</b></li>
+          <li class="closed"><span>Domingo</span><b>Fechado</b></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" aria-label="K5 Instalações"><img src="img/logo-k5.png" alt="K5 Instalações"></a>
+      <div class="socs">
+        <a href="https://www.instagram.com/k5_instalacoes/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#2fe6ff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#2fe6ff" stroke="none"/></svg></a>
+        <a href="https://wa.me/5567993248734" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg></a>
+        <a href="mailto:one1.profissional@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="#2fe6ff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> K5 Instalações — Serviços de ar-condicionado e elétrica.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5567993248734?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20com%20a%20K5." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbimg" src="" alt=""></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+// reveal
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  rvs.forEach(el=>io.observe(el));
+  // safety: nothing stays hidden
+  setTimeout(()=>rvs.forEach(el=>el.classList.add('in')),3000);
+}else{rvs.forEach(el=>el.classList.add('in'))}
+// carousels
+document.querySelectorAll('[data-carousel]').forEach(car=>{
+  const track=car.querySelector('.car-track');
+  const step=()=>{const f=track.children[0];return f?f.getBoundingClientRect().width+16:track.clientWidth*.8};
+  const p=car.querySelector('.car-prev'),n=car.querySelector('.car-next');
+  p&&p.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+  n&&n.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+});
+// lightbox (gallery)
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.gslide img').forEach(img=>img.addEventListener('click',()=>{lbimg.src=img.src;lbimg.alt=img.alt;lb.classList.add('open')}));
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// snow — neve natural na página toda
+(function(){
+  const c=document.getElementById('snow');if(!c)return;const ctx=c.getContext('2d');
+  let W,H,F;
+  function build(){
+    W=c.width=innerWidth;H=c.height=innerHeight;
+    const count=Math.max(70,Math.min(320,Math.round(W*H/5200)));
+    F=[...Array(count)].map(()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*2.4+.5,
+      s:Math.random()*.5+.25,              // velocidade de queda (px/frame)
+      ph:Math.random()*6.28,               // fase do balanço
+      am:Math.random()*0.8+0.3             // amplitude do balanço
+    }));
+  }
+  build();addEventListener('resize',build);
+  let t=0;
+  (function draw(){
+    t+=0.012;ctx.clearRect(0,0,W,H);ctx.shadowColor='rgba(130,225,255,.9)';ctx.shadowBlur=6;
+    for(const f of F){
+      ctx.globalAlpha=.45+f.r*.18;ctx.fillStyle='rgb(210,242,255)';
+      const x=f.x+Math.sin(t+f.ph)*f.am*14;
+      ctx.beginPath();ctx.arc(x,f.y,f.r,0,7);ctx.fill();
+      f.y+=f.s;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+    }
+    ctx.globalAlpha=1;requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
