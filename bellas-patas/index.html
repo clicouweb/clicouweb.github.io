@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellas Patas — Pet Shop, Banho & Tosa em Arujá</title>
+<meta name="description" content="Bellas Patas — Pet Shop, Banho e Tosa em Arujá/SP. Banho, tosa na tesoura, hidratação, rações e acessórios. O melhor para o seu pet. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#ff7a18;--orange-d:#e85d04;--amber:#ffb703;
+  --cream:#fff7ee;--cream-2:#ffeeda;--white:#ffffff;
+  --ink:#3a2416;--mut:#8a6f5c;--line:rgba(232,93,4,.14);--wa:#25d366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;position:relative}
+h1,h2,h3,.head{font-family:'Baloo 2',cursive}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;border-radius:999px;padding:14px 26px;font-size:15px;transition:.25s;cursor:pointer;border:none;font-family:'Nunito';white-space:nowrap}
+.btn-wa{background:var(--wa);color:#04371a;box-shadow:0 12px 28px -10px rgba(37,211,102,.6)}
+.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;box-shadow:0 14px 32px -10px rgba(232,93,4,.55)}
+.btn-orange:hover{transform:translateY(-2px);box-shadow:0 18px 42px -10px rgba(232,93,4,.7)}
+.btn-ghost{background:#fff;color:var(--orange-d);border:2px solid var(--cream-2)}
+.btn-ghost:hover{border-color:var(--orange);transform:translateY(-2px)}
+
+/* progress + topbar */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:320;background:linear-gradient(90deg,var(--amber),var(--orange-d));transition:width .1s}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:105;background:linear-gradient(90deg,var(--orange),var(--orange-d));color:#fff;text-align:center;font-size:13px;font-weight:700;padding:9px 14px;transition:transform .35s}
+.topbar.hide{transform:translateY(-100%)}
+
+/* header */
+header{position:fixed;top:38px;left:0;right:0;z-index:100;transition:.3s;padding:12px 0}
+header.scrolled{top:0;background:rgba(255,247,238,.92);backdrop-filter:blur(12px);padding:7px 0;border-bottom:1px solid var(--line);box-shadow:0 8px 30px -18px rgba(232,93,4,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 6px 16px -6px rgba(232,93,4,.5)}
+.brand b{font-family:'Baloo 2';font-weight:800;font-size:20px;color:var(--orange-d);line-height:1}
+.brand span{font-size:10px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;display:block}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:15px;color:var(--ink);font-weight:700;transition:.2s}
+.nav-links a:hover{color:var(--orange-d)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:140px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(780px 540px at 82% 12%,rgba(255,183,3,.22),transparent 60%),radial-gradient(640px 520px at 6% 40%,rgba(255,122,24,.14),transparent 62%)}
+.paws{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.paw{position:absolute;width:38px;opacity:.14;animation:floatPaw linear infinite}
+.paw svg{width:100%;fill:var(--orange)}
+@keyframes floatPaw{0%{transform:translateY(20px) rotate(0);opacity:0}10%{opacity:.16}100%{transform:translateY(-120px) rotate(40deg);opacity:0}}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;background:#fff;border:2px solid var(--cream-2);color:var(--orange-d);padding:8px 18px;border-radius:999px;margin-bottom:20px;box-shadow:0 8px 20px -12px rgba(232,93,4,.4)}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.02;margin-bottom:16px;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--orange-d)}
+.hero p.lead{font-size:clamp(1.05rem,2.2vw,1.22rem);color:var(--mut);max-width:520px;margin-bottom:28px;font-weight:600}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap}
+.hero-stats .st b{font-family:'Baloo 2';font-weight:800;font-size:1.7rem;color:var(--orange-d);display:block;line-height:1}
+.hero-stats .st span{font-size:12.5px;color:var(--mut);font-weight:700}
+.hero-visual{position:relative}
+.hero-visual .blob{position:absolute;inset:-6% -4%;background:linear-gradient(135deg,var(--orange),var(--amber));border-radius:46% 54% 52% 48%/54% 46% 54% 46%;z-index:0;animation:morph 9s ease-in-out infinite;box-shadow:0 30px 60px -24px rgba(232,93,4,.5)}
+@keyframes morph{50%{border-radius:54% 46% 48% 52%/46% 54% 46% 54%}}
+.hero-visual img.main{position:relative;z-index:2;width:100%;border-radius:28px;border:6px solid #fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.35)}
+.hero-visual .badge{position:absolute;z-index:3;width:104px;height:104px;border-radius:50%;left:-22px;bottom:-18px;border:5px solid #fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);animation:bobf 4s ease-in-out infinite}
+@keyframes bobf{50%{transform:translateY(-10px)}}
+
+/* trust */
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;position:relative;z-index:2}
+.trust-in{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:center;align-items:center}
+.trust-in span{font-family:'Baloo 2';font-weight:700;font-size:1rem;color:var(--ink);display:inline-flex;align-items:center;gap:9px}
+.trust-in svg{width:22px;height:22px;stroke:var(--orange);fill:none;stroke-width:2}
+
+/* stats */
+.stats{background:linear-gradient(135deg,var(--orange),var(--orange-d));padding:44px 0;position:relative;z-index:2}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stats .st b{font-family:'Baloo 2';font-weight:800;font-size:clamp(2.2rem,5vw,3rem);color:#fff;display:block;line-height:1}
+.stats .st span{color:#ffe7cf;font-size:.9rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;display:block;font-weight:700}
+
+/* sec */
+.sec{padding:88px 0;position:relative}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.eyebrow{font-family:'Baloo 2';font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.sec-head h2{font-weight:800;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.08;margin-bottom:10px;color:var(--ink)}
+.sec-head p{color:var(--mut);font-size:1.05rem;font-weight:600}
+
+/* serviços */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 26px;transition:.3s;box-shadow:0 14px 30px -24px rgba(232,93,4,.5)}
+.svc:hover{transform:translateY(-8px);box-shadow:0 26px 50px -22px rgba(232,93,4,.55);border-color:rgba(255,122,24,.4)}
+.svc-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,var(--cream-2),#fff);border:1px solid var(--line)}
+.svc-ic svg{width:34px;height:34px;stroke:var(--orange-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.3rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.svc p{color:var(--mut);font-size:.96rem;font-weight:600}
+
+/* antes depois */
+.ad{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ad-item{border-radius:20px;overflow:hidden;border:3px solid var(--cream-2);box-shadow:0 14px 30px -20px rgba(0,0,0,.4);cursor:pointer;transition:.3s;background:#fff}
+.ad-item:hover{transform:translateY(-6px) scale(1.01);border-color:var(--orange)}
+.ad-item img{width:100%;display:block}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.4);min-height:280px}
+
+/* depoimentos */
+.depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.depo{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 14px 30px -24px rgba(232,93,4,.5)}
+.depo .stars{color:var(--amber);letter-spacing:2px;margin-bottom:10px;font-size:1.1rem}
+.depo p{color:var(--ink);font-weight:600;font-style:italic}
+.depo .who{margin-top:14px;display:flex;align-items:center;gap:11px}
+.depo .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;color:#fff}
+.depo .who b{font-size:.96rem;display:block}
+.depo .who span{font-size:12.5px;color:var(--mut)}
+
+/* map */
+.map-wrap{border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 20px 44px -22px rgba(0,0,0,.4);height:360px;margin-top:26px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+
+/* insta band */
+.social{background:linear-gradient(135deg,#ff7a18,#ffb703);text-align:center;padding:60px 0;position:relative;overflow:hidden}
+.social h2{color:#fff;font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.social p{color:#fff6ea;font-weight:700;font-size:1.1rem;margin-bottom:24px}
+.social .socs{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.social .socs a{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--orange-d);font-weight:800;padding:13px 24px;border-radius:999px;transition:.2s}
+.social .socs a:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(0,0,0,.3)}
+.social .socs svg{width:20px;height:20px;fill:var(--orange-d)}
+
+/* contato */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ct-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 14px 30px -24px rgba(232,93,4,.5)}
+.ct-item{display:flex;gap:15px;align-items:flex-start;margin-bottom:22px}
+.ct-item:last-child{margin-bottom:0}
+.ct-ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--cream-2)}
+.ct-ic svg{width:24px;height:24px;stroke:var(--orange-d);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ct-item h4{font-family:'Baloo 2';font-size:1.05rem;margin-bottom:2px}
+.ct-item p,.ct-item a{color:var(--mut);font-size:.96rem;font-weight:600}
+.ct-item a{color:var(--orange-d)}
+.ct-cta{display:flex;flex-direction:column;justify-content:center}
+.ct-cta h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.08;margin-bottom:14px;color:var(--ink)}
+.ct-cta p{color:var(--mut);margin-bottom:24px;font-weight:600}
+.ct-cta .btn{align-self:flex-start;padding:17px 32px;font-size:16px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:44px 0 26px;position:relative;z-index:2}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .brand b{color:#fff}
+.foot .brand span{color:#d8c3b2}
+.foot .socs{display:flex;gap:12px}
+.foot .socs a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:.2s}
+.foot .socs a:hover{background:var(--orange)}
+.foot .socs svg{width:19px;height:19px;fill:#fff}
+.foot-bottom{text-align:center;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#c9b3a2;font-size:12.5px}
+
+/* float wa */
+.wa-tip{position:fixed;right:90px;bottom:36px;z-index:200;background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px -8px rgba(0,0,0,.3);animation:tipbob 3s ease-in-out infinite}
+.wa-tip::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left-color:#fff}
+@keyframes tipbob{50%{transform:translateY(-5px)}}
+.float-wa{position:fixed;right:20px;bottom:22px;z-index:200;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:bob 2.6s ease-in-out infinite}
+.float-wa svg{width:33px;height:33px;fill:#fff}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(40,20,8,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88%;border-radius:14px;box-shadow:0 30px 80px -20px #000}
+.lb .x{position:absolute;top:22px;right:26px;color:#fff;font-size:36px;cursor:pointer;line-height:1}
+
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.svc-grid{grid-template-columns:repeat(2,1fr)}.ad-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:30px;text-align:center}
+  .hero-visual{order:-1;max-width:420px;margin:0 auto}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .ct-grid,.gal,.depo-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .sec{padding:60px 0}
+  .svc-grid{grid-template-columns:1fr}.ad-grid{grid-template-columns:1fr 1fr}
+  .wa-tip{display:none}.stats-grid{grid-template-columns:1fr;gap:16px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .topbar{display:none}
+  header{top:0}
+  .brand>span{display:none}
+}
+</style>
+</head>
+<body id="top">
+<div class="progress" id="prog"></div>
+<div class="topbar" id="topbar">🐾 Agende o banho e a tosa do seu pet pelo WhatsApp — atendemos todos os dias!</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="img/logo-bp.png" alt="Bellas Patas">
+      <span><b>Bellas Patas</b><span>Pet Shop · Banho &amp; Tosa</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#transformacoes">Antes &amp; Depois</a>
+      <a href="#sobre">Galeria</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/5511997264725?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Bellas%20Patas." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+      Agendar
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="paws" id="paws"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <span class="pill">🐶 O melhor para o seu pet, em Arujá</span>
+        <h1>Banho, tosa e muito <em>carinho</em> pro seu melhor amigo.</h1>
+        <p class="lead">Cuidamos do seu pet com amor, segurança e profissionais qualificados. Ele entra lindo e sai ainda mais feliz! 🐾</p>
+        <div class="hero-cta">
+          <a class="btn btn-orange" href="https://wa.me/5511997264725?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Bellas%20Patas." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#transformacoes">Ver transformações</a>
+        </div>
+        <div class="hero-stats">
+          <div class="st"><b>7 dias</b><span>Atendemos na semana toda</span></div>
+          <div class="st"><b>100%</b><span>Amor pelo seu pet</span></div>
+          <div class="st"><b>+Marcas</b><span>Royal Canin, Premier, Hill's</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="blob"></div>
+        <img class="main" src="img/pets-grupo.jpg" alt="Pets felizes no Bellas Patas">
+        <img class="badge" src="img/logo-bp.png" alt="Bellas Patas">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-in">
+    <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg> Atendimento carinhoso</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg> Profissionais qualificados</span>
+    <span><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6a4 4 0 018 0v3"/></svg> Ambiente seguro e acolhedor</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-grid rv">
+    <div class="st"><b data-count="7" data-suffix=" dias">0</b><span>Abertos na semana toda</span></div>
+    <div class="st"><b data-count="6" data-suffix="+">0</b><span>Serviços para o seu pet</span></div>
+    <div class="st"><b data-count="100" data-suffix="%">0</b><span>Carinho em cada banho</span></div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Tudo que o seu pet precisa</h2>
+      <p>Do banho ao carinho, cuidamos de cada detalhe para o seu melhor amigo.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M4 13c0-1 1-2 3-2h10c2 0 3 1 3 2 0 2-1 3-2 5s-2 2-3 2-2-1-3-1-1.5 1-3 1-2-0-3-2-2-3-2-5z"/><path d="M8 7l1 2M12 6v2M16 7l-1 2"/></svg></div><h3>Banho completo</h3><p>Banho higiênico com produtos de qualidade, deixando seu pet cheiroso e macio.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></div><h3>Tosa na tesoura</h3><p>Tosa na tesoura e tosa no padrão da raça, feita com capricho e segurança.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 01-10 0c0-2.5 2-5 5-9z"/></svg></div><h3>Hidratação</h3><p>Hidratação para deixar os pelos do seu pet brilhantes, soltos e saudáveis.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M8 20l-2-2 8-8 2 2zM14 8l3-3a2.8 2.8 0 014 4l-3 3"/></svg></div><h3>Unhas &amp; ouvidos</h3><p>Corte de unhas e limpeza de ouvidos no cuidado completo do seu melhor amigo.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M7 10h10l-1 9a2 2 0 01-2 2H10a2 2 0 01-2-2zM9 10V7a3 3 0 016 0v3"/></svg></div><h3>Rações &amp; petiscos</h3><p>As melhores marcas para cães e gatos: Royal Canin, Premier e Hill's.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="2.4"/><circle cx="15" cy="8" r="2.4"/><circle cx="6" cy="13" r="2.2"/><circle cx="18" cy="13" r="2.2"/><path d="M12 12c-2.5 0-4.5 2-4.5 4S9 21 12 21s4.5-1 4.5-3-2-4-4.5-4z"/></svg></div><h3>Acessórios &amp; higiene</h3><p>Brinquedos, roupinhas e produtos de higiene para o dia a dia do seu pet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES & DEPOIS -->
+<section class="sec ad" id="transformacoes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Transformações reais</div>
+      <h2>Antes &amp; Depois 🐾</h2>
+      <p>Veja a diferença de um banho e tosa feito com amor. Toque para ampliar!</p>
+    </div>
+    <div class="ad-grid rv">
+      <div class="ad-item"><img src="img/ad1.jpg" alt="Antes e depois de banho e tosa"></div>
+      <div class="ad-item"><img src="img/ad2.jpg" alt="Antes e depois de banho e tosa"></div>
+      <div class="ad-item"><img src="img/ad3.jpg" alt="Antes e depois de banho e tosa"></div>
+      <div class="ad-item"><img src="img/ad4.jpg" alt="Antes e depois de banho e tosa"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA / SOBRE -->
+<section class="sec" id="sobre">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Nossos clientes</div>
+      <h2>Patinhas felizes 🐶🐱</h2>
+      <p>Cada pet que passa por aqui vira parte da família Bellas Patas.</p>
+    </div>
+    <div class="gal rv">
+      <img src="img/pets-grupo.jpg" alt="Pets felizes">
+      <img src="img/pet-destaque.jpg" alt="Pet após o banho e tosa">
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Depoimentos</div>
+      <h2>O que dizem os tutores</h2>
+    </div>
+    <div class="depo-grid rv">
+      <div class="depo"><div class="stars">★★★★★</div><p>"Meu cachorro sempre volta cheiroso e lindo! A equipe tem o maior cuidado e carinho. Super recomendo!"</p><div class="who"><div class="av">A</div><div><b>Ana P.</b><span>Tutora do Thor</span></div></div></div>
+      <div class="depo"><div class="stars">★★★★★</div><p>"Melhor pet shop de Arujá! Atendimento nota 10 e a tosa fica perfeita. Minha gata ama vir aqui."</p><div class="who"><div class="av">M</div><div><b>Marcos L.</b><span>Tutor da Mel</span></div></div></div>
+      <div class="depo"><div class="stars">★★★★★</div><p>"Ambiente seguro e pessoal muito atencioso. Agendei pelo WhatsApp num instante. Virei cliente fiel!"</p><div class="who"><div class="av">J</div><div><b>Juliana S.</b><span>Tutora da Nina</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social">
+  <div class="wrap rv">
+    <h2>Siga a gente e veja mais fofura! 🐾</h2>
+    <p>Fotos, transformações e novidades todos os dias.</p>
+    <div class="socs">
+      <a href="https://www.instagram.com/bellaspatasoficial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e85d04" stroke="none"/></svg> @bellaspatasoficial</a>
+      <a href="https://www.facebook.com/people/Pet-Shop-Bellas-Patas-Banho-E-Tosa/61586693277099/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#e85d04"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg> Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec" id="contato">
+  <div class="wrap ct-grid">
+    <div class="ct-cta rv">
+      <div class="eyebrow">Agende agora</div>
+      <h2>Bora deixar seu pet lindo? 🐶</h2>
+      <p>Chame no WhatsApp e agende o banho e a tosa. Atendemos todos os dias, com todo o carinho!</p>
+      <a class="btn btn-wa" href="https://wa.me/5511997264725?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20no%20Bellas%20Patas." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        (11) 99726-4725
+      </a>
+    </div>
+    <div class="ct-card rv">
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2z"/></svg></div><div><h4>WhatsApp</h4><p><a href="https://wa.me/5511997264725" target="_blank" rel="noopener">(11) 99726-4725</a></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Endereço</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Rua%20Aires%20Monteiro%2C%20152%2C%20Center%20Ville%2C%20Aruj%C3%A1%20-%20SP" target="_blank" rel="noopener">Rua Aires Monteiro, 152 — Center Ville, Arujá/SP</a></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h4>Horário</h4><p>Segunda a domingo, das 09:30 às 20:00</p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e85d04" stroke="none"/></svg></div><div><h4>Instagram</h4><p><a href="https://www.instagram.com/bellaspatasoficial/" target="_blank" rel="noopener">@bellaspatasoficial</a></p></div></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="map-wrap rv"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Bellas Patas" src="https://www.google.com/maps?q=Rua%20Aires%20Monteiro%2C%20152%2C%20Center%20Ville%2C%20Aruj%C3%A1%20-%20SP&output=embed"></iframe></div></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand"><img src="img/logo-bp.png" alt="Bellas Patas" style="width:50px;height:50px;border-radius:50%"><span><b>Bellas Patas</b><span>Pet Shop · Banho &amp; Tosa</span></span></a>
+      <div class="socs">
+        <a href="https://www.instagram.com/bellaspatasoficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/people/Pet-Shop-Bellas-Patas-Banho-E-Tosa/61586693277099/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0022 12z"/></svg></a>
+        <a href="https://wa.me/5511997264725" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> Bellas Patas — Pet Shop, Banho &amp; Tosa · Arujá/SP</div>
+  </div>
+</footer>
+
+<div class="wa-tip">Agende aqui 🐾</div>
+<a class="float-wa" href="https://wa.me/5511997264725?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Bellas%20Patas." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbimg" src="" alt=""></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const hdr=document.getElementById('hdr'),topbar=document.getElementById('topbar'),prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const s=scrollY;hdr.classList.toggle('scrolled',s>40);if(topbar)topbar.classList.toggle('hide',s>40);const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+// reveal
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});rvs.forEach(el=>io.observe(el));setTimeout(()=>rvs.forEach(el=>el.classList.add('in')),3000);}else{rvs.forEach(el=>el.classList.add('in'))}
+// counters
+const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let n=0;const stp=Math.max(1,end/55);const t=setInterval(()=>{n+=stp;if(n>=end){n=end;clearInterval(t)}el.textContent=Math.round(n)+suf;},22);cio.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(c=>cio.observe(c));
+// patinhas flutuando
+(function(){const box=document.getElementById('paws');if(!box)return;const pawSVG='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><ellipse cx="5" cy="9" rx="2.4" ry="3.2"/><ellipse cx="9.5" cy="6" rx="2.4" ry="3.4"/><ellipse cx="14.5" cy="6" rx="2.4" ry="3.4"/><ellipse cx="19" cy="9" rx="2.4" ry="3.2"/></svg>';
+ for(let i=0;i<10;i++){const d=document.createElement('div');d.className='paw';d.style.left=(Math.random()*95)+'%';d.style.top=(Math.random()*90)+'%';const sz=24+Math.random()*34;d.style.width=sz+'px';d.style.animationDuration=(6+Math.random()*6)+'s';d.style.animationDelay=(Math.random()*6)+'s';d.innerHTML=pawSVG;box.appendChild(d);}
+})();
+// lightbox
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.ad-item img, .gal img').forEach(img=>img.addEventListener('click',()=>{lbimg.src=img.src;lbimg.alt=img.alt;lb.classList.add('open')}));
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
