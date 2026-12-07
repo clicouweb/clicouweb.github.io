@@ -246,6 +246,27 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 .fachada-banner img{width:100%;max-height:440px;object-fit:cover;display:block}
 .fachada-banner .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 32px 22px;background:linear-gradient(0deg,rgba(15,8,6,.82),transparent);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
 
+/* ===== Fogo realista ===== */
+.fire-layer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.trust{background:#2a0a06;position:relative;overflow:hidden}
+.trust .wrap{position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.trust .t b{text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.menu-card .mhead{background:#2a0a06;position:relative;overflow:hidden}
+.menu-card .mhead h3,.menu-card .mhead .sizes{position:relative;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+
+/* Cardápio com foto (mais rico) */
+.menu-layout{display:grid;grid-template-columns:.72fr 1.4fr;gap:26px;align-items:stretch}
+.menu-photo{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--shadow-sm);min-height:360px;background:#eee}
+.menu-photo img{width:100%;height:100%;object-fit:cover}
+.menu-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(0deg,rgba(15,8,6,.85),transparent);color:#fff;font-weight:800;font-size:.98rem;display:flex;gap:8px;align-items:center}
+
+/* Cards extra com chamas */
+.mx{position:relative;overflow:hidden;padding:32px 22px 20px}
+.mx .fire-strip{position:absolute;top:0;left:0;right:0;bottom:auto;height:17px;z-index:1}
+.mx b,.mx span{position:relative;z-index:2}
+.mx:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(232,50,27,.3)}
+.mx{transition:.3s}
+
 /* Responsive */
 @media(max-width:900px){
   nav.main,.nav-cta .btn{display:none}
@@ -263,6 +284,8 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
   .gallery figure.feat{grid-column:span 2;grid-row:span 2}
   .esf-cols{grid-template-columns:1fr}
   .esf-top{flex-direction:column;align-items:stretch;text-align:center}
+  .menu-layout{grid-template-columns:1fr}
+  .menu-photo{min-height:220px}
   .menu-extra{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,1fr)}
   .reel-grid{grid-template-columns:1fr}
@@ -298,6 +321,25 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
     <path fill="url(#flameIn)" d="M50 38c2.4 5 7 7 6.6 13-.3 5-3.6 8-6.6 8s-6.3-3-6.6-8C43 45 47.6 43 50 38Z"/>
     <ellipse cx="50" cy="60" rx="3.4" ry="4.6" fill="#2f7bd0" opacity=".85"/>
   </symbol>
+</defs></svg>
+
+<!-- Fogo realista animado (compartilhado) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="fireGrad" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#3d0804"/>
+    <stop offset=".32" stop-color="#b01810"/>
+    <stop offset=".58" stop-color="#ee5415"/>
+    <stop offset=".8" stop-color="#ff9c1f"/>
+    <stop offset="1" stop-color="#ffe27a"/>
+  </linearGradient>
+  <filter id="fireFilter" x="-25%" y="-25%" width="150%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="3" seed="8" stitchTiles="stitch" result="n">
+      <animate attributeName="baseFrequency" dur="7s" values="0.012 0.028;0.016 0.044;0.013 0.034;0.012 0.028" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="44" xChannelSelector="R" yChannelSelector="G">
+      <animate attributeName="scale" dur="5s" values="32;58;40;32" repeatCount="indefinite"/>
+    </feDisplacementMap>
+  </filter>
 </defs></svg>
 
 <!-- Topbar -->
@@ -362,7 +404,7 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 </section>
 
 <!-- Trust -->
-<div class="trust"><div class="wrap">
+<div class="trust"><svg class="fire-layer" viewBox="0 0 600 120" preserveAspectRatio="none"><rect width="600" height="120" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><div class="wrap">
   <div class="t"><b>+9 mil</b><span>seguidores no Instagram</span></div>
   <div class="t"><b>4.8★</b><span>nota dos clientes</span></div>
   <div class="t"><b>2020</b><span>servindo o Aero Rancho</span></div>
@@ -479,22 +521,26 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
       <h2 class="sec">Prato cheio, do seu tamanho</h2>
       <p>Escolha o tamanho ideal: P (pequeno), M (médio) ou G (grande). Serve bem e mata a fome de verdade.</p>
     </div>
-    <div class="menu-card reveal">
-      <div class="mhead">
-        <h3>🍽️ Pratos do dia</h3>
-        <div class="sizes"><span>P</span><span>M</span><span>G</span></div>
+    <div class="menu-layout reveal">
+      <figure class="menu-photo"><img src="img/g-almoco.jpg" alt="Prato de almoço bife à cavalo da Dona Lenha" loading="lazy"><figcaption>🔥 Feito na hora, servido quentinho</figcaption></figure>
+      <div class="menu-card">
+        <div class="mhead">
+          <svg class="fire-layer" viewBox="0 0 600 90" preserveAspectRatio="none"><rect width="600" height="90" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg>
+          <h3>🍽️ Pratos do dia</h3>
+          <div class="sizes"><span>P</span><span>M</span><span>G</span></div>
+        </div>
+        <div class="menu-row"><div class="name">Bife à cavalo <small>Arroz, feijão, salada, batata frita e ovo</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+        <div class="menu-row"><div class="name">Bife empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+        <div class="menu-row"><div class="name">Bife à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
+        <div class="menu-row"><div class="name">Frango empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+        <div class="menu-row"><div class="name">Frango à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
+        <div class="menu-row"><div class="name">Prato FIT <small>Opção leve e equilibrada</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
       </div>
-      <div class="menu-row"><div class="name">Bife à cavalo <small>Arroz, feijão, salada, batata frita e ovo</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
-      <div class="menu-row"><div class="name">Bife empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
-      <div class="menu-row"><div class="name">Bife à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
-      <div class="menu-row"><div class="name">Frango empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
-      <div class="menu-row"><div class="name">Frango à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
-      <div class="menu-row"><div class="name">Prato FIT <small>Opção leve e equilibrada</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
     </div>
     <div class="menu-extra reveal">
-      <div class="mx"><b>🍕 Pizza Grande</b><span>8 fatias · 2 sabores</span><span class="v">R$ 46</span></div>
-      <div class="mx"><b>🍕 Brotinho</b><span>Individual</span><span class="v">a partir de R$ 20</span></div>
-      <div class="mx"><b>🥟 Esfihas</b><span>Assadas na hora</span><span class="v">R$ 3</span></div>
+      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🍕 Pizza Grande</b><span>8 fatias · 2 sabores</span><span class="v">R$ 46</span></div>
+      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🍕 Brotinho</b><span>Individual</span><span class="v">a partir de R$ 20</span></div>
+      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🥟 Esfihas</b><span>Assadas na hora</span><span class="v">R$ 3</span></div>
     </div>
     <p class="menu-note reveal">* Valores de referência. Consulte o cardápio completo e combos no WhatsApp ou pelo link de pedidos.</p>
   </div>
