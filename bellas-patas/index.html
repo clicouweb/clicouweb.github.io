@@ -201,8 +201,8 @@ footer{background:var(--ink);color:#fff;padding:44px 0 26px;position:relative;z-
 .emblem{position:relative;width:min(100%,400px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto;animation:floate 6s ease-in-out infinite}
 .emblem .glow{position:absolute;width:82%;height:82%;border-radius:50%;background:radial-gradient(circle,rgba(255,122,24,.32),transparent 66%);filter:blur(14px)}
 .emblem .ring{position:absolute;inset:0;animation:spin 16s linear infinite;z-index:2}
-.emblem .disc{position:relative;z-index:1;width:70%;height:70%;border-radius:50%;overflow:hidden;background:#ff7a18;box-shadow:0 20px 44px -18px rgba(0,0,0,.4);border:5px solid #fff}
-.emblem .disc img{width:100%;height:100%;object-fit:cover}
+.emblem .disc{position:relative;z-index:1;width:72%;height:66%;border-radius:20px;overflow:hidden;background:#ff7a18;box-shadow:0 20px 44px -18px rgba(0,0,0,.4);border:5px solid #fff}
+.emblem .disc img{width:100%;height:100%;object-fit:contain}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes floate{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
