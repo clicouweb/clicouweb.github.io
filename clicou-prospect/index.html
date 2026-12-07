@@ -262,46 +262,81 @@ function addLeads(arr){
   leads.sort((a,b)=>b.score-a.score);save();return added;
 }
 
-/* ---------- BUSCA (Nominatim / OpenStreetMap) ---------- */
+/* ---------- BUSCA (Overpass por categoria + Nominatim por nome) ---------- */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function nicheTags(n){n=n.toLowerCase();const t=[];const add=(...a)=>a.forEach(x=>t.push(x));
+  if(/pet|veterin|animal|ra[çc][aã]o/.test(n))add('shop=pet','amenity=veterinary');
+  if(/pizza|restaur|comida|trattoria|cantina|churrasc/.test(n))add('amenity=restaurant');
+  if(/lanch|burg|hamb|fast|hot ?dog|p[aã]o ?de ?queijo|salgad/.test(n))add('amenity=fast_food');
+  if(/padaria|panific|bakery/.test(n))add('shop=bakery');
+  if(/farm[aá]c|drogaria/.test(n))add('amenity=pharmacy');
+  if(/sal[aã]o|cabele|beleza|est[eé]tic|manicure|unha|spa/.test(n))add('shop=hairdresser','shop=beauty');
+  if(/barbe/.test(n))add('shop=hairdresser');
+  if(/academia|fitness|cross|muscula|pilates/.test(n))add('leisure=fitness_centre');
+  if(/dent|odonto/.test(n))add('amenity=dentist');
+  if(/cl[ií]nic|sa[uú]de|m[eé]dic|fisio|laborat/.test(n))add('amenity=clinic','amenity=doctors');
+  if(/mercad|supermerc|hortifruti|emp[oó]rio|mercearia/.test(n))add('shop=supermarket','shop=convenience','shop=greengrocer');
+  if(/\bbar\b|pub|cervej|boteco|adega/.test(n))add('amenity=bar');
+  if(/caf[eé]|cafeteria/.test(n))add('amenity=cafe');
+  if(/a[çc]a[ií]|sorvete|gelato|doceria/.test(n))add('amenity=ice_cream','shop=confectionery');
+  if(/oficina|mec[aâ]nic|auto ?center|funilaria|borracharia/.test(n))add('shop=car_repair');
+  if(/[oó]tica/.test(n))add('shop=optician');
+  if(/roupa|moda|boutique|vestu[aá]rio|calçad/.test(n))add('shop=clothes','shop=shoes');
+  if(/m[oó]vel|m[oó]veis|decora/.test(n))add('shop=furniture');
+  if(/constru|material b/.test(n))add('shop=doityourself','shop=hardware');
+  return t;}
+async function overpassScan(bbox,niche,qtd){
+  const re=escRe(niche);const tags=nicheTags(niche);
+  let parts=tags.map(tg=>{const[k,v]=tg.split('=');return `nwr["${k}"="${v}"](${bbox});`}).join('');
+  parts+=`nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});`;
+  const oq=`[out:json][timeout:25];(${parts});out tags center ${Math.min(qtd*3,150)};`;
+  for(let i=0;i<2;i++){
+    try{const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(oq)});
+      const txt=await r.text();if(r.ok&&/^\s*\{/.test(txt)){return (JSON.parse(txt).elements||[]).filter(e=>e.tags&&e.tags.name);}}catch(e){}
+    if(i===0)await new Promise(r=>setTimeout(r,1500));
+  }
+  return null;
+}
+async function nominatimScan(niche,bairro,city,uf,qtd){
+  const term=[niche,bairro,city,uf].filter(Boolean).join(' ');
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&namedetails=1&countrycodes=br&limit='+Math.min(qtd*2,50)+'&q='+encodeURIComponent(term);
+  const j=await fetch(url).then(r=>r.json());
+  const BIZ=['amenity','shop','office','craft','tourism','leisure','healthcare'];const out=[];const seen=new Set();
+  for(const x of j){if(!BIZ.includes(x.class))continue;const name=(x.namedetails&&x.namedetails.name)||x.name||'';if(!name)continue;const k=name.toLowerCase();if(seen.has(k))continue;seen.add(k);
+    const t=x.extratags||{};const a=x.address||{};
+    out.push({name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',category:x.type||niche,address:[a.road,a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
+    if(out.length>=qtd)break;}
+  return out;
+}
 async function scan(){
   const niche=document.getElementById('o-niche').value.trim();
   const city=document.getElementById('o-city').value.trim();
   const uf=document.getElementById('o-uf').value.trim();
   const bairro=document.getElementById('o-bairro').value.trim();
   const qtd=parseInt(document.getElementById('o-qtd').value)||20;
-  const st=document.getElementById('scan-status');
-  const btn=document.getElementById('btn-scan');
+  const st=document.getElementById('scan-status');const btn=document.getElementById('btn-scan');
   if(!niche||!city){toast('Preencha nicho e cidade');return}
-  btn.disabled=true;st.textContent='Buscando negócios...';
+  btn.disabled=true;st.textContent='Localizando a cidade...';
   try{
-    const term=[niche,bairro,city,uf,'Brasil'].filter(Boolean).join(', ');
-    const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&namedetails=1&countrycodes=br&limit='+Math.min(qtd*2,50)+'&q='+encodeURIComponent(term);
-    const r=await fetch(url);
-    if(!r.ok)throw new Error('servidor respondeu '+r.status);
-    const j=await r.json();
-    const BIZ=['amenity','shop','office','craft','tourism','leisure','healthcare'];
-    const out=[];const seen=new Set();
-    for(const x of j){
-      if(!BIZ.includes(x.class))continue;
-      const name=(x.namedetails&&x.namedetails.name)||x.name||'';
-      if(!name)continue;const key=name.toLowerCase();if(seen.has(key))continue;seen.add(key);
-      const t=x.extratags||{};const a=x.address||{};
-      out.push({name,
-        phone:t['contact:phone']||t.phone||t['contact:mobile']||'',
-        site:t.website||t['contact:website']||'',
-        instagram:t['contact:instagram']||'',
-        email:t['contact:email']||t.email||'',
-        category:x.type||niche,
-        address:[a.road,a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city].filter(Boolean).join(', ')||city,
-        rating:null,reviews:null,
-        lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
-      if(out.length>=qtd)break;
+    const gq=encodeURIComponent((bairro?bairro+', ':'')+city+', '+uf+', Brasil');
+    const geo=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q='+gq).then(r=>r.json());
+    if(!geo||!geo.length){st.textContent='Cidade não encontrada. Confira o nome (ex: Arujá).';return}
+    const bb=geo[0].boundingbox.map(parseFloat);const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
+    st.textContent='Varrendo os negócios...';
+    let out=[];
+    const raw=await overpassScan(bbox,niche,qtd);
+    if(raw){
+      const reI=new RegExp(escRe(niche),'i');raw.sort((a,b)=>(reI.test(b.tags.name)?1:0)-(reI.test(a.tags.name)?1:0));
+      const seen=new Set();
+      for(const e of raw){const t=e.tags;const k=t.name.toLowerCase();if(seen.has(k))continue;seen.add(k);
+        out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',category:t.shop||t.amenity||t.craft||t.leisure||niche,address:[t['addr:street'],t['addr:suburb'],city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:e.lat||(e.center&&e.center.lat),lon:e.lon||(e.center&&e.center.lon)});
+        if(out.length>=qtd)break;}
     }
-    if(!out.length){st.textContent='Nenhum negócio achado para "'+niche+'" em '+city+'. Tente um termo mais simples (ex: "pizza", "pet", "salão") ou use Importar lista.';return}
+    if(!out.length){st.textContent='Buscando por nome...';out=await nominatimScan(niche,bairro,city,uf,qtd);}
+    if(!out.length){st.textContent='Nenhum negócio achado para "'+niche+'" em '+city+'. Tente outro termo (ex: "restaurante", "farmácia") ou use Importar lista.';return}
     const added=addLeads(out);
     st.textContent='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.';
-    toast(added+' leads adicionados');
-    if(added)switchView('radar');
+    toast(added+' leads adicionados');if(added)switchView('radar');
   }catch(err){st.textContent='Não consegui buscar agora ('+err.message+'). Aguarde alguns segundos e tente de novo.';}
   finally{btn.disabled=false;}
 }
