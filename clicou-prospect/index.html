@@ -256,6 +256,8 @@ function waNumber(phone){let d=onlyDigits(phone);if(!d)return '';if(d.length<=11
 function hasSite(l){return !!(l.site&&l.site.trim())}
 function hasPhone(l){return !!onlyDigits(l.phone)}
 function num(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
+function instaUrl(v){if(!v)return '';v=String(v).trim();if(/^https?:/i.test(v))return v;if(/instagram\.com|facebook\.com|fb\.com/i.test(v))return 'https://'+v.replace(/^\/+/,'');return 'https://instagram.com/'+v.replace(/^@/,'');}
+function findInstaUrl(l){return 'https://www.google.com/search?q='+encodeURIComponent((l.name||'')+' '+(l.address?l.address.split(',').slice(-1)[0].trim():'')+' instagram');}
 
 /* ---------- pontuação ---------- */
 function scoreLead(l){
@@ -329,7 +331,7 @@ async function nominatimScan(niche,bairro,city,uf,qtd){
   const BIZ=['amenity','shop','office','craft','tourism','leisure','healthcare'];const out=[];const seen=new Set();
   for(const x of j){if(!BIZ.includes(x.class))continue;const name=(x.namedetails&&x.namedetails.name)||x.name||'';if(!name)continue;const k=name.toLowerCase();if(seen.has(k))continue;seen.add(k);
     const t=x.extratags||{};const a=x.address||{};
-    out.push({name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',category:x.type||niche,address:[a.road,a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
+    out.push({name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||t.instagram||'',email:t['contact:email']||t.email||'',category:x.type||niche,address:[a.road,a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
     if(out.length>=qtd)break;}
   return out;
 }
@@ -354,7 +356,7 @@ async function scan(){
       const reI=new RegExp(escRe(niche),'i');raw.sort((a,b)=>(reI.test(b.tags.name)?1:0)-(reI.test(a.tags.name)?1:0));
       const seen=new Set();
       for(const e of raw){const t=e.tags;const k=t.name.toLowerCase();if(seen.has(k))continue;seen.add(k);
-        out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',category:t.shop||t.amenity||t.craft||t.leisure||niche,address:[t['addr:street'],t['addr:suburb'],city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:e.lat||(e.center&&e.center.lat),lon:e.lon||(e.center&&e.center.lon)});
+        out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||t.instagram||'',email:t['contact:email']||t.email||'',category:t.shop||t.amenity||t.craft||t.leisure||niche,address:[t['addr:street'],t['addr:suburb'],city].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:e.lat||(e.center&&e.center.lat),lon:e.lon||(e.center&&e.center.lon)});
         if(out.length>=qtd)break;}
     }
     if(!out.length){st.textContent='Buscando por nome...';out=await nominatimScan(niche,bairro,city,uf,qtd);}
@@ -422,11 +424,13 @@ function cardHTML(l){
     <div class="meta">
       ${hasPhone(l)?'<span>📞 '+esc(l.phone)+'</span>':''}
       ${hasSite(l)?'<span>🌐 <a href="'+site(l.site)+'" target="_blank">'+esc(l.site)+'</a></span>':''}
+      ${(l.social||l.instagram)?'<span>📸 <a href="'+instaUrl(l.social||l.instagram)+'" target="_blank">'+esc((l.social||l.instagram)).replace(/^https?:\/\/(www\.)?/,'')+'</a></span>':''}
     </div>
     <div class="why">${l.why.join(' · ')}</div>
     <div class="acts">
       <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
       <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
+      ${(l.social||l.instagram)?'':'<a class="btn btn-gh btn-sm" href="'+findInstaUrl(l)+'" target="_blank" title="Procurar o Instagram no Google">🔎 Achar Insta</a>'}
       <select class="stage-sel" onchange="setStage('${l.id}',this.value)">
         ${['mapa','avaliacoes','site','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
       </select>
@@ -485,7 +489,7 @@ function applyColors(id){const l=leads.find(x=>x.id===id);if(!l)return null;cons
 function previewDemo(id){const l=applyColors(id);if(l)previewHTML(demoHTML(l));}
 function downloadDemo(id){const l=applyColors(id);if(l)downloadHTML(slug(l.name)+'.html',demoHTML(l));}
 function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
-  const dc=nicheColors(l);const c1=l.c1||dc[0];const c2=l.c2||dc[1];
+  const dc=nicheColors(l);const c1=l.c1||dc[0];const c2=l.c2||dc[1];const soc=l.social||instaUrl(l.instagram)||'';
   const already=l.demoUrl?`<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe">✅ Já publicado: <a href="${l.demoUrl}" target="_blank" style="font-weight:700">${l.demoUrl}</a></div>`:'';
   openModal(`<span class="close" onclick="closeModal()">×</span><h2>Demo de site — ${esc(l.name)}</h2>
     <p class="muted">Escolha as cores da marca do comércio (olhe o Instagram/fachada deles) e clique em publicar — o site sobe no seu GitHub e devolve o link pronto.</p>
@@ -495,7 +499,7 @@ function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
       <span class="muted">clique em 👁 Prévia pra ver</span>
     </div>
     <label style="font-size:.85rem;font-weight:700">Instagram ou Facebook do cliente (opcional)</label>
-    <input id="dsocial" value="${l.social?esc(l.social):''}" placeholder="https://instagram.com/cliente">
+    <input id="dsocial" value="${esc(soc)}" placeholder="https://instagram.com/cliente">
     <p class="muted" style="margin:6px 0 2px">Vira um botão de redes no site. 💡 Pra eu criar o site com as <b>cores, fotos e serviços reais</b> do Instagram deles, cole o link aqui no chat que eu analiso e monto sob medida.</p>
     ${already}
     <div class="row" style="margin:14px 0">
@@ -543,8 +547,8 @@ function demoHTML(l){
   const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Vim pelo site e quero saber mais / agendar.'):'#';
   const cidade=l.address?esc(l.address.split(',').slice(-1)[0].trim()):'sua região';
   const ini=esc((l.name||'?').trim().charAt(0).toUpperCase());
-  const social=l.social?esc(l.social.trim()):'';
-  let socialHandle='Redes sociais',socialIco='🌐';if(social){const mi=l.social.match(/instagram\.com\/([^\/?#]+)/i);const mf=l.social.match(/facebook\.com\/([^\/?#]+)/i);if(mi){socialHandle='@'+mi[1];socialIco='📸';}else if(mf){socialHandle=mf[1].replace(/\+/g,' ');socialIco='👍';}}
+  const socRaw=l.social||instaUrl(l.instagram)||'';const social=socRaw?esc(socRaw):'';
+  let socialHandle='Redes sociais',socialIco='🌐';if(socRaw){const mi=socRaw.match(/instagram\.com\/([^\/?#]+)/i);const mf=socRaw.match(/facebook\.com\/([^\/?#]+)/i);if(mi){socialHandle='@'+mi[1];socialIco='📸';}else if(mf){socialHandle=mf[1].replace(/\+/g,' ');socialIco='👍';}}
   let T={c1:'#ff7a18',c2:'#13233d',emoji:'🏪',eyebrow:'Atendimento de qualidade perto de você',
     h1:['Qualidade e cuidado','pra você'],
     lead:'Atendimento próximo e de confiança, do jeito que você merece — pertinho de você.',
