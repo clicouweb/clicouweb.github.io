@@ -113,7 +113,8 @@ h2.sec{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;line-height:1.05;let
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--flame-y),var(--flame-o),var(--flame-r));transform:scaleX(0);transform-origin:left;transition:.35s}
 .card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
 .card:hover::before{transform:scaleX(1)}
-.card .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:linear-gradient(135deg,#fff2e0,#ffe2c4);margin-bottom:18px}
+.card .ic{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:linear-gradient(135deg,#fff2e0,#ffe2c4);margin-bottom:18px;overflow:hidden}
+.card .ic img{width:100%;height:100%;object-fit:cover;display:block}
 .card.acai .ic{background:linear-gradient(135deg,#efe0f7,#e3cbf2)}
 .card h3{font-size:1.28rem;font-weight:800;margin-bottom:8px;color:var(--ink)}
 .card p{color:#7a5e50;font-size:.96rem;font-weight:600}
@@ -124,11 +125,11 @@ h2.sec{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;line-height:1.05;let
 .promos .eyebrow::before{background:var(--flame-y)}
 .promos h2.sec{color:#fff}
 .promo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:10px}
-.promo{border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;padding:30px;color:#fff;box-shadow:var(--shadow)}
+.promo{border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-start;min-height:300px;padding:30px;color:#fff;box-shadow:var(--shadow)}
 .promo.p1{background:linear-gradient(0deg,rgba(15,8,6,.92),rgba(15,8,6,.35)),url('img/promo34.jpg') center/cover}
 .promo.p2{background:linear-gradient(135deg,var(--acai),var(--acai-2))}
-.promo .badge{position:absolute;top:22px;left:22px;background:var(--flame-y);color:var(--ink);font-weight:900;font-size:.78rem;padding:.4em 1em;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
-.promo h3{font-size:1.75rem;font-weight:900;line-height:1.05;margin-bottom:8px}
+.promo .badge{align-self:flex-start;position:relative;background:var(--flame-y);color:var(--ink);font-weight:900;font-size:.78rem;padding:.4em 1em;border-radius:999px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:14px}
+.promo h3{font-size:1.75rem;font-weight:900;line-height:1.05;margin-bottom:8px;margin-top:auto}
 .promo p{font-weight:700;opacity:.95;margin-bottom:16px;max-width:30ch}
 .promo .price{font-family:'Fraunces';font-weight:900;font-size:2.4rem;line-height:1;margin-bottom:14px;color:var(--flame-y)}
 .promo.p2 .price{color:#fff}
@@ -262,7 +263,8 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 
 /* Cards extra com chamas */
 .mx{position:relative;overflow:hidden;padding:32px 22px 20px}
-.mx .fire-strip{position:absolute;top:0;left:0;right:0;bottom:auto;height:17px;z-index:1}
+.mx .fire-strip{position:absolute;top:0;left:0;right:0;bottom:auto;height:22px;z-index:1}
+.fire-layer{image-rendering:auto}
 .mx b,.mx span{position:relative;z-index:2}
 .mx:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(232,50,27,.3)}
 .mx{transition:.3s}
@@ -323,24 +325,8 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
   </symbol>
 </defs></svg>
 
-<!-- Fogo realista animado (compartilhado) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="fireGrad" x1="0" y1="1" x2="0" y2="0">
-    <stop offset="0" stop-color="#3d0804"/>
-    <stop offset=".32" stop-color="#b01810"/>
-    <stop offset=".58" stop-color="#ee5415"/>
-    <stop offset=".8" stop-color="#ff9c1f"/>
-    <stop offset="1" stop-color="#ffe27a"/>
-  </linearGradient>
-  <filter id="fireFilter" x="-25%" y="-25%" width="150%" height="150%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="3" seed="8" stitchTiles="stitch" result="n">
-      <animate attributeName="baseFrequency" dur="7s" values="0.012 0.028;0.016 0.044;0.013 0.034;0.012 0.028" repeatCount="indefinite"/>
-    </feTurbulence>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="44" xChannelSelector="R" yChannelSelector="G">
-      <animate attributeName="scale" dur="5s" values="32;58;40;32" repeatCount="indefinite"/>
-    </feDisplacementMap>
-  </filter>
-</defs></svg>
+<!-- Fogo real (canvas) renderizado por JS em cada .fire-layer -->
+
 
 <!-- Topbar -->
 <div class="topbar"><div class="wrap">
@@ -404,7 +390,7 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 </section>
 
 <!-- Trust -->
-<div class="trust"><svg class="fire-layer" viewBox="0 0 600 120" preserveAspectRatio="none"><rect width="600" height="120" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><div class="wrap">
+<div class="trust"><canvas class="fire-layer"></canvas><div class="wrap">
   <div class="t"><b>+9 mil</b><span>seguidores no Instagram</span></div>
   <div class="t"><b>4.8★</b><span>nota dos clientes</span></div>
   <div class="t"><b>2020</b><span>servindo o Aero Rancho</span></div>
@@ -421,10 +407,10 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
       <p>Da pizza na brasa ao açaí mais cremoso da região — e ainda o almoço caseiro de todo dia.</p>
     </div>
     <div class="cards">
-      <div class="card reveal"><div class="ic">🍕</div><h3>Pizzas na brasa</h3><p>Grande com 8 fatias e 2 sabores, brotinho e combos. Massa artesanal assada no forno.</p></div>
-      <div class="card acai reveal"><div class="ic">🍧</div><h3>Açaí cremoso</h3><p>Montado do seu jeito, com os melhores acompanhamentos. 10% de desconto pedindo pelo link!</p></div>
-      <div class="card reveal"><div class="ic">🍽️</div><h3>Almoço caseiro</h3><p>Pratos no capricho em 3 tamanhos: bife à cavalo, parmegiana, frango empanado, FIT e mais.</p></div>
-      <div class="card reveal"><div class="ic">🥟</div><h3>Esfihas</h3><p>Abertas e fechadas, assadas na hora. Perfeitas para acompanhar o pedido da galera.</p></div>
+      <div class="card reveal"><div class="ic"><img src="img/icon-pizza.jpg" alt="Pizza"></div><h3>Pizzas na brasa</h3><p>Grande com 8 fatias e 2 sabores, brotinho e combos. Massa artesanal assada no forno.</p></div>
+      <div class="card acai reveal"><div class="ic"><img src="img/icon-acai.jpg" alt="Açaí"></div><h3>Açaí cremoso</h3><p>Montado do seu jeito, com os melhores acompanhamentos. 10% de desconto pedindo pelo link!</p></div>
+      <div class="card reveal"><div class="ic"><img src="img/icon-almoco.jpg" alt="Almoço"></div><h3>Almoço caseiro</h3><p>Pratos no capricho em 3 tamanhos: bife à cavalo, parmegiana, frango empanado, FIT e mais.</p></div>
+      <div class="card reveal"><div class="ic"><img src="img/icon-esfiha.jpg" alt="Esfihas"></div><h3>Esfihas</h3><p>Abertas e fechadas, assadas na hora. Perfeitas para acompanhar o pedido da galera.</p></div>
     </div>
   </div>
 </section>
@@ -525,7 +511,7 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
       <figure class="menu-photo"><img src="img/g-almoco.jpg" alt="Prato de almoço bife à cavalo da Dona Lenha" loading="lazy"><figcaption>🔥 Feito na hora, servido quentinho</figcaption></figure>
       <div class="menu-card">
         <div class="mhead">
-          <svg class="fire-layer" viewBox="0 0 600 90" preserveAspectRatio="none"><rect width="600" height="90" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg>
+          <canvas class="fire-layer"></canvas>
           <h3>🍽️ Pratos do dia</h3>
           <div class="sizes"><span>P</span><span>M</span><span>G</span></div>
         </div>
@@ -538,9 +524,9 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
       </div>
     </div>
     <div class="menu-extra reveal">
-      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🍕 Pizza Grande</b><span>8 fatias · 2 sabores</span><span class="v">R$ 46</span></div>
-      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🍕 Brotinho</b><span>Individual</span><span class="v">a partir de R$ 20</span></div>
-      <div class="mx"><svg class="fire-layer fire-strip" viewBox="0 0 300 30" preserveAspectRatio="none"><rect width="300" height="30" fill="url(#fireGrad)" filter="url(#fireFilter)"/></svg><b>🥟 Esfihas</b><span>Assadas na hora</span><span class="v">R$ 3</span></div>
+      <div class="mx"><canvas class="fire-layer fire-strip"></canvas><b>🍕 Pizza Grande</b><span>8 fatias · 2 sabores</span><span class="v">R$ 46</span></div>
+      <div class="mx"><canvas class="fire-layer fire-strip"></canvas><b>🍕 Brotinho</b><span>Individual</span><span class="v">a partir de R$ 20</span></div>
+      <div class="mx"><canvas class="fire-layer fire-strip"></canvas><b>🥟 Esfihas</b><span>Assadas na hora</span><span class="v">R$ 3</span></div>
     </div>
     <p class="menu-note reveal">* Valores de referência. Consulte o cardápio completo e combos no WhatsApp ou pelo link de pedidos.</p>
   </div>
@@ -663,6 +649,44 @@ window.addEventListener('scroll',function(){hdr.style.boxShadow=window.scrollY>2
 // Reveal on scroll
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// ===== Fogo real subindo (canvas) =====
+(function(){
+  var stops=[[0,0,0],[24,6,2],[48,12,3],[74,16,4],[102,22,5],[130,30,6],[158,40,7],[182,52,9],[202,66,11],[218,84,13],[230,102,16],[238,120,20],[244,138,26],[248,156,34],[250,172,44],[252,188,58],[253,202,78],[254,215,102],[255,226,130],[255,236,162],[255,244,196],[255,250,228],[255,255,250]];
+  var HMAX=stops.length-1;
+  function col(v){ if(v<=0) return null; if(v>HMAX)v=HMAX; return stops[v]; }
+  function initFire(cv){
+    var ctx=cv.getContext('2d'); var strip=cv.classList.contains('fire-strip');
+    var scale=strip?3:4, w=0,h=0,heat,img;
+    function resize(){
+      var cw=cv.clientWidth,ch=cv.clientHeight; if(!cw||!ch) return;
+      w=Math.max(10,Math.round(cw/scale)); h=Math.max(5,Math.round(ch/scale));
+      cv.width=w; cv.height=h; heat=new Int16Array(w*h); img=ctx.createImageData(w,h);
+    }
+    var last=0;
+    function frame(ts){
+      if(!w){ resize(); requestAnimationFrame(frame); return; }
+      if(ts-last>33){ last=ts;
+        for(var x=0;x<w;x++){ heat[(h-1)*w+x]=(Math.random()<0.75)?HMAX:(HMAX-2-((Math.random()*5)|0)); }
+        for(var y=0;y<h-1;y++){ for(var x2=0;x2<w;x2++){
+          var below=(y+1)*w+x2, wind=((Math.random()*3)|0)-1, src=below+wind;
+          if(src<0)src=0; else if(src>=w*h)src=w*h-1;
+          var dec=(Math.random()<0.6?1:0)+(Math.random()<0.12?1:0);
+          var v=heat[src]-dec; if(v<0)v=0; heat[y*w+x2]=v;
+        }}
+        var d=img.data;
+        for(var i=0;i<w*h;i++){ var c=col(heat[i]), j=i*4;
+          if(!c){ d[j+3]=0; } else { d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=255; } }
+        ctx.putImageData(img,0,0);
+      }
+      requestAnimationFrame(frame);
+    }
+    resize(); requestAnimationFrame(frame);
+    window.addEventListener('resize',function(){ clearTimeout(cv._rt); cv._rt=setTimeout(resize,160); });
+  }
+  function start(){ document.querySelectorAll('canvas.fire-layer').forEach(initFire); }
+  if(document.readyState!=='loading') start(); else document.addEventListener('DOMContentLoaded',start);
+})();
 // Map
 window.addEventListener('load',function(){
   try{
