@@ -522,31 +522,119 @@ function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copiado!')
 
 /* template da demo (adapta por nicho) */
 function demoHTML(l){
-  const n=esc(l.name);const cat=(l.category||'').toLowerCase();
-  let theme={c:'#ff7a18',emoji:'🏪',tag:'Qualidade e atendimento perto de você',svc:['Atendimento de qualidade','Produtos selecionados','Preço justo']};
-  if(/pet|animal|veterin|ração|racao/.test(cat+n.toLowerCase()))theme={c:'#ff7a18',emoji:'🐾',tag:'Banho, tosa e cuidado com seu pet',svc:['Banho e tosa','Ração e acessórios','Hotel e creche']};
-  else if(/restaur|pizza|lanch|burg|food|bar|comida|açai|acai|padaria|bakery/.test(cat+n.toLowerCase()))theme={c:'#e11d48',emoji:'🍔',tag:'Sabor de verdade, feito pra você',svc:['Peça pelo WhatsApp','Entrega rápida','Cardápio variado']};
-  else if(/salão|salao|cabele|beleza|barbe|hair|estetic|unha|manicure/.test(cat+n.toLowerCase()))theme={c:'#9333ea',emoji:'💇',tag:'Beleza e cuidado do seu jeito',svc:['Corte e escova','Coloração','Agende pelo WhatsApp']};
-  else if(/dent|clinic|saude|saúde|odonto/.test(cat+n.toLowerCase()))theme={c:'#0ea5e9',emoji:'🦷',tag:'Cuidando do seu sorriso',svc:['Consultas','Tratamentos','Agende pelo WhatsApp']};
-  const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa:'#';
-  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n}</title>
-<style>:root{--c:${theme.c}}*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{color:#1a2233;line-height:1.6}
-.hero{background:linear-gradient(135deg,var(--c),#111c2e);color:#fff;padding:70px 20px;text-align:center}
-.hero .e{font-size:3.4rem}.hero h1{font-size:2.3rem;margin:12px 0}.hero p{opacity:.9;font-size:1.15rem;max-width:30em;margin:0 auto 24px}
-.btn{display:inline-block;background:#25d366;color:#063d1c;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none}
-.wrap{max-width:1000px;margin:0 auto;padding:60px 20px}.wrap h2{text-align:center;font-size:1.8rem;margin-bottom:30px}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#f6f8fc;border-radius:16px;padding:28px;text-align:center}
-.card .i{font-size:2rem}.card h3{margin:10px 0;color:var(--c)}
-.contact{background:#f6f8fc;text-align:center;padding:60px 20px}.contact h2{font-size:1.8rem;margin-bottom:14px}
-footer{background:#111c2e;color:#cbd5e1;text-align:center;padding:30px;font-size:.85rem}footer a{color:#ffd199}
-.fab{position:fixed;right:18px;bottom:18px;background:#25d366;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-@media(max-width:700px){.svc{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}</style></head>
-<body><section class="hero"><div class="e">${theme.emoji}</div><h1>${n}</h1><p>${theme.tag}${l.address?' · '+esc(l.address.split(',').slice(-1)[0].trim()):''}</p>
-<a class="btn" href="${walink}" target="_blank">💬 Falar no WhatsApp</a></section>
-<div class="wrap"><h2>O que oferecemos</h2><div class="svc">${theme.svc.map(s=>`<div class="card"><div class="i">✔️</div><h3>${s}</h3><p>Com atenção e qualidade pra você.</p></div>`).join('')}</div></div>
-<section class="contact"><h2>Venha nos visitar</h2><p>${l.address?esc(l.address):'Estamos pertinho de você'}</p>${hasPhone(l)?'<p>📞 '+esc(l.phone)+'</p>':''}<br><a class="btn" href="${walink}" target="_blank">💬 Agende pelo WhatsApp</a></section>
-<footer>${n} — todos os direitos reservados.<br>Site feito por <b>Renato Costa</b> · <a href="https://wa.me/5567992431483" target="_blank">Clicou Web</a></footer>
-<a class="fab" href="${walink}" target="_blank">💬</a></body></html>`;
+  const n=esc(l.name);const cat=((l.category||'')+' '+l.name).toLowerCase();
+  const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Vim pelo site e quero saber mais / agendar.'):'#';
+  const cidade=l.address?esc(l.address.split(',').slice(-1)[0].trim()):'sua região';
+  const ini=esc((l.name||'?').trim().charAt(0).toUpperCase());
+  let T={c1:'#ff7a18',c2:'#13233d',emoji:'🏪',eyebrow:'Atendimento de qualidade perto de você',
+    h1:['Qualidade e cuidado','pra você'],
+    lead:'Atendimento próximo e de confiança, do jeito que você merece — pertinho de você.',
+    svc:[['⭐','Atendimento nota 10','Você bem atendido do começo ao fim.'],['✅','Qualidade de verdade','Produtos e serviços selecionados.'],['💬','Fácil pelo WhatsApp','Fale com a gente e resolva rapidinho.']],
+    why:[['Atendimento próximo','A gente trata você pelo nome.'],['Qualidade','Capricho em cada detalhe.'],['Praticidade','Resolva tudo pelo WhatsApp.']]};
+  if(/pet|animal|veterin|ra[çc][aã]o/.test(cat))T={c1:'#ff7a18',c2:'#1f4234',emoji:'🐾',eyebrow:'Banho, tosa e cuidado em '+cidade,
+    h1:['Cuidado de verdade pro','seu melhor amigo'],
+    lead:'Banho, tosa, ração e muito carinho — seu pet tratado como família, com atendimento pessoal.',
+    svc:[['🛁','Banho e tosa','Higiene e tosa com todo o carinho.'],['🦴','Ração e acessórios','As melhores marcas pro seu pet.'],['🏨','Hotel e creche','Seu pet bem cuidado quando você precisa.'],['🚐','Táxi pet','A gente busca e leva com segurança.'],['🎓','Adestramento','Educação com paciência e carinho.'],['❤️','Muito carinho','Atenção de quem ama animais.']],
+    why:[['Seu pet pelo nome','Conhecemos e respeitamos cada bichinho.'],['Tudo num lugar só','Banho, ração, hotel e muito mais.'],['Agende fácil','Marque pelo WhatsApp, sem fila.']]};
+  else if(/restaur|pizza|lanch|burg|food|comida|a[çc]a[ií]|padaria|churrasc|\bbar\b|cafe|hamb|salgad/.test(cat))T={c1:'#e11d48',c2:'#1a1012',emoji:'🍔',eyebrow:'Peça já pelo WhatsApp em '+cidade,
+    h1:['Sabor de verdade,','feito pra você'],
+    lead:'Comida fresquinha e caprichada, do jeito que você gosta — é só chamar no WhatsApp e pedir.',
+    svc:[['📱','Peça no WhatsApp','Rápido e sem complicação.'],['🛵','Entrega rápida','Quentinho na sua porta.'],['🍽️','Cardápio variado','Opções pra todos os gostos.'],['⭐','Ingredientes top','Qualidade em cada prato.'],['🎉','Promoções','Novidades toda semana.'],['❤️','Feito com amor','Capricho em cada pedido.']],
+    why:[['Rapidez','Seu pedido sai voando.'],['Sabor','Receitas que conquistam.'],['Facilidade','Tudo pelo WhatsApp.']]};
+  else if(/sal[aã]o|cabele|beleza|barbe|hair|est[eé]tic|unha|manicure|spa/.test(cat))T={c1:'#9333ea',c2:'#1b1033',emoji:'💇',eyebrow:'Beleza e autoestima em '+cidade,
+    h1:['Beleza e cuidado','do seu jeito'],
+    lead:'Realce o seu melhor com quem entende do assunto — agende seu horário pelo WhatsApp.',
+    svc:[['✂️','Corte & escova','Do clássico ao moderno.'],['🎨','Coloração','Cores que combinam com você.'],['💅','Manicure & pedicure','Mãos e pés impecáveis.'],['💆','Tratamentos','Cuidado pra cabelo e pele.'],['👰','Dia da noiva','Seu grande dia perfeito.'],['💬','Agende fácil','Marque pelo WhatsApp.']],
+    why:[['Profissionais top','Mãos experientes e carinhosas.'],['Ambiente aconchegante','Você relaxa enquanto se cuida.'],['Agende fácil','Sem fila, pelo WhatsApp.']]};
+  else if(/dent|clinic|sa[uú]de|odonto|fisio|m[eé]dic|laborat/.test(cat))T={c1:'#0ea5e9',c2:'#0b2234',emoji:'🦷',eyebrow:'Saúde e bem-estar em '+cidade,
+    h1:['Cuidando de você','com atenção'],
+    lead:'Atendimento humano e profissional, pensado no seu conforto — agende pelo WhatsApp.',
+    svc:[['🩺','Consultas','Avaliação completa e cuidadosa.'],['😁','Tratamentos','Tecnologia e conforto.'],['🛡️','Prevenção','Cuidado que evita problemas.'],['📅','Agende fácil','Horários pelo WhatsApp.'],['👩‍⚕️','Equipe qualificada','Profissionais de confiança.'],['❤️','Atendimento humano','Você no centro de tudo.']],
+    why:[['Equipe qualificada','Profissionais de confiança.'],['Conforto','Ambiente pensado pra você.'],['Agende fácil','Marque pelo WhatsApp.']]};
+  const svcCards=T.svc.map(s=>`<div class="svc rv"><div class="ico">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  const whyList=T.why.map(w=>`<li class="rv"><span class="ck">✓</span><div><h4>${w[0]}</h4><p>${w[1]}</p></div></li>`).join('');
+  const hasMap=l.lat&&l.lon;
+  const mapInit=hasMap?`var m=L.map('map',{scrollWheelZoom:false}).setView([${l.lat},${l.lon}],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);L.marker([${l.lat},${l.lon}]).addTo(m).bindPopup(${JSON.stringify(n)}).openPopup();`:'';
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n} — ${esc(T.eyebrow)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<style>:root{--c1:${T.c1};--c2:${T.c2};--wa:#25d366;--cream:#fdf7ef}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:#22303a;line-height:1.6;background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.1}a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:0 auto}
+.topbar{background:var(--c2);color:#fff;text-align:center;padding:9px;font-size:.88rem;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:rgba(253,247,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--c2)}
+.brand .m{width:42px;height:42px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:999px;padding:12px 22px;font-size:.95rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn-wa{background:var(--wa);color:#063d1c}.btn-c{background:var(--c1);color:#fff}.btn-g{background:#fff;color:var(--c2);border:2px solid rgba(0,0,0,.1)}
+.hero{padding:60px 0 80px;position:relative;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:#fff;border:1px solid rgba(0,0,0,.08);color:var(--c2);font-weight:800;padding:7px 15px;border-radius:999px;font-size:.85rem}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);color:var(--c2);margin:18px 0 14px}.hero h1 span{color:var(--c1)}
+.hero .lead{font-size:1.12rem;color:#5c6b74;max-width:30em;margin-bottom:26px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.visual{position:relative;display:grid;place-items:center;min-height:380px}
+.blob{position:absolute;width:380px;height:380px;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));border-radius:46% 54% 56% 44%/52% 46% 54% 48%;animation:morph 9s ease-in-out infinite;box-shadow:0 30px 60px -25px rgba(0,0,0,.4)}
+@keyframes morph{50%{border-radius:56% 44% 48% 52%/44% 56% 44% 56%}}
+.ring{position:absolute;width:300px;height:300px;animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:relative;z-index:2;width:180px;height:180px;border-radius:50%;background:var(--cream);display:grid;place-items:center;border:7px solid #fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);animation:floaty 4s ease-in-out infinite}
+.disc .e{font-size:4rem}@keyframes floaty{50%{transform:translateY(-12px)}}
+.trust{background:var(--c2);color:#fff}.trust .container{display:flex;flex-wrap:wrap;justify-content:space-around;gap:16px;padding:22px 0;font-weight:700}
+.sec{padding:76px 0}.sec-head{text-align:center;max-width:40em;margin:0 auto 46px}
+.sec-head .tag{color:var(--c1);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--c2);margin:8px 0}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5);transition:transform .25s}
+.svc:hover{transform:translateY(-6px)}.svc .ico{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.04);display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px}
+.svc h3{color:var(--c2);font-size:1.2rem;margin-bottom:6px}.svc p{color:#5c6b74;font-size:.95rem}
+.why{background:#fff}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why-card{background:var(--c2);color:#fff;border-radius:20px;padding:40px}.why-card h2{color:#fff;font-size:2rem;margin-bottom:10px}.why-card p{opacity:.9}
+.why ul{list-style:none;display:grid;gap:14px}.why li{display:flex;gap:12px;background:var(--cream);border-radius:14px;padding:16px 18px}
+.why .ck{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-weight:800}
+.why h4{color:var(--c2);font-size:1.05rem}.why li p{color:#5c6b74;font-size:.92rem}
+.cta{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;text-align:center;border-radius:26px;padding:52px 24px}.cta h2{color:#fff;font-size:clamp(1.7rem,3.5vw,2.5rem);margin-bottom:10px}.cta p{opacity:.95;margin-bottom:22px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.info{background:#fff;border-radius:18px;padding:30px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
+.info .r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.1)}.info .r:last-child{border:0}
+.info .r .i{width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.04);display:grid;place-items:center;font-size:1.2rem}.info b{color:var(--c2)}.info span{color:#5c6b74;font-size:.9rem}
+#map{border-radius:18px;min-height:320px;border:6px solid #fff;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
+footer{background:var(--c2);color:#cdd7e0;text-align:center;padding:46px 0 26px}.f-b{font-family:'Fraunces',serif;font-size:1.5rem;color:#fff}
+.credit{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:.82rem;opacity:.8}.credit a{color:var(--c1);font-weight:700}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-size:1.7rem;box-shadow:0 12px 26px -8px rgba(37,211,102,.8);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 12px 26px -8px rgba(37,211,102,.8),0 0 0 15px rgba(37,211,102,0)}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .container,.why-grid,.contact-grid{grid-template-columns:1fr}.visual{order:-1;min-height:320px}.svc-grid{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="topbar">${T.emoji} ${esc(T.eyebrow)} — chame no WhatsApp</div>
+<header><div class="container nav"><a href="#top" class="brand"><span class="m">${ini}</span> ${n}</a><a class="btn btn-c" href="${walink}" target="_blank">💬 Falar agora</a></div></header>
+<section class="hero" id="top"><div class="container">
+  <div class="rv in"><span class="eyebrow">${T.emoji} ${esc(T.eyebrow)}</span>
+    <h1>${T.h1[0]} <span>${T.h1[1]}</span>.</h1>
+    <p class="lead">${T.lead}</p>
+    <div class="hero-cta"><a class="btn btn-wa" href="${walink}" target="_blank">💬 Chamar no WhatsApp</a><a class="btn btn-g" href="#servicos">Ver serviços</a></div></div>
+  <div class="visual rv in"><div class="blob"></div>
+    <svg class="ring" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="95" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".85"/></svg>
+    <div class="disc"><span class="e">${T.emoji}</span></div></div>
+</div></section>
+<section class="trust"><div class="container"><div>⭐ Atendimento de qualidade</div><div>📍 Em ${cidade}</div><div>💬 Fácil pelo WhatsApp</div><div>❤️ Feito com cuidado</div></div></section>
+<section class="sec" id="servicos"><div class="container"><div class="sec-head rv"><span class="tag">Nossos serviços</span><h2>O que a gente faz por você</h2></div><div class="svc-grid">${svcCards}</div></div></section>
+<section class="sec why"><div class="container why-grid"><div class="why-card rv"><h2>Por que escolher a ${n}? ${T.emoji}</h2><p>${T.lead}</p><div style="margin-top:22px"><a class="btn btn-wa" href="${walink}" target="_blank">💬 Falar com a gente</a></div></div><ul>${whyList}</ul></div></section>
+<section class="sec" style="padding-top:0"><div class="container"><div class="cta rv"><h2>Bora resolver pelo WhatsApp?</h2><p>Rapidinho e sem compromisso.</p><a class="btn btn-g" style="background:#fff" href="${walink}" target="_blank">💬 Chamar agora</a></div></div></section>
+<section class="sec" id="contato" style="padding-top:0"><div class="container"><div class="sec-head rv"><span class="tag">Contato</span><h2>Venha com a gente</h2></div><div class="contact-grid">
+  <div class="info rv">${hasPhone(l)?'<div class="r"><div class="i">💬</div><div><b>WhatsApp</b><br><span>'+esc(l.phone)+'</span></div></div>':''}
+    <div class="r"><div class="i">📍</div><div><b>Onde estamos</b><br><span>${l.address?esc(l.address):cidade}</span></div></div>
+    <div class="r"><div class="i">🕗</div><div><b>Horário</b><br><span>Seg a Sáb — horário comercial</span></div></div>
+    <div style="margin-top:18px"><a class="btn btn-wa" style="width:100%;justify-content:center" href="${walink}" target="_blank">💬 Chamar no WhatsApp</a></div></div>
+  ${hasMap?'<div id="map" class="rv"></div>':'<div class="info rv" style="display:grid;place-items:center;text-align:center"><div><div style="font-size:2.5rem">📍</div><b>'+cidade+'</b><br><span class="muted">Chame no WhatsApp pra combinar</span></div></div>'}
+</div></div></section>
+<footer><div class="container"><div class="f-b">${T.emoji} ${n}</div><p style="opacity:.8;margin-top:6px">${esc(T.eyebrow)}</p><div class="credit">Site feito por <b>Renato Costa</b> · <a href="https://wa.me/5567992431483" target="_blank">Clicou Web</a> — criação de sites</div></div></footer>
+<a class="fab" href="${walink}" target="_blank">💬</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\/script>
+<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});try{${mapInit}}catch(e){}<\/script>
+</body></html>`;
 }
 
 /* ---------- EXPORT ---------- */
