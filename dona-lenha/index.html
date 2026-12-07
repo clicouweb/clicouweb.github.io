@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzaria e Açaí Dona Lenha — A melhor do Aero Rancho | Campo Grande/MS</title>
+<meta name="description" content="A melhor pizzaria da região do Aero Rancho em Campo Grande/MS. Pizzas na brasa, açaí cremoso e almoço caseiro. Delivery pelo WhatsApp (67) 99282-9749. Promoção Seg–Qui: calabresa R$ 34,00.">
+<meta property="og:title" content="Pizzaria e Açaí Dona Lenha — Aero Rancho, Campo Grande/MS">
+<meta property="og:description" content="Pizzas na brasa, açaí cremoso e almoço caseiro. Peça pelo delivery! ⭐ 4.8 · +9 mil seguidores.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://unpkg.com">
+<style>
+:root{
+  --red:#d81f26; --red-deep:#a3141a; --ink:#140c0a; --ink-2:#1f1512;
+  --cream:#fff7ef; --cream-2:#ffeede; --muted:#c9b4a6;
+  --flame-y:#ffd23e; --flame-o:#ff7a1a; --flame-r:#e8321b;
+  --acai:#6c2d8e; --acai-2:#9b4bc4;
+  --gold:#f5b921;
+  --shadow:0 18px 50px rgba(20,8,6,.18);
+  --shadow-sm:0 8px 24px rgba(20,8,6,.12);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.disp{font-family:'Fraunces',serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:'Nunito';font-weight:800;font-size:1.02rem;padding:.92em 1.6em;border-radius:999px;border:none;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.4)}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(37,211,102,.5)}
+.btn-flame{background:linear-gradient(135deg,var(--flame-o),var(--flame-r));color:#fff;box-shadow:0 10px 26px rgba(232,50,27,.4)}
+.btn-flame:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(232,50,27,.5)}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:#fff;color:var(--red);border-color:#fff;transform:translateY(-3px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+
+/* ===== Flame emblem ===== */
+.emblem{display:block}
+.emblem .hat{fill:#fff}
+.emblem .band{fill:#f0e4d6}
+
+/* ===== Topbar ===== */
+.topbar{background:var(--ink);color:var(--cream-2);font-size:.86rem;font-weight:700}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:.5em 0;flex-wrap:wrap}
+.topbar .tb-info{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.topbar .tb-info span{display:inline-flex;align-items:center;gap:6px}
+.topbar a.tb-link{color:var(--flame-y);font-weight:800}
+
+/* ===== Header ===== */
+header.site{position:sticky;top:0;z-index:60;background:rgba(255,247,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid #f0ddcb;transition:.3s}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:.7em 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .bk{line-height:1.05}
+.brand .bk b{font-family:'Fraunces';font-weight:900;font-size:1.32rem;color:var(--red);display:block;letter-spacing:.2px}
+.brand .bk small{font-weight:800;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#9a7c6b}
+nav.main{display:flex;align-items:center;gap:26px}
+nav.main a{font-weight:800;font-size:.98rem;color:#5c4438;transition:.2s}
+nav.main a:hover{color:var(--red)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+.burger span{width:26px;height:3px;background:var(--red);border-radius:3px;transition:.3s}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0;background-image:url('img/pizza-calabresa.jpg');background-size:cover;background-position:center;transform:scale(1.08);filter:saturate(1.05)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(15,8,6,.93) 0%,rgba(20,10,7,.82) 42%,rgba(168,20,26,.55) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding:60px 0}
+.hero .tagpill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,210,62,.16);border:1px solid rgba(255,210,62,.45);color:var(--flame-y);font-weight:800;font-size:.82rem;padding:.5em 1.1em;border-radius:999px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);line-height:1.02;font-weight:900;letter-spacing:-.5px}
+.hero h1 .fl{background:linear-gradient(120deg,var(--flame-y),var(--flame-o) 55%,var(--flame-r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:1.2rem;color:#f3ddcf;max-width:34ch;margin:22px 0 30px;font-weight:600}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero .mini{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hero .mini .m b{font-family:'Fraunces';font-weight:900;font-size:1.7rem;display:block;color:#fff;line-height:1}
+.hero .mini .m span{font-size:.82rem;color:var(--muted);font-weight:700}
+.hero-emblem{display:flex;justify-content:center;align-items:center}
+.ring-wrap{position:relative;width:min(360px,76vw);aspect-ratio:1}
+.ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.ring svg{width:100%;height:100%}
+.ring-core{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#ffeede);box-shadow:0 20px 60px rgba(0,0,0,.4),inset 0 -10px 30px rgba(216,31,38,.12);display:flex;align-items:center;justify-content:center}
+.ring-core .emblem{width:62%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,247,239,.7);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue .dot{width:22px;height:36px;border:2px solid rgba(255,247,239,.5);border-radius:14px;position:relative}
+.scroll-cue .dot::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:4px;height:7px;background:var(--flame-y);border-radius:2px;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}80%{opacity:0;transform:translate(-50%,12px)}}
+
+/* ===== Trust strip ===== */
+.trust{background:var(--red);color:#fff}
+.trust .wrap{display:flex;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:26px 0;text-align:center}
+.trust .t{display:flex;flex-direction:column;gap:2px;min-width:120px}
+.trust .t b{font-family:'Fraunces';font-weight:900;font-size:1.7rem;line-height:1}
+.trust .t span{font-size:.82rem;font-weight:700;opacity:.92;letter-spacing:.3px}
+
+/* ===== Sections ===== */
+section{padding:84px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:.82rem;margin-bottom:12px}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--flame-o),var(--flame-r));border-radius:2px}
+h2.sec{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;line-height:1.05;letter-spacing:-.5px;color:var(--ink)}
+.sec-head{max-width:640px;margin-bottom:46px}
+.sec-head p{color:#7a5e50;font-size:1.08rem;margin-top:12px;font-weight:600}
+
+/* Especialidades */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--r);padding:30px 26px;box-shadow:var(--shadow-sm);border:1px solid #f3e4d6;transition:.3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--flame-y),var(--flame-o),var(--flame-r));transform:scaleX(0);transform-origin:left;transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card:hover::before{transform:scaleX(1)}
+.card .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:linear-gradient(135deg,#fff2e0,#ffe2c4);margin-bottom:18px}
+.card.acai .ic{background:linear-gradient(135deg,#efe0f7,#e3cbf2)}
+.card h3{font-size:1.28rem;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.card p{color:#7a5e50;font-size:.96rem;font-weight:600}
+
+/* Promoções */
+.promos{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:var(--cream)}
+.promos .eyebrow{color:var(--flame-y)}
+.promos .eyebrow::before{background:var(--flame-y)}
+.promos h2.sec{color:#fff}
+.promo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:10px}
+.promo{border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;padding:30px;color:#fff;box-shadow:var(--shadow)}
+.promo.p1{background:linear-gradient(0deg,rgba(15,8,6,.92),rgba(15,8,6,.35)),url('img/promo34.jpg') center/cover}
+.promo.p2{background:linear-gradient(135deg,var(--acai),var(--acai-2))}
+.promo .badge{position:absolute;top:22px;left:22px;background:var(--flame-y);color:var(--ink);font-weight:900;font-size:.78rem;padding:.4em 1em;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
+.promo h3{font-size:1.75rem;font-weight:900;line-height:1.05;margin-bottom:8px}
+.promo p{font-weight:700;opacity:.95;margin-bottom:16px;max-width:30ch}
+.promo .price{font-family:'Fraunces';font-weight:900;font-size:2.4rem;line-height:1;margin-bottom:14px;color:var(--flame-y)}
+.promo.p2 .price{color:#fff}
+
+/* Galeria */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:16px}
+.gallery figure{border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow-sm);background:#eee}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gallery figure:hover img{transform:scale(1.08)}
+.gallery figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(0deg,rgba(15,8,6,.82),transparent);color:#fff;font-weight:800;font-size:.95rem}
+.g-a{grid-column:span 3;grid-row:span 2}
+.g-b{grid-column:span 3}
+.g-c{grid-column:span 2}
+.g-d{grid-column:span 2}
+.g-e{grid-column:span 2}
+
+/* Cardápio almoço */
+.menu-sec{background:#fff}
+.menu-card{background:var(--cream);border:1px solid #f0ddcb;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+.menu-card .mhead{background:var(--red);color:#fff;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.menu-card .mhead h3{font-size:1.4rem;font-weight:900}
+.menu-card .mhead .sizes{display:flex;gap:30px;font-weight:800;font-size:.86rem;letter-spacing:1px;opacity:.95}
+.menu-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;border-bottom:1px solid #f0ddcb}
+.menu-row:last-child{border-bottom:none}
+.menu-row .name{font-weight:800;font-size:1.05rem;color:var(--ink)}
+.menu-row .name small{display:block;font-weight:600;font-size:.82rem;color:#9a7c6b}
+.menu-row .pr{display:flex;gap:30px;font-weight:800;color:var(--red-deep)}
+.menu-row .pr b{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.menu-note{margin-top:18px;font-size:.92rem;color:#7a5e50;font-weight:600;text-align:center}
+.menu-extra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.mx{background:var(--cream);border:1px solid #f0ddcb;border-radius:16px;padding:20px 22px;text-align:center}
+.mx b{display:block;font-family:'Fraunces';font-weight:900;font-size:1.05rem;color:var(--ink)}
+.mx span{font-size:.9rem;color:#7a5e50;font-weight:700}
+.mx .v{color:var(--red);font-weight:900;font-size:1.3rem;margin-top:4px;display:block}
+
+/* Como pedir */
+.how{background:linear-gradient(160deg,#fff2e8,#ffe7d4)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:var(--shadow-sm);text-align:center;position:relative}
+.step .n{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--flame-o),var(--flame-r));color:#fff;font-family:'Fraunces';font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.step h4{font-size:1.08rem;font-weight:800;margin-bottom:6px}
+.step p{font-size:.92rem;color:#7a5e50;font-weight:600}
+.perks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.perk{background:#fff;border:1px solid #f3d9c4;border-radius:999px;padding:.6em 1.3em;font-weight:800;font-size:.92rem;color:#5c4438;display:inline-flex;gap:8px;align-items:center;box-shadow:var(--shadow-sm)}
+
+/* Reels */
+.reels{background:var(--ink);color:var(--cream)}
+.reels .eyebrow{color:var(--flame-y)}.reels .eyebrow::before{background:var(--flame-y)}
+.reels h2.sec{color:#fff}
+.reels .sec-head p{color:#c9b4a6}
+.reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.reel-grid .instagram-media{margin:0 auto!important;min-width:unset!important}
+.reels .ig-follow{text-align:center;margin-top:34px}
+
+/* CTA band */
+.ctaband{background:linear-gradient(120deg,var(--red),var(--red-deep));color:#fff;text-align:center}
+.ctaband h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:900;line-height:1.05;margin-bottom:14px}
+.ctaband p{font-size:1.12rem;opacity:.95;margin-bottom:28px;font-weight:600}
+
+/* Contato + mapa */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+.info-list{display:flex;flex-direction:column;gap:18px}
+.info{display:flex;gap:16px;align-items:flex-start}
+.info .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#fff2e0,#ffe2c4);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.info b{display:block;font-size:1.05rem;color:var(--ink)}
+.info span,.info a{color:#7a5e50;font-weight:600}
+.info a:hover{color:var(--red)}
+#map{width:100%;min-height:380px;height:100%;border-radius:var(--r);box-shadow:var(--shadow-sm);z-index:1}
+.hours{margin-top:8px;background:#fff;border:1px solid #f0ddcb;border-radius:16px;padding:16px 20px}
+.hours .hr{display:flex;justify-content:space-between;font-weight:700;font-size:.94rem;padding:4px 0;color:#5c4438}
+.hours .hr.open b{color:#1a9c4e}
+
+/* Footer */
+footer.site{background:var(--ink);color:var(--cream-2);padding:54px 0 30px}
+footer.site .ftop{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer.site .fbrand b{font-family:'Fraunces';font-weight:900;font-size:1.3rem;color:#fff}
+footer.site .fbrand p{color:var(--muted);max-width:30ch;margin-top:8px;font-size:.94rem}
+footer.site .fsoc{display:flex;gap:12px}
+footer.site .fsoc a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s}
+footer.site .fsoc a:hover{background:var(--flame-o);transform:translateY(-3px)}
+footer.site .fbot{padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+footer.site .fbot a{color:var(--flame-y);font-weight:800}
+
+/* FAB */
+.fab{position:fixed;bottom:22px;right:22px;z-index:90;background:#25d366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.5);animation:pulse 2.4s infinite;transition:.25s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px}
+@keyframes pulse{0%{box-shadow:0 12px 30px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 12px 30px rgba(37,211,102,.5),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,0)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:900px){
+  nav.main,.nav-cta .btn{display:none}
+  .burger{display:flex}
+  nav.main.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 6vw;gap:18px;box-shadow:var(--shadow);border-bottom:1px solid #f0ddcb}
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding:40px 0 70px}
+  .hero p.sub{margin-left:auto;margin-right:auto}
+  .hero .cta-row,.hero .mini{justify-content:center}
+  .hero-emblem{order:-1;margin-bottom:10px}
+  .ring-wrap{width:min(230px,56vw)}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .promo-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .g-a,.g-b,.g-c,.g-d,.g-e{grid-column:span 1;grid-row:span 1}
+  .g-a{grid-column:span 2;grid-row:span 2}
+  .menu-extra{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .reel-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .menu-card .mhead .sizes{gap:18px}
+  .menu-row .pr{gap:16px}
+  .menu-row .pr b{min-width:46px}
+}
+@media(max-width:480px){
+  .cards{grid-template-columns:1fr}
+  .trust .wrap{gap:22px}
+  .menu-row{padding:14px 16px}.menu-card .mhead{padding:16px}
+  section{padding:62px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Flame emblem symbol (reused) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#e8321b"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffd23e"/>
+  </linearGradient>
+  <linearGradient id="flameIn" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#fff2b0"/>
+  </linearGradient>
+  <symbol id="emb" viewBox="0 0 100 100">
+    <!-- chef hat -->
+    <path class="hat" d="M50 14c-10 0-17 6-19 14-9 0-16 6-16 15 0 7 5 13 12 15v18c0 3 2 5 5 5h36c3 0 5-2 5-5V73c7-2 12-8 12-15 0-9-7-15-16-15-2-8-9-14-19-14Z"/>
+    <rect class="band" x="31" y="74" width="38" height="11" rx="3"/>
+    <!-- flame -->
+    <path fill="url(#flame)" d="M50 26c4 9 14 13 13 24-.5 9-7 15-13 15s-12.5-6-13-15c-.6-11 9-15 13-24Z"/>
+    <path fill="url(#flameIn)" d="M50 38c2.4 5 7 7 6.6 13-.3 5-3.6 8-6.6 8s-6.3-3-6.6-8C43 45 47.6 43 50 38Z"/>
+    <ellipse cx="50" cy="60" rx="3.4" ry="4.6" fill="#2f7bd0" opacity=".85"/>
+  </symbol>
+</defs></svg>
+
+<!-- Topbar -->
+<div class="topbar"><div class="wrap">
+  <div class="tb-info">
+    <span>⭐ 4.8 de avaliação</span>
+    <span>📍 Aero Rancho · Campo Grande/MS</span>
+    <span>🛵 Delivery &amp; retirada</span>
+  </div>
+  <a class="tb-link" href="https://wa.me/5567992829749" target="_blank" rel="noopener">📱 (67) 99282-9749</a>
+</div></div>
+
+<!-- Header -->
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top">
+    <svg class="emblem" width="46" height="46"><use href="#emb"/></svg>
+    <span class="bk"><b>Dona Lenha</b><small>Pizzaria &amp; Açaí</small></span>
+  </a>
+  <nav class="main" id="nav">
+    <a href="#especialidades">Cardápio</a>
+    <a href="#promocoes">Promoções</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#almoco">Almoço</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-flame" href="https://pedir.delivery/donalenha" target="_blank" rel="noopener">Peça agora</a>
+    <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<!-- Hero -->
+<section class="hero" id="top" style="padding:0">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="tagpill">🔥 Assada na brasa desde 2020</span>
+      <h1>A melhor <span class="fl">pizzaria</span> da região do Aero Rancho</h1>
+      <p class="sub">Pizza na brasa, açaí cremoso e almoço caseiro — fresquinho e entregue quentinho na sua casa.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/5567992829749?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Dona%20Lenha%20%F0%9F%8D%95" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.6-1.6-.9-2.1-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="https://pedir.delivery/donalenha" target="_blank" rel="noopener">🛒 Cardápio online</a>
+      </div>
+      <div class="mini">
+        <div class="m"><b>+9 mil</b><span>seguidores</span></div>
+        <div class="m"><b>4.8★</b><span>avaliação</span></div>
+        <div class="m"><b>~45min</b><span>retirada</span></div>
+      </div>
+    </div>
+    <div class="hero-emblem">
+      <div class="ring-wrap">
+        <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,210,62,.9)" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,122,26,.55)" stroke-width="1.5" stroke-dasharray="1 16"/></svg></div>
+        <div class="ring-core"><svg class="emblem"><use href="#emb"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#especialidades"><div class="dot"></div>Veja o cardápio</a>
+</section>
+
+<!-- Trust -->
+<div class="trust"><div class="wrap">
+  <div class="t"><b>+9 mil</b><span>seguidores no Instagram</span></div>
+  <div class="t"><b>4.8★</b><span>nota dos clientes</span></div>
+  <div class="t"><b>2020</b><span>servindo o Aero Rancho</span></div>
+  <div class="t"><b>PIX</b><span>pagamento facilitado</span></div>
+  <div class="t"><b>🛵</b><span>delivery &amp; retirada</span></div>
+</div></div>
+
+<!-- Especialidades -->
+<section id="especialidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nosso cardápio</span>
+      <h2 class="sec">Tudo o que você ama, num lugar só</h2>
+      <p>Da pizza na brasa ao açaí mais cremoso da região — e ainda o almoço caseiro de todo dia.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic">🍕</div><h3>Pizzas na brasa</h3><p>Grande com 8 fatias e 2 sabores, brotinho e combos. Massa artesanal assada no forno.</p></div>
+      <div class="card acai reveal"><div class="ic">🍧</div><h3>Açaí cremoso</h3><p>Montado do seu jeito, com os melhores acompanhamentos. 10% de desconto pedindo pelo link!</p></div>
+      <div class="card reveal"><div class="ic">🍽️</div><h3>Almoço caseiro</h3><p>Pratos no capricho em 3 tamanhos: bife à cavalo, parmegiana, frango empanado, FIT e mais.</p></div>
+      <div class="card reveal"><div class="ic">🥟</div><h3>Esfihas</h3><p>Abertas e fechadas, assadas na hora. Perfeitas para acompanhar o pedido da galera.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Promoções -->
+<section class="promos" id="promocoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ofertas da semana</span>
+      <h2 class="sec">Promoções que valem a pena 🔥</h2>
+    </div>
+    <div class="promo-grid">
+      <div class="promo p1 reveal">
+        <span class="badge">Seg à Qui</span>
+        <h3>Pizza Calabresa ou Canadense</h3>
+        <p>Grande, assada na brasa, do começo ao fim da semana.</p>
+        <div class="price">R$ 34,00</div>
+        <a class="btn btn-flame" href="https://wa.me/5567992829749?text=Quero%20a%20promo%C3%A7%C3%A3o%20de%20pizza%20R%24%2034%20da%20Dona%20Lenha!" target="_blank" rel="noopener">Pedir promoção</a>
+      </div>
+      <div class="promo p2 reveal">
+        <span class="badge">Todo dia</span>
+        <h3>10% OFF no Açaí</h3>
+        <p>Peça o seu açaí pelo link do cardápio e ganhe 10% de desconto na hora.</p>
+        <div class="price">-10%</div>
+        <a class="btn" style="background:#fff;color:var(--acai)" href="https://pedir.delivery/donalenha" target="_blank" rel="noopener">Pedir açaí com desconto</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Galeria -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Direto do forno</span>
+      <h2 class="sec">Fotos de verdade, do nosso balcão 📸</h2>
+      <p>Nada de banco de imagens: é a nossa pizza e o nosso açaí, do jeitinho que chega até você.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g-a reveal"><img src="img/pizza-calabresa.jpg" alt="Pizza na brasa da Dona Lenha" loading="lazy"><figcaption>Pizza na brasa com calabresa, cebola e milho</figcaption></figure>
+      <figure class="g-b reveal"><img src="img/pizza-ovo.jpg" alt="Pizza especial da Dona Lenha" loading="lazy"><figcaption>Recheio generoso de ponta a ponta</figcaption></figure>
+      <figure class="g-c reveal"><img src="img/acai-morango.jpg" alt="Açaí com morango" loading="lazy"><figcaption>Açaí com morango</figcaption></figure>
+      <figure class="g-d reveal"><img src="img/acai-choc.jpg" alt="Açaí com chocolate" loading="lazy"><figcaption>Açaí com chocolate</figcaption></figure>
+      <figure class="g-e reveal"><img src="img/acai-candy.jpg" alt="Açaí com confeitos" loading="lazy"><figcaption>Monte do seu jeito</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Almoço -->
+<section class="menu-sec" id="almoco">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Destaques de almoço</span>
+      <h2 class="sec">Prato cheio, do seu tamanho</h2>
+      <p>Escolha o tamanho ideal: P (pequeno), M (médio) ou G (grande). Serve bem e mata a fome de verdade.</p>
+    </div>
+    <div class="menu-card reveal">
+      <div class="mhead">
+        <h3>🍽️ Pratos do dia</h3>
+        <div class="sizes"><span>P</span><span>M</span><span>G</span></div>
+      </div>
+      <div class="menu-row"><div class="name">Bife à cavalo <small>Arroz, feijão, salada, batata frita e ovo</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+      <div class="menu-row"><div class="name">Bife empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+      <div class="menu-row"><div class="name">Bife à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
+      <div class="menu-row"><div class="name">Frango empanado <small>Arroz, feijão, salada e fritas</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+      <div class="menu-row"><div class="name">Frango à parmegiana <small>Com molho, queijo e acompanhamentos</small></div><div class="pr"><b>R$ 20</b><b>R$ 25</b><b>R$ 36</b></div></div>
+      <div class="menu-row"><div class="name">Prato FIT <small>Opção leve e equilibrada</small></div><div class="pr"><b>R$ 18</b><b>R$ 23</b><b>R$ 34</b></div></div>
+    </div>
+    <div class="menu-extra reveal">
+      <div class="mx"><b>🍕 Pizza Grande</b><span>8 fatias · 2 sabores</span><span class="v">R$ 46</span></div>
+      <div class="mx"><b>🍕 Brotinho</b><span>Individual</span><span class="v">a partir de R$ 20</span></div>
+      <div class="mx"><b>🥟 Esfihas</b><span>Assadas na hora</span><span class="v">R$ 3</span></div>
+    </div>
+    <p class="menu-note reveal">* Valores de referência. Consulte o cardápio completo e combos no WhatsApp ou pelo link de pedidos.</p>
+  </div>
+</section>
+
+<!-- Como pedir -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:40px">
+      <span class="eyebrow">É rapidinho</span>
+      <h2 class="sec">Como pedir a sua Dona Lenha</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h4>Escolha</h4><p>Pizza, açaí ou almoço — monte o pedido do seu jeito.</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>Chame no Zap</h4><p>Ou peça pelo link do cardápio online, super prático.</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>Pague no PIX</h4><p>Pagamento facilitado, direto e seguro.</p></div>
+      <div class="step reveal"><div class="n">4</div><h4>Receba quentinho</h4><p>Delivery em casa ou retirada no balcão.</p></div>
+    </div>
+    <div class="perks">
+      <span class="perk">💳 Aceitamos PIX</span>
+      <span class="perk">🛵 Entrega em ~1h20</span>
+      <span class="perk">🏃 Retirada em ~45min</span>
+      <span class="perk">🎁 Fidelidade: 40 pontos = calabresa grátis</span>
+    </div>
+  </div>
+</section>
+
+<!-- Reels -->
+<section class="reels" id="reels">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">No nosso Instagram</span>
+      <h2 class="sec">Os vídeos que viralizaram 🎬</h2>
+      <p>A gente leva comida a sério e o bom humor também. Dá o play!</p>
+    </div>
+    <div class="reel-grid">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DglaHn4pKG_/" data-instgrm-version="14"></blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgfQg53x3GN/" data-instgrm-version="14"></blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgSmsvfBO7b/" data-instgrm-version="14"></blockquote>
+    </div>
+    <div class="ig-follow">
+      <a class="btn btn-flame" href="https://www.instagram.com/pizzaria_dona_lenha/" target="_blank" rel="noopener">📸 Seguir @pizzaria_dona_lenha</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA band -->
+<section class="ctaband">
+  <div class="wrap reveal">
+    <h2>Bateu aquela fome? 🍕</h2>
+    <p>Peça agora e receba a melhor pizza do Aero Rancho fresquinha na sua casa.</p>
+    <a class="btn btn-wa" style="font-size:1.1rem;padding:1em 2em" href="https://wa.me/5567992829749?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Dona%20Lenha%20%F0%9F%8D%95" target="_blank" rel="noopener">Fazer meu pedido no WhatsApp</a>
+  </div>
+</section>
+
+<!-- Contato -->
+<section id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Fale com a gente</span>
+      <h2 class="sec">Estamos pertinho de você</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="info-list reveal">
+        <div class="info"><div class="ic">📍</div><div><b>Endereço</b><span>Travessa Uapés, 217 — Jardim Aero Rancho<br>Campo Grande / MS · Unidade 01</span></div></div>
+        <div class="info"><div class="ic">📱</div><div><b>WhatsApp / Telefone</b><a href="https://wa.me/5567992829749" target="_blank" rel="noopener">(67) 99282-9749</a></div></div>
+        <div class="info"><div class="ic">🛒</div><div><b>Cardápio online</b><a href="https://pedir.delivery/donalenha" target="_blank" rel="noopener">pedir.delivery/donalenha</a></div></div>
+        <div class="info"><div class="ic">📸</div><div><b>Instagram</b><a href="https://www.instagram.com/pizzaria_dona_lenha/" target="_blank" rel="noopener">@pizzaria_dona_lenha</a></div></div>
+        <div class="hours">
+          <div class="hr open"><span>Delivery &amp; retirada</span><b>Aberto hoje</b></div>
+          <div class="hr"><span>Formas de pagamento</span><b>PIX · Dinheiro · Cartão</b></div>
+          <div class="hr"><span>Entrega</span><b>~1h20 · Retirada ~45min</b></div>
+        </div>
+      </div>
+      <div id="map" class="reveal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site"><div class="wrap">
+  <div class="ftop">
+    <div class="fbrand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+        <svg class="emblem" width="40" height="40"><use href="#emb"/></svg>
+        <b>Pizzaria e Açaí Dona Lenha</b>
+      </div>
+      <p>A melhor pizzaria da região do Aero Rancho. Pizza na brasa, açaí cremoso e almoço caseiro, em Campo Grande/MS.</p>
+    </div>
+    <div class="fsoc">
+      <a href="https://wa.me/5567992829749" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.6-1.6-.9-2.1-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+      <a href="https://www.instagram.com/pizzaria_dona_lenha/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2m0 1.9c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 8.5 2.6 8.9 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1m0 3.3a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2m0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6m5.8-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0"/></svg></a>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2026 Pizzaria e Açaí Dona Lenha · Campo Grande/MS · Todos os direitos reservados.</span>
+    <span>Site criado por <a href="https://wa.me/5567992431483" target="_blank" rel="noopener">Renato Costa · Clicou Web</a></span>
+  </div>
+</div></footer>
+
+<!-- FAB -->
+<a class="fab" href="https://wa.me/5567992829749?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20na%20Dona%20Lenha%20%F0%9F%8D%95" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.6.2-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5 0-.2-.6-1.6-.9-2.1-.2-.5-.4-.4-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+// Mobile menu
+var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',function(){nav.classList.toggle('open')});
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+// Header shadow on scroll
+var hdr=document.querySelector('header.site');
+window.addEventListener('scroll',function(){hdr.style.boxShadow=window.scrollY>20?'0 6px 24px rgba(20,8,6,.1)':'none'});
+// Reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// Map
+window.addEventListener('load',function(){
+  try{
+    var m=L.map('map',{scrollWheelZoom:false}).setView([-20.5233,-54.6146],15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+    var ic=L.divIcon({html:'<div style="font-size:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))">🍕</div>',className:'',iconSize:[30,30],iconAnchor:[15,30]});
+    L.marker([-20.5233,-54.6146],{icon:ic}).addTo(m)
+      .bindPopup('<b>Pizzaria e Açaí Dona Lenha</b><br>Travessa Uapés, 217 — Aero Rancho<br><a href="https://www.google.com/maps/search/?api=1&query=Travessa+Uap%C3%A9s+217+Jardim+Aero+Rancho+Campo+Grande+MS" target="_blank">Abrir no Google Maps</a>').openPopup();
+    setTimeout(function(){m.invalidateSize()},300);
+  }catch(e){}
+});
+</script>
+</body>
+</html>
