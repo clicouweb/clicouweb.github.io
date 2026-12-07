@@ -176,6 +176,7 @@ textarea{resize:vertical;min-height:120px}
             <span class="chip" data-tier="warm">Morno</span>
             <span class="chip" data-tier="cold">Frio</span>
           </div>
+          <button class="btn btn-gh btn-sm" id="btn-gmaps" style="align-self:flex-end">🗺️ Google Maps</button>
           <button class="btn btn-gh btn-sm" id="btn-export" style="align-self:flex-end">⬇ Exportar CSV</button>
           <button class="btn btn-gh btn-sm" id="btn-clear" style="align-self:flex-end">🗑 Limpar tudo</button>
         </div>
@@ -258,6 +259,8 @@ function hasPhone(l){return !!onlyDigits(l.phone)}
 function num(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
 function instaUrl(v){if(!v)return '';v=String(v).trim();if(/^https?:/i.test(v))return v;if(/instagram\.com|facebook\.com|fb\.com/i.test(v))return 'https://'+v.replace(/^\/+/,'');return 'https://instagram.com/'+v.replace(/^@/,'');}
 function findInstaUrl(l){return 'https://www.google.com/search?q='+encodeURIComponent((l.name||'')+' '+(l.address?l.address.split(',').slice(-1)[0].trim():'')+' instagram');}
+function leadMapUrl(l){if(l.lat&&l.lon)return 'https://www.google.com/maps/search/?api=1&query='+l.lat+','+l.lon;return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((l.name||'')+' '+(l.address||''));}
+var lastQuery='';
 
 /* ---------- pontuação ---------- */
 function scoreLead(l){
@@ -362,8 +365,11 @@ async function scan(){
     if(!out.length){st.textContent='Buscando por nome...';out=await nominatimScan(niche,bairro,city,uf,qtd);}
     if(!out.length){st.textContent='Nenhum negócio achado para "'+niche+'" em '+city+'. Tente outro termo (ex: "restaurante", "farmácia") ou use Importar lista.';return}
     const added=addLeads(out);
-    st.textContent='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.';
-    toast(added+' leads adicionados');if(added)switchView('radar');
+    lastQuery=[niche,bairro,city,uf].filter(Boolean).join(' ');
+    st.innerHTML='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados. <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
+    toast(added+' leads adicionados');
+    try{window.open('https://www.google.com/maps/search/'+encodeURIComponent(lastQuery),'_blank');}catch(e){}
+    if(added)switchView('radar');
   }catch(err){st.textContent='Não consegui buscar agora ('+err.message+'). Aguarde alguns segundos e tente de novo.';}
   finally{btn.disabled=false;}
 }
@@ -430,6 +436,7 @@ function cardHTML(l){
     <div class="acts">
       <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
       <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
+      <a class="btn btn-gh btn-sm" href="${leadMapUrl(l)}" target="_blank" title="Ver no Google Maps">📍 Ver</a>
       ${(l.social||l.instagram)?'':'<a class="btn btn-gh btn-sm" href="'+findInstaUrl(l)+'" target="_blank" title="Procurar o Instagram no Google">🔎 Achar Insta</a>'}
       <select class="stage-sel" onchange="setStage('${l.id}',this.value)">
         ${['mapa','avaliacoes','site','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
@@ -689,6 +696,7 @@ document.getElementById('btn-scan').onclick=scan;
 document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV(document.getElementById('imp-text').value));toast(added+' leads importados');if(added)switchView('radar')};
 document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
 document.getElementById('btn-export').onclick=exportCSV;
+document.getElementById('btn-gmaps').onclick=()=>{const q=lastQuery||(applyFilters()[0]&&applyFilters()[0].name);if(!q){toast('Faça uma busca primeiro');return}window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank')};
 document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos?')){leads=[];save();renderRadar();renderFunnel()}};
 document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
 renderKPIs();
