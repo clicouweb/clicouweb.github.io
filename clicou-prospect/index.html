@@ -481,7 +481,7 @@ function nicheColors(l){const cat=((l.category||'')+' '+l.name).toLowerCase();
   if(/sal[aã]o|cabele|beleza|barbe|hair|est[eé]tic|unha|manicure|spa/.test(cat))return['#9333ea','#1b1033'];
   if(/dent|clinic|sa[uú]de|odonto|fisio|m[eé]dic|laborat/.test(cat))return['#0ea5e9','#0b2234'];
   return['#ff7a18','#13233d'];}
-function applyColors(id){const l=leads.find(x=>x.id===id);if(!l)return null;const a=document.getElementById('dc1'),b=document.getElementById('dc2');if(a)l.c1=a.value;if(b)l.c2=b.value;save();return l;}
+function applyColors(id){const l=leads.find(x=>x.id===id);if(!l)return null;const a=document.getElementById('dc1'),b=document.getElementById('dc2'),s=document.getElementById('dsocial');if(a)l.c1=a.value;if(b)l.c2=b.value;if(s)l.social=s.value.trim();save();return l;}
 function previewDemo(id){const l=applyColors(id);if(l)previewHTML(demoHTML(l));}
 function downloadDemo(id){const l=applyColors(id);if(l)downloadHTML(slug(l.name)+'.html',demoHTML(l));}
 function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
@@ -494,6 +494,9 @@ function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
       <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700">Cor escura <input type="color" id="dc2" value="${c2}" style="width:48px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;cursor:pointer"></label>
       <span class="muted">clique em 👁 Prévia pra ver</span>
     </div>
+    <label style="font-size:.85rem;font-weight:700">Instagram ou Facebook do cliente (opcional)</label>
+    <input id="dsocial" value="${l.social?esc(l.social):''}" placeholder="https://instagram.com/cliente">
+    <p class="muted" style="margin:6px 0 2px">Vira um botão de redes no site. 💡 Pra eu criar o site com as <b>cores, fotos e serviços reais</b> do Instagram deles, cole o link aqui no chat que eu analiso e monto sob medida.</p>
     ${already}
     <div class="row" style="margin:14px 0">
       <button class="btn btn-o" id="btn-pub" onclick='publishDemo("${id}")'>🚀 Publicar e gerar link</button>
@@ -540,6 +543,8 @@ function demoHTML(l){
   const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Vim pelo site e quero saber mais / agendar.'):'#';
   const cidade=l.address?esc(l.address.split(',').slice(-1)[0].trim()):'sua região';
   const ini=esc((l.name||'?').trim().charAt(0).toUpperCase());
+  const social=l.social?esc(l.social.trim()):'';
+  let socialHandle='Redes sociais',socialIco='🌐';if(social){const mi=l.social.match(/instagram\.com\/([^\/?#]+)/i);const mf=l.social.match(/facebook\.com\/([^\/?#]+)/i);if(mi){socialHandle='@'+mi[1];socialIco='📸';}else if(mf){socialHandle=mf[1].replace(/\+/g,' ');socialIco='👍';}}
   let T={c1:'#ff7a18',c2:'#13233d',emoji:'🏪',eyebrow:'Atendimento de qualidade perto de você',
     h1:['Qualidade e cuidado','pra você'],
     lead:'Atendimento próximo e de confiança, do jeito que você merece — pertinho de você.',
@@ -642,6 +647,7 @@ footer{background:var(--c2);color:#cdd7e0;text-align:center;padding:46px 0 26px}
   <div class="info rv">${hasPhone(l)?'<div class="r"><div class="i">💬</div><div><b>WhatsApp</b><br><span>'+esc(l.phone)+'</span></div></div>':''}
     <div class="r"><div class="i">📍</div><div><b>Onde estamos</b><br><span>${l.address?esc(l.address):cidade}</span></div></div>
     <div class="r"><div class="i">🕗</div><div><b>Horário</b><br><span>Seg a Sáb — horário comercial</span></div></div>
+    ${social?'<div class="r"><div class="i">'+socialIco+'</div><div><b>Redes sociais</b><br><span><a href="'+social+'" target="_blank" style="color:var(--c1);font-weight:700">'+socialHandle+'</a></span></div></div>':''}
     <div style="margin-top:18px"><a class="btn btn-wa" style="width:100%;justify-content:center" href="${walink}" target="_blank">💬 Chamar no WhatsApp</a></div></div>
   ${hasMap?'<div id="map" class="rv"></div>':'<div class="info rv" style="display:grid;place-items:center;text-align:center"><div><div style="font-size:2.5rem">📍</div><b>'+cidade+'</b><br><span class="muted">Chame no WhatsApp pra combinar</span></div></div>'}
 </div></div></section>
