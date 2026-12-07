@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clicou Prospect — Caçador de clientes · Clicou Web</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--orange:#ff7a18;--orange-d:#e8650a;--navy:#13233d;--navy2:#1d3356;--bg:#f4f6fb;--card:#fff;--mut:#64748b;--line:#e6ebf3;--hot:#ef4444;--warm:#f59e0b;--cold:#64748b;--green:#25d366;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--navy);line-height:1.5}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:230px;background:var(--navy);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;flex:0 0 auto}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.logo .d{width:30px;height:30px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-size:1rem}
+.logo small{display:block;font-size:.7rem;color:#9fb3d1;font-weight:600;margin-left:39px;margin-top:-4px}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:none;color:#c7d6ea;text-align:left;padding:11px 13px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.on{background:var(--orange);color:#fff}
+.side .foot{position:absolute;bottom:18px;left:16px;right:16px;font-size:.72rem;color:#8ba3c4;line-height:1.4}
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:var(--card);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar h1{font-size:1.15rem}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:.8rem;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:1.15rem;color:var(--navy)}
+.content{padding:24px 26px;flex:1}
+.hide{display:none!important}
+/* cards/forms */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+.panel h2{font-size:1.05rem;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:.88rem;margin-bottom:16px}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--navy)}
+textarea{resize:vertical;min-height:120px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:10px;padding:12px 20px;font-size:.95rem;font-weight:700;font-family:inherit;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-o{background:var(--orange);color:#fff}
+.btn-n{background:var(--navy);color:#fff}
+.btn-wa{background:var(--green);color:#063d1c}
+.btn-gh{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-sm{padding:7px 12px;font-size:.82rem;border-radius:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mut);font-size:.85rem}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* filters bar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+.filters .f{min-width:130px}
+.filters .f select,.filters .f input{padding:8px 10px;font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.chip.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+/* lead layout */
+.radar{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+#map{height:620px;border-radius:var(--radius);border:1px solid var(--line);position:sticky;top:20px}
+.leadlist{display:flex;flex-direction:column;gap:12px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.lead .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.lead h3{font-size:1.02rem;margin-bottom:2px}
+.lead .cat{color:var(--mut);font-size:.8rem}
+.score{flex:0 0 auto;text-align:center;border-radius:12px;padding:6px 10px;color:#fff;min-width:62px}
+.score b{font-size:1.3rem;display:block;line-height:1}
+.score span{font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.s-hot{background:var(--hot)}.s-warm{background:var(--warm)}.s-cold{background:var(--cold)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:#fff}
+.badge.no{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.badge.yes{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+.lead .meta{font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.lead .meta a{color:var(--navy);font-weight:600}
+.lead .why{font-size:.76rem;color:var(--mut);background:var(--bg);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.lead .acts{display:flex;gap:7px;flex-wrap:wrap}
+.stage-sel{font-size:.78rem;padding:6px 8px;border-radius:8px;width:auto}
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
+.col h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--navy)}
+.col h4 span{background:var(--bg);border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--mut)}
+.fcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:9px;font-size:.84rem;cursor:grab}
+.fcard b{display:block}
+.fcard .fsc{font-size:.72rem;font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:999;padding:18px}
+.modal .box{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px}
+.modal h2{margin-bottom:6px}
+.wa-prev{background:#e5ffe0;border:1px solid #bbf7d0;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0}
+.close{float:right;cursor:pointer;color:var(--mut);font-size:1.4rem;line-height:1}
+.empty{text-align:center;color:var(--mut);padding:50px 20px}
+.empty .big{font-size:2.4rem;margin-bottom:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;z-index:1000;opacity:0;transition:.3s}
+.toast.show{opacity:1}
+@media(max-width:860px){.app{flex-direction:column}.side{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.side .foot{display:none}.nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.radar{grid-template-columns:1fr}#map{height:360px;position:static}.g3,.g2,.g4,.funnel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="d">🎯</span> Clicou Prospect</div>
+    <small>por Clicou Web</small>
+    <nav class="nav">
+      <button data-view="buscar" class="on">🔍 Buscar leads</button>
+      <button data-view="radar">📡 Radar</button>
+      <button data-view="funil">📊 Funil</button>
+      <button data-view="ajuda">❓ Como usar</button>
+    </nav>
+    <div class="foot">Renato Costa · Clicou Web<br>WhatsApp (67) 99243-1483</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="title">Buscar leads</h1>
+      <div class="kpis">
+        <div class="kpi">Total <b id="k-total">0</b></div>
+        <div class="kpi">🔥 Quentes <b id="k-hot">0</b></div>
+        <div class="kpi">Sem site <b id="k-nosite">0</b></div>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- BUSCAR -->
+      <section id="view-buscar">
+        <div class="tabs">
+          <div class="tab on" data-src="osm">🌍 Busca grátis (OpenStreetMap)</div>
+          <div class="tab" data-src="import">📥 Importar lista</div>
+        </div>
+
+        <div id="src-osm" class="panel">
+          <h2>Buscar negócios na cidade</h2>
+          <p class="sub">Grátis e sem cadastro. Busca nomes e dados públicos no mapa do OpenStreetMap. (A busca grátis não traz a nota do Google — pra isso, use importar.)</p>
+          <div class="grid g3">
+            <div><label>Nicho / tipo de negócio</label><input id="o-niche" placeholder="ex: pet shop, pizzaria, dentista"></div>
+            <div><label>Cidade</label><input id="o-city" placeholder="ex: Arujá"></div>
+            <div><label>Estado (UF)</label><input id="o-uf" placeholder="ex: SP" value="SP"></div>
+          </div>
+          <div class="grid g2" style="margin-top:14px">
+            <div><label>Bairro (opcional)</label><input id="o-bairro" placeholder="deixe vazio para a cidade toda"></div>
+            <div><label>Quantos leads (máx.)</label><input id="o-qtd" type="number" value="20" min="1" max="60"></div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn btn-o" id="btn-scan">🔍 Iniciar varredura</button>
+            <span class="muted" id="scan-status"></span>
+          </div>
+        </div>
+
+        <div id="src-import" class="panel hide">
+          <h2>Importar lista de leads</h2>
+          <p class="sub">Cole um CSV (ou exporte do ProspectAI e cole aqui). Cabeçalho na 1ª linha. Colunas reconhecidas: nome, telefone, site, nota, avaliacoes, endereco, categoria, instagram, email.</p>
+          <textarea id="imp-text" placeholder="nome,telefone,site,nota,avaliacoes,endereco,categoria&#10;Pet Shop Lessy,11997799934,,4.6,120,Arujá SP,pet shop"></textarea>
+          <div class="row" style="margin-top:12px">
+            <input type="file" id="imp-file" accept=".csv,.txt" style="width:auto">
+            <button class="btn btn-n" id="btn-import">📥 Importar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RADAR -->
+      <section id="view-radar" class="hide">
+        <div class="filters">
+          <div class="f"><label>Site</label><select id="f-site"><option value="">Todos</option><option value="no">Sem site</option><option value="yes">Com site</option></select></div>
+          <div class="f"><label>WhatsApp/Tel</label><select id="f-wa"><option value="">Todos</option><option value="yes">Tem</option><option value="no">Não tem</option></select></div>
+          <div class="f"><label>Nota mínima</label><select id="f-rating"><option value="0">Qualquer</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select></div>
+          <div class="f"><label>Avaliações mín.</label><select id="f-rev"><option value="0">Qualquer</option><option value="10">10+</option><option value="50">50+</option><option value="100">100+</option></select></div>
+          <div class="f" style="flex:1;min-width:160px"><label>Buscar</label><input id="f-text" placeholder="nome..."></div>
+          <div class="row" style="align-self:flex-end">
+            <span class="chip on" data-tier="all">Todos</span>
+            <span class="chip" data-tier="hot">🔥 Quente</span>
+            <span class="chip" data-tier="warm">Morno</span>
+            <span class="chip" data-tier="cold">Frio</span>
+          </div>
+          <button class="btn btn-gh btn-sm" id="btn-export" style="align-self:flex-end">⬇ Exportar CSV</button>
+          <button class="btn btn-gh btn-sm" id="btn-clear" style="align-self:flex-end">🗑 Limpar tudo</button>
+        </div>
+        <div class="radar">
+          <div class="leadlist" id="leadlist"></div>
+          <div id="map"></div>
+        </div>
+      </section>
+
+      <!-- FUNIL -->
+      <section id="view-funil" class="hide">
+        <p class="sub" style="margin-bottom:14px;color:var(--mut)">Arraste os leads entre as etapas (ou use o seletor no card do Radar).</p>
+        <div class="funnel" id="funnel"></div>
+      </section>
+
+      <!-- AJUDA -->
+      <section id="view-ajuda" class="hide">
+        <div class="panel">
+          <h2>Como usar o Clicou Prospect</h2>
+          <p class="sub">Seu caçador de clientes — achar, pontuar, gerar demo e oferecer.</p>
+          <ol style="padding-left:20px;line-height:1.9;font-size:.92rem">
+            <li><b>Buscar leads:</b> use a busca grátis (OpenStreetMap) por nicho + cidade, ou importe uma lista (ex.: export do ProspectAI).</li>
+            <li><b>Radar:</b> os leads aparecem pontuados de 0 a 100 (🔥 Quente / Morno / Frio). Quem <b>não tem site</b> e é um negócio ativo pontua mais alto — é o melhor cliente pra você.</li>
+            <li><b>Filtre</b> por "sem site", nota, avaliações, etc., e foque nos quentes.</li>
+            <li><b>Gerar demo:</b> em cada lead, crie um site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link.</li>
+            <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
+            <li><b>Funil:</b> acompanhe cada lead de "Mapa" até "Pronto".</li>
+          </ol>
+          <p class="muted" style="margin-top:14px">Seus leads ficam salvos neste navegador. A busca grátis do OpenStreetMap não tem a nota do Google (pra isso, importe uma lista que já tenha nota).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="modal hide"><div class="box" id="modal-box"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ---------- estado ---------- */
+const LS='clicou_prospect_leads_v1';
+let leads=[];
+let filterTier='all';
+let map,markers;
+try{leads=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){leads=[]}
+function save(){localStorage.setItem(LS,JSON.stringify(leads));renderKPIs()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- utils ---------- */
+function onlyDigits(s){return (s||'').replace(/\D/g,'')}
+function waNumber(phone){let d=onlyDigits(phone);if(!d)return '';if(d.length<=11&&!d.startsWith('55'))d='55'+d;return d}
+function hasSite(l){return !!(l.site&&l.site.trim())}
+function hasPhone(l){return !!onlyDigits(l.phone)}
+function num(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
+
+/* ---------- pontuação ---------- */
+function scoreLead(l){
+  let s=0;const why=[];
+  if(!hasSite(l)){s+=45;why.push('Sem site (+45): grande oportunidade')}else{why.push('Já tem site (+0)')}
+  if(hasPhone(l)){s+=20;why.push('Tem telefone/WhatsApp (+20)')}
+  const rev=l.reviews!=null?parseInt(l.reviews):null;
+  if(rev!=null){if(rev>=100){s+=20;why.push('100+ avaliações (+20)')}else if(rev>=50){s+=15;why.push('50+ avaliações (+15)')}else if(rev>=10){s+=10;why.push('10+ avaliações (+10)')}else{s+=5;why.push('Poucas avaliações (+5)')}}
+  const rt=l.rating!=null?num(l.rating):null;
+  if(rt!=null){if(rt>=4.5){s+=10;why.push('Nota 4.5+ (+10)')}else if(rt>=4){s+=8;why.push('Nota 4.0+ (+8)')}else{s+=4;why.push('Nota baixa (+4)')}}
+  else{s+=5}
+  if(l.instagram&&l.instagram.trim()){s+=5;why.push('Tem Instagram (+5)')}
+  s=Math.min(100,Math.max(0,Math.round(s)));
+  return {score:s,why}
+}
+function tierOf(s){return s>=70?'hot':s>=40?'warm':'cold'}
+function tierLabel(t){return t==='hot'?'Quente':t==='warm'?'Morno':'Frio'}
+
+/* ---------- adicionar leads ---------- */
+function addLeads(arr){
+  let added=0;
+  arr.forEach(x=>{
+    if(!x.name||!x.name.trim())return;
+    const dup=leads.find(l=>l.name.toLowerCase()===x.name.toLowerCase()&&(onlyDigits(l.phone)===onlyDigits(x.phone)||(l.lat&&x.lat&&Math.abs(l.lat-x.lat)<0.0005)));
+    if(dup)return;
+    const sc=scoreLead(x);
+    leads.push({id:uid(),stage:'mapa',...x,score:sc.score,why:sc.why});added++;
+  });
+  leads.sort((a,b)=>b.score-a.score);save();return added;
+}
+
+/* ---------- BUSCA OSM (Nominatim + Overpass) ---------- */
+async function scan(){
+  const niche=document.getElementById('o-niche').value.trim();
+  const city=document.getElementById('o-city').value.trim();
+  const uf=document.getElementById('o-uf').value.trim();
+  const bairro=document.getElementById('o-bairro').value.trim();
+  const qtd=parseInt(document.getElementById('o-qtd').value)||20;
+  const st=document.getElementById('scan-status');
+  if(!niche||!city){toast('Preencha nicho e cidade');return}
+  st.textContent='Localizando a cidade...';
+  try{
+    const q=encodeURIComponent((bairro?bairro+', ':'')+city+', '+uf+', Brasil');
+    const geo=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+q,{headers:{'Accept':'language,pt-BR'}}).then(r=>r.json());
+    if(!geo.length){st.textContent='Cidade não encontrada. Confira o nome.';return}
+    const bb=geo[0].boundingbox.map(parseFloat); // [south,north,west,east]
+    const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
+    st.textContent='Varrendo o mapa...';
+    const re=niche.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const oq=`[out:json][timeout:25];(nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["office"](${bbox});nwr["shop"~"pet|hairdresser|bakery|butcher|convenience",i]["name"](${bbox}););out center tags ${Math.min(qtd*3,120)};`;
+    const data=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(oq)}).then(r=>r.json());
+    let found=(data.elements||[]).filter(e=>e.tags&&e.tags.name);
+    // prioriza quem casa com o nicho no nome
+    const reI=new RegExp(re,'i');
+    found.sort((a,b)=>(reI.test(b.tags.name)?1:0)-(reI.test(a.tags.name)?1:0));
+    const out=[];const seen=new Set();
+    for(const e of found){
+      const t=e.tags;const key=t.name.toLowerCase();if(seen.has(key))continue;seen.add(key);
+      const lat=e.lat||(e.center&&e.center.lat);const lon=e.lon||(e.center&&e.center.lon);
+      out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',
+        instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',
+        category:t.shop||t.amenity||t.office||niche,
+        address:[t['addr:street'],t['addr:housenumber'],t['addr:suburb'],city].filter(Boolean).join(', ')||city,
+        rating:null,reviews:null,lat,lon});
+      if(out.length>=qtd)break;
+    }
+    const added=addLeads(out);
+    st.textContent=`Pronto! ${added} lead(s) novo(s) de ${out.length} encontrados.`;
+    toast(added+' leads adicionados');
+    if(added)switchView('radar');
+  }catch(err){st.textContent='Erro na busca: '+err.message+' (tente de novo).';}
+}
+
+/* ---------- IMPORTAR CSV ---------- */
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/);if(lines.length<2)return [];
+  const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
+  const head=splitLine(lines[0],delim).map(h=>h.trim().toLowerCase());
+  const map={nome:'name',name:'name',empresa:'name',telefone:'phone',tel:'phone',whatsapp:'phone',celular:'phone',fone:'phone',site:'site',website:'site',url:'site',nota:'rating',rating:'rating',avaliacoes:'reviews',avaliações:'reviews',reviews:'reviews','n_avaliacoes':'reviews',endereco:'address','endereço':'address',address:'address',categoria:'category',category:'category',tipo:'category',instagram:'instagram',insta:'instagram',email:'email','e-mail':'email'};
+  const rows=[];
+  for(let i=1;i<lines.length;i++){
+    if(!lines[i].trim())continue;const cells=splitLine(lines[i],delim);const o={};
+    head.forEach((h,j)=>{const f=map[h];if(f)o[f]=(cells[j]||'').trim()});
+    if(o.name)rows.push(o);
+  }
+  return rows;
+}
+function splitLine(line,d){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){q=!q}else if(c===d&&!q){out.push(cur);cur=''}else cur+=c}out.push(cur);return out.map(s=>s.replace(/^"|"$/g,''))}
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  document.getElementById('k-total').textContent=leads.length;
+  document.getElementById('k-hot').textContent=leads.filter(l=>tierOf(l.score)==='hot').length;
+  document.getElementById('k-nosite').textContent=leads.filter(l=>!hasSite(l)).length;
+}
+function applyFilters(){
+  const fs=document.getElementById('f-site').value,fw=document.getElementById('f-wa').value,
+    fr=parseFloat(document.getElementById('f-rating').value),fv=parseInt(document.getElementById('f-rev').value),
+    ft=document.getElementById('f-text').value.toLowerCase();
+  return leads.filter(l=>{
+    if(fs==='no'&&hasSite(l))return false;if(fs==='yes'&&!hasSite(l))return false;
+    if(fw==='yes'&&!hasPhone(l))return false;if(fw==='no'&&hasPhone(l))return false;
+    if(fr>0&&!(num(l.rating)>=fr))return false;
+    if(fv>0&&!(parseInt(l.reviews)>=fv))return false;
+    if(filterTier!=='all'&&tierOf(l.score)!==filterTier)return false;
+    if(ft&&!l.name.toLowerCase().includes(ft))return false;
+    return true;
+  });
+}
+function renderRadar(){
+  const list=document.getElementById('leadlist');const data=applyFilters();
+  if(!leads.length){list.innerHTML='<div class="empty"><div class="big">📡</div>Nenhum lead ainda.<br>Vá em <b>Buscar leads</b> pra começar.</div>';}
+  else if(!data.length){list.innerHTML='<div class="empty"><div class="big">🔎</div>Nenhum lead com esses filtros.</div>';}
+  else{list.innerHTML=data.map(cardHTML).join('')}
+  drawMap(data);
+}
+function cardHTML(l){
+  const t=tierOf(l.score);
+  return `<div class="lead" data-id="${l.id}">
+    <div class="top"><div><h3>${esc(l.name)}</h3><div class="cat">${esc(l.category||'—')}${l.address?' · '+esc(l.address):''}</div></div>
+      <div class="score s-${t}"><b>${l.score}</b><span>${tierLabel(t)}</span></div></div>
+    <div class="badges">
+      ${hasSite(l)?'<span class="badge yes">Tem site</span>':'<span class="badge no">Sem site</span>'}
+      ${hasPhone(l)?'<span class="badge yes">WhatsApp/Tel</span>':'<span class="badge no">Sem telefone</span>'}
+      ${l.rating?'<span class="badge">⭐ '+l.rating+(l.reviews?' ('+l.reviews+')':'')+'</span>':''}
+      ${l.instagram?'<span class="badge">Instagram</span>':''}</div>
+    <div class="meta">
+      ${hasPhone(l)?'<span>📞 '+esc(l.phone)+'</span>':''}
+      ${hasSite(l)?'<span>🌐 <a href="'+site(l.site)+'" target="_blank">'+esc(l.site)+'</a></span>':''}
+    </div>
+    <div class="why">${l.why.join(' · ')}</div>
+    <div class="acts">
+      <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
+      <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
+      <select class="stage-sel" onchange="setStage('${l.id}',this.value)">
+        ${['mapa','avaliacoes','site','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
+      </select>
+      <button class="btn btn-gh btn-sm" onclick="delLead('${l.id}')">🗑</button>
+    </div></div>`;
+}
+function esc(s){return (s==null?'':String(s)).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+function site(u){return /^https?:/.test(u)?u:'https://'+u}
+function stageName(s){return {mapa:'Mapa',avaliacoes:'Avaliações',site:'Site/Social',pronto:'Pronto'}[s]}
+
+function drawMap(data){
+  const pts=data.filter(l=>l.lat&&l.lon);
+  if(!map){map=L.map('map',{scrollWheelZoom:false}).setView([-23.4,-46.3],11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);}
+  if(markers)markers.remove();markers=L.layerGroup().addTo(map);
+  if(!pts.length)return;
+  const g=[];pts.forEach(l=>{const t=tierOf(l.score);const c=t==='hot'?'#ef4444':t==='warm'?'#f59e0b':'#64748b';
+    L.circleMarker([l.lat,l.lon],{radius:9,color:'#fff',weight:2,fillColor:c,fillOpacity:.9}).bindPopup('<b>'+esc(l.name)+'</b><br>Score '+l.score+' · '+tierLabel(t)).addTo(markers);g.push([l.lat,l.lon])});
+  try{map.fitBounds(g,{padding:[30,30],maxZoom:15})}catch(e){}
+  setTimeout(()=>map.invalidateSize(),100);
+}
+
+/* ---------- FUNIL ---------- */
+function renderFunnel(){
+  const stages=['mapa','avaliacoes','site','pronto'];const f=document.getElementById('funnel');
+  f.innerHTML=stages.map(s=>{const items=leads.filter(l=>l.stage===s);
+    return `<div class="col" data-stage="${s}" ondragover="event.preventDefault()" ondrop="dropCard(event,'${s}')">
+      <h4>${stageName(s)} <span>${items.length}</span></h4>
+      ${items.map(l=>`<div class="fcard" draggable="true" ondragstart="dragCard(event,'${l.id}')"><b>${esc(l.name)}</b><span class="fsc" style="color:${tierOf(l.score)==='hot'?'#ef4444':tierOf(l.score)==='warm'?'#f59e0b':'#64748b'}">${l.score} · ${tierLabel(tierOf(l.score))}</span></div>`).join('')}
+    </div>`}).join('');
+}
+let dragId=null;
+function dragCard(e,id){dragId=id}
+function dropCard(e,s){if(dragId){setStage(dragId,s);dragId=null}}
+function setStage(id,s){const l=leads.find(x=>x.id===id);if(l){l.stage=s;save();renderFunnel()}}
+function delLead(id){leads=leads.filter(l=>l.id!==id);save();renderRadar();renderFunnel()}
+
+/* ---------- DEMO + WHATSAPP ---------- */
+function greet(){const h=parseInt(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}));return h<12?'bom dia':h<18?'boa tarde':'boa noite'}
+function waMsg(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const msg=`Olá, ${greet()}! Aqui é o Renato, da Clicou Web (criação de sites). Vi a ${l.name}${l.address?' em '+l.address.split(',').slice(-1)[0].trim():''} e montei uma prévia de site gratuita pra vocês verem:\n\n[cole aqui o link da demo]\n\nÉ um site pronto, bonito no celular, com WhatsApp e tudo. Fiz sem custo, só queria a opinião de vocês — o que acharam? 🙂\n\nRenato – Clicou Web`;
+  const num=waNumber(l.phone);
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>Mensagem de WhatsApp</h2><p class="muted">Para ${esc(l.name)} · ${esc(l.phone)}. Revise, cole o link da demo e envie.</p>
+    <div class="wa-prev" id="wa-text">${esc(msg)}</div>
+    <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText(document.getElementById('wa-text').innerText)">📋 Copiar</button>
+    ${num?`<a class="btn btn-wa" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank">💬 Abrir no WhatsApp</a>`:'<span class="muted">Sem número válido</span>'}</div>`);
+}
+function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const html=demoHTML(l);const fn=slug(l.name)+'.html';
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>Demo de site — ${esc(l.name)}</h2>
+    <p class="muted">Site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link compartilhável, ou abra a prévia.</p>
+    <div class="row" style="margin:14px 0">
+      <button class="btn btn-o" onclick='downloadHTML(${JSON.stringify(fn)},${JSON.stringify(html)})'>⬇ Baixar HTML</button>
+      <button class="btn btn-n" onclick='previewHTML(${JSON.stringify(html)})'>👁 Ver prévia</button>
+      <button class="btn btn-gh btn-sm" onclick='copyText(${JSON.stringify(html)});'>📋 Copiar código</button>
+    </div>
+    <p class="muted">Dica: salve na pasta do seu site (clicouweb.github.io) como <b>${esc(slug(l.name))}/index.html</b> → o link fica clicouweb.github.io/${esc(slug(l.name))}/</p>`);
+}
+function slug(s){return (s||'site').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
+function downloadHTML(fn,html){const b=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();toast('Baixado: '+fn)}
+function previewHTML(html){const w=window.open();w.document.write(html);w.document.close()}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copiado!'))}
+
+/* template da demo (adapta por nicho) */
+function demoHTML(l){
+  const n=esc(l.name);const cat=(l.category||'').toLowerCase();
+  let theme={c:'#ff7a18',emoji:'🏪',tag:'Qualidade e atendimento perto de você',svc:['Atendimento de qualidade','Produtos selecionados','Preço justo']};
+  if(/pet|animal|veterin|ração|racao/.test(cat+n.toLowerCase()))theme={c:'#ff7a18',emoji:'🐾',tag:'Banho, tosa e cuidado com seu pet',svc:['Banho e tosa','Ração e acessórios','Hotel e creche']};
+  else if(/restaur|pizza|lanch|burg|food|bar|comida|açai|acai|padaria|bakery/.test(cat+n.toLowerCase()))theme={c:'#e11d48',emoji:'🍔',tag:'Sabor de verdade, feito pra você',svc:['Peça pelo WhatsApp','Entrega rápida','Cardápio variado']};
+  else if(/salão|salao|cabele|beleza|barbe|hair|estetic|unha|manicure/.test(cat+n.toLowerCase()))theme={c:'#9333ea',emoji:'💇',tag:'Beleza e cuidado do seu jeito',svc:['Corte e escova','Coloração','Agende pelo WhatsApp']};
+  else if(/dent|clinic|saude|saúde|odonto/.test(cat+n.toLowerCase()))theme={c:'#0ea5e9',emoji:'🦷',tag:'Cuidando do seu sorriso',svc:['Consultas','Tratamentos','Agende pelo WhatsApp']};
+  const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa:'#';
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n}</title>
+<style>:root{--c:${theme.c}}*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{color:#1a2233;line-height:1.6}
+.hero{background:linear-gradient(135deg,var(--c),#111c2e);color:#fff;padding:70px 20px;text-align:center}
+.hero .e{font-size:3.4rem}.hero h1{font-size:2.3rem;margin:12px 0}.hero p{opacity:.9;font-size:1.15rem;max-width:30em;margin:0 auto 24px}
+.btn{display:inline-block;background:#25d366;color:#063d1c;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:60px 20px}.wrap h2{text-align:center;font-size:1.8rem;margin-bottom:30px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#f6f8fc;border-radius:16px;padding:28px;text-align:center}
+.card .i{font-size:2rem}.card h3{margin:10px 0;color:var(--c)}
+.contact{background:#f6f8fc;text-align:center;padding:60px 20px}.contact h2{font-size:1.8rem;margin-bottom:14px}
+footer{background:#111c2e;color:#cbd5e1;text-align:center;padding:30px;font-size:.85rem}footer a{color:#ffd199}
+.fab{position:fixed;right:18px;bottom:18px;background:#25d366;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@media(max-width:700px){.svc{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}</style></head>
+<body><section class="hero"><div class="e">${theme.emoji}</div><h1>${n}</h1><p>${theme.tag}${l.address?' · '+esc(l.address.split(',').slice(-1)[0].trim()):''}</p>
+<a class="btn" href="${walink}" target="_blank">💬 Falar no WhatsApp</a></section>
+<div class="wrap"><h2>O que oferecemos</h2><div class="svc">${theme.svc.map(s=>`<div class="card"><div class="i">✔️</div><h3>${s}</h3><p>Com atenção e qualidade pra você.</p></div>`).join('')}</div></div>
+<section class="contact"><h2>Venha nos visitar</h2><p>${l.address?esc(l.address):'Estamos pertinho de você'}</p>${hasPhone(l)?'<p>📞 '+esc(l.phone)+'</p>':''}<br><a class="btn" href="${walink}" target="_blank">💬 Agende pelo WhatsApp</a></section>
+<footer>${n} — todos os direitos reservados.<br>Site feito por <b>Renato Costa</b> · <a href="https://wa.me/5567992431483" target="_blank">Clicou Web</a></footer>
+<a class="fab" href="${walink}" target="_blank">💬</a></body></html>`;
+}
+
+/* ---------- EXPORT ---------- */
+function exportCSV(){
+  if(!leads.length){toast('Nada pra exportar');return}
+  const h=['nome','categoria','telefone','site','nota','avaliacoes','instagram','endereco','score','tier','etapa'];
+  const rows=[h.join(',')].concat(applyFilters().map(l=>[l.name,l.category,l.phone,l.site,l.rating,l.reviews,l.instagram,l.address,l.score,tierLabel(tierOf(l.score)),stageName(l.stage)].map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')));
+  const b=new Blob(["﻿"+rows.join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='leads-clicou-prospect.csv';a.click();toast('CSV exportado')
+}
+
+/* ---------- navegação / eventos ---------- */
+function switchView(v){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  ['buscar','radar','funil','ajuda'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hide',x!==v));
+  document.getElementById('title').textContent={buscar:'Buscar leads',radar:'Radar de leads',funil:'Funil',ajuda:'Como usar'}[v];
+  if(v==='radar')renderRadar();if(v==='funil')renderFunnel();
+}
+function openModal(h){document.getElementById('modal-box').innerHTML=h;document.getElementById('modal').classList.remove('hide')}
+function closeModal(){document.getElementById('modal').classList.add('hide')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById('src-osm').classList.toggle('hide',t.dataset.src!=='osm');document.getElementById('src-import').classList.toggle('hide',t.dataset.src!=='import')});
+document.querySelectorAll('.chip[data-tier]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-tier]').forEach(x=>x.classList.remove('on'));c.classList.add('on');filterTier=c.dataset.tier;renderRadar()});
+['f-site','f-wa','f-rating','f-rev','f-text'].forEach(id=>document.getElementById(id).addEventListener('input',renderRadar));
+document.getElementById('btn-scan').onclick=scan;
+document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV(document.getElementById('imp-text').value));toast(added+' leads importados');if(added)switchView('radar')};
+document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
+document.getElementById('btn-export').onclick=exportCSV;
+document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos?')){leads=[];save();renderRadar();renderFunnel()}};
+renderKPIs();
+</script>
+</body>
+</html>
