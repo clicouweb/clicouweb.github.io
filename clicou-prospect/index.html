@@ -109,6 +109,7 @@ textarea{resize:vertical;min-height:120px}
       <button data-view="buscar" class="on">🔍 Buscar leads</button>
       <button data-view="radar">📡 Radar</button>
       <button data-view="funil">📊 Funil</button>
+      <button data-view="config">⚙️ Configurar</button>
       <button data-view="ajuda">❓ Como usar</button>
     </nav>
     <div class="foot">Renato Costa · Clicou Web<br>WhatsApp (67) 99243-1483</div>
@@ -188,6 +189,30 @@ textarea{resize:vertical;min-height:120px}
       <section id="view-funil" class="hide">
         <p class="sub" style="margin-bottom:14px;color:var(--mut)">Arraste os leads entre as etapas (ou use o seletor no card do Radar).</p>
         <div class="funnel" id="funnel"></div>
+      </section>
+
+      <!-- CONFIG -->
+      <section id="view-config" class="hide">
+        <div class="panel">
+          <h2>Publicação automática no GitHub</h2>
+          <p class="sub">Cole aqui a sua chave do GitHub pra o botão "🚀 Publicar e gerar link" funcionar sozinho. Ela fica salva só neste navegador.</p>
+          <label>Chave do GitHub (token)</label>
+          <input id="gh-token" type="password" placeholder="github_pat_...">
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-o" id="btn-savetoken">Salvar chave</button>
+            <span class="muted" id="token-status"></span>
+          </div>
+          <div style="margin-top:20px;background:var(--bg);border-radius:12px;padding:16px;font-size:.88rem">
+            <b>Como criar a chave (1 vez, 1 minuto):</b>
+            <ol style="padding-left:20px;line-height:1.9;margin-top:6px">
+              <li>Logado na conta <b>clicouweb</b>, acesse <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--orange);font-weight:700">github.com/settings/personal-access-tokens/new</a></li>
+              <li>Em <b>Repository access</b> → "Only select repositories" → escolha <b>clicouweb.github.io</b></li>
+              <li>Em <b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → selecione <b>Read and write</b></li>
+              <li>Clique em <b>Generate token</b>, copie e cole aqui em cima</li>
+            </ol>
+            <p class="muted" style="margin-top:8px">A chave dá acesso só pra criar/editar arquivos nesse repositório. Guarde-a em local seguro.</p>
+          </div>
+        </div>
       </section>
 
       <!-- AJUDA -->
@@ -442,7 +467,8 @@ function delLead(id){leads=leads.filter(l=>l.id!==id);save();renderRadar();rende
 /* ---------- DEMO + WHATSAPP ---------- */
 function greet(){const h=parseInt(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}));return h<12?'bom dia':h<18?'boa tarde':'boa noite'}
 function waMsg(id){const l=leads.find(x=>x.id===id);if(!l)return;
-  const msg=`Olá, ${greet()}! Aqui é o Renato, da Clicou Web (criação de sites). Vi a ${l.name}${l.address?' em '+l.address.split(',').slice(-1)[0].trim():''} e montei uma prévia de site gratuita pra vocês verem:\n\n[cole aqui o link da demo]\n\nÉ um site pronto, bonito no celular, com WhatsApp e tudo. Fiz sem custo, só queria a opinião de vocês — o que acharam? 🙂\n\nRenato – Clicou Web`;
+  const link=l.demoUrl||'[cole aqui o link da demo]';
+  const msg=`Olá, ${greet()}! Aqui é o Renato, da Clicou Web (criação de sites). Vi a ${l.name}${l.address?' em '+l.address.split(',').slice(-1)[0].trim():''} e montei uma prévia de site gratuita pra vocês verem:\n\n${link}\n\nÉ um site pronto, bonito no celular, com WhatsApp e tudo. Fiz sem custo, só queria a opinião de vocês — o que acharam? 🙂\n\nRenato – Clicou Web`;
   const num=waNumber(l.phone);
   openModal(`<span class="close" onclick="closeModal()">×</span><h2>Mensagem de WhatsApp</h2><p class="muted">Para ${esc(l.name)} · ${esc(l.phone)}. Revise, cole o link da demo e envie.</p>
     <div class="wa-prev" id="wa-text">${esc(msg)}</div>
@@ -451,14 +477,43 @@ function waMsg(id){const l=leads.find(x=>x.id===id);if(!l)return;
 }
 function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
   const html=demoHTML(l);const fn=slug(l.name)+'.html';
+  const already=l.demoUrl?`<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe">✅ Já publicado: <a href="${l.demoUrl}" target="_blank" style="font-weight:700">${l.demoUrl}</a></div>`:'';
   openModal(`<span class="close" onclick="closeModal()">×</span><h2>Demo de site — ${esc(l.name)}</h2>
-    <p class="muted">Site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link compartilhável, ou abra a prévia.</p>
+    <p class="muted">Clique em publicar e o sistema gera o site e sobe no seu GitHub automaticamente, devolvendo o link pronto.</p>
+    ${already}
     <div class="row" style="margin:14px 0">
-      <button class="btn btn-o" onclick='downloadHTML(${JSON.stringify(fn)},${JSON.stringify(html)})'>⬇ Baixar HTML</button>
-      <button class="btn btn-n" onclick='previewHTML(${JSON.stringify(html)})'>👁 Ver prévia</button>
-      <button class="btn btn-gh btn-sm" onclick='copyText(${JSON.stringify(html)});'>📋 Copiar código</button>
+      <button class="btn btn-o" id="btn-pub" onclick='publishDemo("${id}")'>🚀 Publicar e gerar link</button>
+      <button class="btn btn-n btn-sm" onclick='previewHTML(${JSON.stringify(html)})'>👁 Prévia</button>
+      <button class="btn btn-gh btn-sm" onclick='downloadHTML(${JSON.stringify(fn)},${JSON.stringify(html)})'>⬇ Baixar</button>
     </div>
-    <p class="muted">Dica: salve na pasta do seu site (clicouweb.github.io) como <b>${esc(slug(l.name))}/index.html</b> → o link fica clicouweb.github.io/${esc(slug(l.name))}/</p>`);
+    <div id="pub-status" class="muted"></div>`);
+}
+async function ghPublish(path,html,token){
+  const api='https://api.github.com/repos/clicouweb/clicouweb.github.io/contents/'+path;
+  const H={Authorization:'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  let sha;try{const g=await fetch(api,{headers:H});if(g.ok)sha=(await g.json()).sha;}catch(e){}
+  const body={message:'Demo Clicou Web: '+path,content:btoa(unescape(encodeURIComponent(html)))};if(sha)body.sha=sha;
+  const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).message||m}catch(e){}throw new Error(m);}
+  return true;
+}
+async function publishDemo(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  const token=localStorage.getItem('clicou_gh_token');
+  const stt=document.getElementById('pub-status');const btn=document.getElementById('btn-pub');
+  if(!token){stt.innerHTML='⚠️ Você ainda não cadastrou sua chave do GitHub. Vá em <b>⚙️ Configurar</b>, cole a chave e volte aqui.';return;}
+  btn.disabled=true;stt.textContent='Publicando no GitHub...';
+  try{
+    const s=slug(l.name);const path='demos/'+s+'/index.html';
+    await ghPublish(path,demoHTML(l),token);
+    const url='https://clicouweb.github.io/demos/'+s+'/';
+    l.demoUrl=url;save();
+    stt.innerHTML=`✅ <b>Publicado!</b> O link fica no ar em ~1 min:<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe"><a href="${url}" target="_blank" style="font-weight:700">${url}</a></div>
+      <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText('${url}')">📋 Copiar link</button>
+      <button class="btn btn-wa btn-sm" onclick="closeModal();waMsg('${id}')">💬 Mandar no WhatsApp (com o link)</button></div>`;
+    toast('Demo publicada!');
+  }catch(err){stt.innerHTML='❌ Não consegui publicar: '+esc(err.message)+'<br><span class="muted">Confira se a chave do GitHub está certa (⚙️ Configurar) e tem permissão de Contents (Read and write).</span>';}
+  finally{btn.disabled=false;}
 }
 function slug(s){return (s||'site').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
 function downloadHTML(fn,html){const b=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();toast('Baixado: '+fn)}
@@ -505,9 +560,10 @@ function exportCSV(){
 /* ---------- navegação / eventos ---------- */
 function switchView(v){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  ['buscar','radar','funil','ajuda'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hide',x!==v));
-  document.getElementById('title').textContent={buscar:'Buscar leads',radar:'Radar de leads',funil:'Funil',ajuda:'Como usar'}[v];
+  ['buscar','radar','funil','config','ajuda'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hide',x!==v));
+  document.getElementById('title').textContent={buscar:'Buscar leads',radar:'Radar de leads',funil:'Funil',config:'Configurar',ajuda:'Como usar'}[v];
   if(v==='radar')renderRadar();if(v==='funil')renderFunnel();
+  if(v==='config'){document.getElementById('gh-token').value=localStorage.getItem('clicou_gh_token')||'';}
 }
 function openModal(h){document.getElementById('modal-box').innerHTML=h;document.getElementById('modal').classList.remove('hide')}
 function closeModal(){document.getElementById('modal').classList.add('hide')}
@@ -521,6 +577,7 @@ document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV
 document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
 document.getElementById('btn-export').onclick=exportCSV;
 document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos?')){leads=[];save();renderRadar();renderFunnel()}};
+document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
 renderKPIs();
 </script>
 </body>
