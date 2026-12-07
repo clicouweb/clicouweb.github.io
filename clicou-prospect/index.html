@@ -475,16 +475,30 @@ function waMsg(id){const l=leads.find(x=>x.id===id);if(!l)return;
     <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText(document.getElementById('wa-text').innerText)">📋 Copiar</button>
     ${num?`<a class="btn btn-wa" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank">💬 Abrir no WhatsApp</a>`:'<span class="muted">Sem número válido</span>'}</div>`);
 }
+function nicheColors(l){const cat=((l.category||'')+' '+l.name).toLowerCase();
+  if(/pet|animal|veterin|ra[çc][aã]o/.test(cat))return['#ff7a18','#1f4234'];
+  if(/restaur|pizza|lanch|burg|food|comida|a[çc]a[ií]|padaria|churrasc|\bbar\b|cafe|hamb|salgad/.test(cat))return['#e11d48','#1a1012'];
+  if(/sal[aã]o|cabele|beleza|barbe|hair|est[eé]tic|unha|manicure|spa/.test(cat))return['#9333ea','#1b1033'];
+  if(/dent|clinic|sa[uú]de|odonto|fisio|m[eé]dic|laborat/.test(cat))return['#0ea5e9','#0b2234'];
+  return['#ff7a18','#13233d'];}
+function applyColors(id){const l=leads.find(x=>x.id===id);if(!l)return null;const a=document.getElementById('dc1'),b=document.getElementById('dc2');if(a)l.c1=a.value;if(b)l.c2=b.value;save();return l;}
+function previewDemo(id){const l=applyColors(id);if(l)previewHTML(demoHTML(l));}
+function downloadDemo(id){const l=applyColors(id);if(l)downloadHTML(slug(l.name)+'.html',demoHTML(l));}
 function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
-  const html=demoHTML(l);const fn=slug(l.name)+'.html';
+  const dc=nicheColors(l);const c1=l.c1||dc[0];const c2=l.c2||dc[1];
   const already=l.demoUrl?`<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe">✅ Já publicado: <a href="${l.demoUrl}" target="_blank" style="font-weight:700">${l.demoUrl}</a></div>`:'';
   openModal(`<span class="close" onclick="closeModal()">×</span><h2>Demo de site — ${esc(l.name)}</h2>
-    <p class="muted">Clique em publicar e o sistema gera o site e sobe no seu GitHub automaticamente, devolvendo o link pronto.</p>
+    <p class="muted">Escolha as cores da marca do comércio (olhe o Instagram/fachada deles) e clique em publicar — o site sobe no seu GitHub e devolve o link pronto.</p>
+    <div style="display:flex;gap:20px;align-items:center;margin:14px 0;flex-wrap:wrap;background:var(--bg);padding:12px 14px;border-radius:12px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700">Cor principal <input type="color" id="dc1" value="${c1}" style="width:48px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;cursor:pointer"></label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700">Cor escura <input type="color" id="dc2" value="${c2}" style="width:48px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;cursor:pointer"></label>
+      <span class="muted">clique em 👁 Prévia pra ver</span>
+    </div>
     ${already}
     <div class="row" style="margin:14px 0">
       <button class="btn btn-o" id="btn-pub" onclick='publishDemo("${id}")'>🚀 Publicar e gerar link</button>
-      <button class="btn btn-n btn-sm" onclick='previewHTML(${JSON.stringify(html)})'>👁 Prévia</button>
-      <button class="btn btn-gh btn-sm" onclick='downloadHTML(${JSON.stringify(fn)},${JSON.stringify(html)})'>⬇ Baixar</button>
+      <button class="btn btn-n btn-sm" onclick='previewDemo("${id}")'>👁 Prévia</button>
+      <button class="btn btn-gh btn-sm" onclick='downloadDemo("${id}")'>⬇ Baixar</button>
     </div>
     <div id="pub-status" class="muted"></div>`);
 }
@@ -498,7 +512,7 @@ async function ghPublish(path,html,token){
   return true;
 }
 async function publishDemo(id){
-  const l=leads.find(x=>x.id===id);if(!l)return;
+  const l=applyColors(id)||leads.find(x=>x.id===id);if(!l)return;
   const token=localStorage.getItem('clicou_gh_token');
   const stt=document.getElementById('pub-status');const btn=document.getElementById('btn-pub');
   if(!token){stt.innerHTML='⚠️ Você ainda não cadastrou sua chave do GitHub. Vá em <b>⚙️ Configurar</b>, cole a chave e volte aqui.';return;}
@@ -551,6 +565,7 @@ function demoHTML(l){
     lead:'Atendimento humano e profissional, pensado no seu conforto — agende pelo WhatsApp.',
     svc:[['🩺','Consultas','Avaliação completa e cuidadosa.'],['😁','Tratamentos','Tecnologia e conforto.'],['🛡️','Prevenção','Cuidado que evita problemas.'],['📅','Agende fácil','Horários pelo WhatsApp.'],['👩‍⚕️','Equipe qualificada','Profissionais de confiança.'],['❤️','Atendimento humano','Você no centro de tudo.']],
     why:[['Equipe qualificada','Profissionais de confiança.'],['Conforto','Ambiente pensado pra você.'],['Agende fácil','Marque pelo WhatsApp.']]};
+  if(l.c1)T.c1=l.c1;if(l.c2)T.c2=l.c2;
   const svcCards=T.svc.map(s=>`<div class="svc rv"><div class="ico">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
   const whyList=T.why.map(w=>`<li class="rv"><span class="ck">✓</span><div><h4>${w[0]}</h4><p>${w[1]}</p></div></li>`).join('');
   const hasMap=l.lat&&l.lon;
