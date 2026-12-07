@@ -270,7 +270,7 @@ async function overpass(oq){
     try{
       const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(oq)});
       const txt=await r.text();
-      if(!r.ok||/^\s*[<#]/.test(txt)){last='status '+r.status;continue;}
+      if(!r.ok||/^\s*[<#]/.test(txt)){last=r.status+': '+txt.replace(/\s+/g,' ').slice(0,70);continue;}
       return JSON.parse(txt);
     }catch(e){last=e.message}
   }
@@ -293,7 +293,7 @@ async function scan(){
     const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
     st.textContent='Varrendo o mapa...';
     const re=niche.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const oq=`[out:json][timeout:25];(nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["office"](${bbox});nwr["shop"~"pet|hairdresser|bakery|butcher|convenience",i]["name"](${bbox}););out center tags ${Math.min(qtd*3,120)};`;
+    const oq=`[out:json][timeout:25];(nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["office"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});nwr["name"~"${re}",i]["healthcare"](${bbox}););out tags center ${Math.min(qtd*3,120)};`;
     const data=await overpass(oq);
     let found=(data.elements||[]).filter(e=>e.tags&&e.tags.name);
     // prioriza quem casa com o nicho no nome
