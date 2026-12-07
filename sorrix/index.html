@@ -191,6 +191,29 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
 .lb img{max-width:92%;max-height:88%;border-radius:12px;box-shadow:0 30px 80px -20px #000}
 .lb .x{position:absolute;top:22px;right:26px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
 
+/* ===== UAU extras ===== */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:320;background:linear-gradient(90deg,#ff5bd0,#8a24c4);box-shadow:0 0 12px rgba(255,91,208,.6);transition:width .1s}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:105;background:linear-gradient(90deg,#8a24c4,#d81b9c);color:#fff;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.3px;padding:9px 14px;transition:transform .35s}
+.topbar.hide{transform:translateY(-100%)}
+.topbar b{font-weight:800}
+header{top:38px}
+header.scrolled{top:0}
+#bokeh{position:absolute;inset:0;z-index:1;pointer-events:none}
+.emblem .core{animation:coreGlow 3.6s ease-in-out infinite}
+@keyframes coreGlow{50%{box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 0 34px rgba(216,27,156,.4),0 0 64px rgba(216,27,156,.55)}}
+.core .shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:50%;-webkit-mask:url(img/logo-s.png) center/58% no-repeat;mask:url(img/logo-s.png) center/58% no-repeat}
+.core .shine::before{content:"";position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.92),transparent);transform:skewX(-18deg);mix-blend-mode:screen;animation:sweep 4.6s ease-in-out infinite}
+@keyframes sweep{0%,100%{left:-70%}55%{left:150%}}
+.stats{border-bottom:1px solid var(--line);background:rgba(37,10,63,.4);padding:42px 0;position:relative;z-index:2}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stats .st b{font-family:'Sora';font-weight:800;font-size:clamp(2.2rem,5vw,3rem);background:linear-gradient(135deg,#ff5bd0,#8a24c4);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1}
+.stats .st span{color:var(--mut);font-size:.86rem;text-transform:uppercase;letter-spacing:1.5px;margin-top:8px;display:block}
+.map-wrap{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px -16px rgba(216,27,156,.4);margin-top:28px;height:360px}
+.map-wrap iframe{width:100%;height:100%;border:0}
+.wa-tip{position:fixed;right:90px;bottom:36px;z-index:200;background:#fff;color:#2b0d49;font-weight:700;font-size:13px;padding:8px 14px;border-radius:12px;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);animation:tipbob 3s ease-in-out infinite}
+.wa-tip::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left-color:#fff}
+@keyframes tipbob{50%{transform:translateY(-5px)}}
+@media(max-width:560px){.wa-tip{display:none}.stats-grid{grid-template-columns:1fr;gap:16px}}
 .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -215,6 +238,8 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
 </style>
 </head>
 <body id="top">
+<div class="progress" id="prog"></div>
+<div class="topbar" id="topbar">✨ <b>Avaliação sem compromisso</b> — agende agora pelo WhatsApp</div>
 
 <!-- HEADER -->
 <header id="hdr">
@@ -239,6 +264,7 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
 <!-- HERO -->
 <section class="hero">
   <div class="hero-stars"></div>
+  <canvas id="bokeh"></canvas>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-txt">
@@ -271,7 +297,7 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
             <circle cx="100" cy="6" r="5.5" fill="#ff5bd0"/>
             <circle cx="186" cy="130" r="3.5" fill="#8a24c4"/>
           </svg>
-          <div class="core"><img src="img/logo-s.png" alt="Sorrix"></div>
+          <div class="core"><img src="img/logo-s.png" alt="Sorrix"><span class="shine"></span></div>
         </div>
       </div>
     </div>
@@ -285,6 +311,15 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
     <span><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Equipe de especialistas</span>
     <span><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="14" r="4"/></svg> Tecnologia de ponta</span>
     <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg> Atendimento humanizado</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-grid rv">
+    <div class="st"><b data-count="360" data-suffix="°">0</b><span>Odontologia completa</span></div>
+    <div class="st"><b data-count="6" data-suffix="+">0</b><span>Áreas de tratamento</span></div>
+    <div class="st"><b data-count="100" data-suffix="%">0</b><span>Atendimento humanizado</span></div>
   </div>
 </div>
 
@@ -396,6 +431,18 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
   </div>
 </section>
 
+<!-- INSTAGRAM -->
+<section class="band" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap rv">
+    <div style="width:68px;height:68px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#ff5bd0,#8a24c4);box-shadow:0 0 40px -8px rgba(216,27,156,.7)">
+      <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+    </div>
+    <h2>Acompanhe a Sorrix no Instagram</h2>
+    <p style="color:var(--pink);font-size:1.1rem;font-weight:600;margin-bottom:24px;text-shadow:0 0 18px rgba(255,91,208,.4)">@sorrixaruja</p>
+    <a class="btn btn-pink" href="https://www.instagram.com/sorrixaruja/" target="_blank" rel="noopener">Seguir no Instagram</a>
+  </div>
+</section>
+
 <!-- CTA BAND -->
 <section class="band">
   <div class="wrap rv">
@@ -430,6 +477,13 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
   </div>
 </section>
 
+<!-- MAPA -->
+<section class="sec" style="padding-top:0" id="mapa">
+  <div class="wrap">
+    <div class="map-wrap rv"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Sorrix Arujá" src="https://www.google.com/maps?q=Av.%20Antonio%20Afonso%20de%20Lima%2C%20412%2C%20Vila%20Lima%20I%2C%20Aruj%C3%A1%20-%20SP%2C%2007432-575&output=embed"></iframe></div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -447,6 +501,7 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
   </div>
 </footer>
 
+<div class="wa-tip">Fale conosco 💬</div>
 <a class="float-wa" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorrix." target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
@@ -455,8 +510,21 @@ footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;p
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-const hdr=document.getElementById('hdr');
-addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const hdr=document.getElementById('hdr'),topbar=document.getElementById('topbar'),prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const s=scrollY;hdr.classList.toggle('scrolled',s>40);
+  if(topbar)topbar.classList.toggle('hide',s>40);
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+// contadores animados
+const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let n=0;const stp=Math.max(1,end/55);const t=setInterval(()=>{n+=stp;if(n>=end){n=end;clearInterval(t)}el.textContent=Math.round(n)+suf;},22);cio.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(c=>cio.observe(c));
+// bokeh (luzes flutuando no hero)
+(function(){const c=document.getElementById('bokeh');if(!c)return;const x=c.getContext('2d');let W,H,P;
+ function build(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=[...Array(24)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*42+14,s:Math.random()*.28+.08,h:Math.random()>.5?'216,27,156':'150,60,210',a:Math.random()*.1+.04}))}
+ build();addEventListener('resize',build);
+ (function draw(){x.clearRect(0,0,W,H);P.forEach(p=>{const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,'rgba('+p.h+','+p.a+')');g.addColorStop(1,'rgba('+p.h+',0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y-=p.s;if(p.y+p.r<0){p.y=H+p.r;p.x=Math.random()*W}});requestAnimationFrame(draw)})();
+})();
 const rvs=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
