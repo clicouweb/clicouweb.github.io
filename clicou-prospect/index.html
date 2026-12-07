@@ -322,7 +322,7 @@ async function scan(){
     const geo=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q='+gq).then(r=>r.json());
     if(!geo||!geo.length){st.textContent='Cidade não encontrada. Confira o nome (ex: Arujá).';return}
     const bb=geo[0].boundingbox.map(parseFloat);const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
-    st.textContent='Varrendo os negócios...';
+    st.textContent='Varrendo os negócios... (pode levar uns 10-20s)';
     let out=[];
     const raw=await overpassScan(bbox,niche,qtd);
     if(raw){
