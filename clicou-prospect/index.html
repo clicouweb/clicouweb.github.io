@@ -262,20 +262,7 @@ function addLeads(arr){
   leads.sort((a,b)=>b.score-a.score);save();return added;
 }
 
-/* ---------- BUSCA OSM (Nominatim + Overpass) ---------- */
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-async function overpass(oq){
-  let last='';
-  for(const ep of OVERPASS){
-    try{
-      const r=await fetch(ep,{method:'POST',body:'data='+encodeURIComponent(oq)});
-      const txt=await r.text();
-      if(!r.ok||/^\s*[<#]/.test(txt)){last=r.status+': '+txt.replace(/\s+/g,' ').slice(0,70);continue;}
-      return JSON.parse(txt);
-    }catch(e){last=e.message}
-  }
-  throw new Error('os servidores de mapa estão ocupados agora ('+last+'). Aguarde alguns segundos e clique de novo.');
-}
+/* ---------- BUSCA (Nominatim / OpenStreetMap) ---------- */
 async function scan(){
   const niche=document.getElementById('o-niche').value.trim();
   const city=document.getElementById('o-city').value.trim();
@@ -283,38 +270,40 @@ async function scan(){
   const bairro=document.getElementById('o-bairro').value.trim();
   const qtd=parseInt(document.getElementById('o-qtd').value)||20;
   const st=document.getElementById('scan-status');
+  const btn=document.getElementById('btn-scan');
   if(!niche||!city){toast('Preencha nicho e cidade');return}
-  st.textContent='Localizando a cidade...';
+  btn.disabled=true;st.textContent='Buscando negócios...';
   try{
-    const q=encodeURIComponent((bairro?bairro+', ':'')+city+', '+uf+', Brasil');
-    let geo;try{const gr=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q='+q);geo=await gr.json();}catch(e){st.textContent='Não consegui localizar a cidade agora. Tente de novo em instantes.';return}
-    if(!geo||!geo.length){st.textContent='Cidade não encontrada. Confira o nome (ex: Arujá).';return}
-    const bb=geo[0].boundingbox.map(parseFloat); // [south,north,west,east]
-    const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
-    st.textContent='Varrendo o mapa...';
-    const re=niche.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const oq=`[out:json][timeout:25];(nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["office"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});nwr["name"~"${re}",i]["healthcare"](${bbox}););out tags center ${Math.min(qtd*3,120)};`;
-    const data=await overpass(oq);
-    let found=(data.elements||[]).filter(e=>e.tags&&e.tags.name);
-    // prioriza quem casa com o nicho no nome
-    const reI=new RegExp(re,'i');
-    found.sort((a,b)=>(reI.test(b.tags.name)?1:0)-(reI.test(a.tags.name)?1:0));
+    const term=[niche,bairro,city,uf,'Brasil'].filter(Boolean).join(', ');
+    const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&namedetails=1&countrycodes=br&limit='+Math.min(qtd*2,50)+'&q='+encodeURIComponent(term);
+    const r=await fetch(url);
+    if(!r.ok)throw new Error('servidor respondeu '+r.status);
+    const j=await r.json();
+    const BIZ=['amenity','shop','office','craft','tourism','leisure','healthcare'];
     const out=[];const seen=new Set();
-    for(const e of found){
-      const t=e.tags;const key=t.name.toLowerCase();if(seen.has(key))continue;seen.add(key);
-      const lat=e.lat||(e.center&&e.center.lat);const lon=e.lon||(e.center&&e.center.lon);
-      out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',
-        instagram:t['contact:instagram']||'',email:t['contact:email']||t.email||'',
-        category:t.shop||t.amenity||t.office||niche,
-        address:[t['addr:street'],t['addr:housenumber'],t['addr:suburb'],city].filter(Boolean).join(', ')||city,
-        rating:null,reviews:null,lat,lon});
+    for(const x of j){
+      if(!BIZ.includes(x.class))continue;
+      const name=(x.namedetails&&x.namedetails.name)||x.name||'';
+      if(!name)continue;const key=name.toLowerCase();if(seen.has(key))continue;seen.add(key);
+      const t=x.extratags||{};const a=x.address||{};
+      out.push({name,
+        phone:t['contact:phone']||t.phone||t['contact:mobile']||'',
+        site:t.website||t['contact:website']||'',
+        instagram:t['contact:instagram']||'',
+        email:t['contact:email']||t.email||'',
+        category:x.type||niche,
+        address:[a.road,a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city].filter(Boolean).join(', ')||city,
+        rating:null,reviews:null,
+        lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
       if(out.length>=qtd)break;
     }
+    if(!out.length){st.textContent='Nenhum negócio achado para "'+niche+'" em '+city+'. Tente um termo mais simples (ex: "pizza", "pet", "salão") ou use Importar lista.';return}
     const added=addLeads(out);
-    st.textContent=`Pronto! ${added} lead(s) novo(s) de ${out.length} encontrados.`;
+    st.textContent='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.';
     toast(added+' leads adicionados');
     if(added)switchView('radar');
-  }catch(err){st.textContent='Erro na busca: '+err.message+' (tente de novo).';}
+  }catch(err){st.textContent='Não consegui buscar agora ('+err.message+'). Aguarde alguns segundos e tente de novo.';}
+  finally{btn.disabled=false;}
 }
 
 /* ---------- IMPORTAR CSV ---------- */
