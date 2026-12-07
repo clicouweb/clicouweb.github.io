@@ -206,8 +206,8 @@ footer{background:var(--ink);color:#fff;padding:44px 0 26px;position:relative;z-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes floate{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 /* cachorrinho correndo pela pagina */
-.dogrun{position:absolute;left:0;top:24%;z-index:6;pointer-events:none;will-change:transform;animation:runx 9s linear infinite}
-.dogrun img{height:clamp(70px,8vw,104px);width:auto;display:block;animation:hop .45s ease-in-out infinite;filter:drop-shadow(0 8px 9px rgba(0,0,0,.28))}
+.dogrun{position:absolute;left:0;top:24%;z-index:6;pointer-events:none;will-change:transform;animation:runx 14s linear infinite}
+.dogrun img{height:clamp(84px,9vw,122px);width:auto;display:block;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes runx{
 0%{transform:translateX(-150px) scaleX(-1)}
@@ -269,7 +269,7 @@ footer{background:var(--ink);color:#fff;padding:44px 0 26px;position:relative;z-
 <section class="hero">
   <canvas id="bub"></canvas>
   <div class="paws" id="paws"></div>
-  <div class="dogrun"><img src="img/dog-run.png" alt="" aria-hidden="true"></div>
+  <div class="dogrun"><img src="img/dog-walk.webp" alt="" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-txt">
