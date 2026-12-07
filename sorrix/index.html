@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorrix Arujá — Odontologia 360° | Transforme o seu sorriso</title>
+<meta name="description" content="Sorrix Arujá — Odontologia 360°: implante, ortodontia, alinhadores transparentes, clareamento, facetas e próteses. Atendimento humanizado em Arujá. Agende sua avaliação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c0530;--bg-2:#250a3f;--panel:#2b0d49;
+  --purple:#6a1a9e;--purple-2:#8a24c4;
+  --magenta:#d81b9c;--pink:#ff5bd0;
+  --lilac:#efe0fb;--white:#f6ecff;--mut:#bda6d6;
+  --line:rgba(216,120,255,.14);--wa:#25d366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 520px at 80% 6%,rgba(216,27,156,.2),transparent 60%),radial-gradient(680px 520px at 8% 34%,rgba(138,36,196,.22),transparent 62%),radial-gradient(900px 700px at 55% 100%,rgba(216,27,156,.1),transparent 60%)}
+h1,h2,h3,.head{font-family:'Sora','Inter',sans-serif}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;border-radius:999px;padding:14px 26px;font-size:14.5px;transition:.25s;cursor:pointer;border:none;font-family:'Inter';white-space:nowrap}
+.btn-wa{background:var(--wa);color:#04371a;box-shadow:0 10px 25px -8px rgba(37,211,102,.5)}
+.btn-wa:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-pink{background:linear-gradient(135deg,var(--magenta),var(--purple-2));color:#fff;box-shadow:0 0 0 1px rgba(255,91,208,.3),0 14px 34px -10px rgba(216,27,156,.6)}
+.btn-pink:hover{transform:translateY(-2px);box-shadow:0 18px 44px -10px rgba(216,27,156,.8)}
+.btn-ghost{background:rgba(216,120,255,.07);color:#fff;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(216,120,255,.15);border-color:rgba(255,91,208,.4)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;padding:14px 0}
+header.scrolled{background:rgba(28,5,48,.86);backdrop-filter:blur(14px);padding:9px 0;border-bottom:1px solid var(--line);box-shadow:0 10px 40px -20px #000}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mk{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 36%,#6a1a9e,#2b0d49);display:grid;place-items:center;border:1px solid rgba(255,91,208,.3);box-shadow:0 0 18px rgba(216,27,156,.3)}
+.brand .mk img{width:62%}
+.brand b{font-family:'Sora';font-weight:800;font-size:17px;letter-spacing:3px}
+.brand span{font-size:9px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;display:block;line-height:1}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--mut);font-weight:500;transition:.2s}
+.nav-links a:hover{color:var(--pink)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero-stars{position:absolute;inset:0;z-index:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 70% 20%,rgba(255,180,240,.5),transparent),radial-gradient(1px 1px at 40% 70%,rgba(255,255,255,.4),transparent),radial-gradient(1.5px 1.5px at 85% 60%,rgba(255,180,240,.4),transparent),radial-gradient(1px 1px at 55% 45%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 30% 85%,rgba(255,255,255,.3),transparent);background-size:cover}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.06fr .94fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;background:rgba(216,27,156,.1);border:1px solid rgba(255,91,208,.35);color:var(--pink);padding:8px 16px;border-radius:999px;letter-spacing:.6px;margin-bottom:22px;box-shadow:0 0 24px rgba(216,27,156,.15)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,91,208,.22),0 0 10px var(--pink);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,91,208,0),0 0 10px var(--pink)}}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.03;letter-spacing:-1.3px;margin-bottom:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--pink),var(--magenta) 60%,#ffb0ec);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(216,27,156,.45))}
+.hero p.lead{font-size:clamp(1rem,2.2vw,1.18rem);color:#dcc8f2;max-width:540px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-cta .btn{padding:16px 30px;font-size:15px}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap}
+.hero-stats .st b{font-family:'Sora';font-weight:800;font-size:1.5rem;display:block;line-height:1;color:#fff}
+.hero-stats .st b.c{color:var(--pink);text-shadow:0 0 18px rgba(255,91,208,.5)}
+.hero-stats .st span{font-size:11.5px;color:var(--mut)}
+
+/* EMBLEM (logo girando — estilo Epic) */
+.emblem-wrap{display:flex;justify-content:center;animation:float 6s ease-in-out infinite}
+.emblem{position:relative;width:min(100%,400px);aspect-ratio:1;display:grid;place-items:center}
+.emblem .ring{position:absolute;inset:0;animation:spin 18s linear infinite}
+.emblem .halo{position:absolute;width:86%;height:86%;border-radius:50%;background:radial-gradient(circle,rgba(216,27,156,.3),transparent 66%);filter:blur(14px)}
+.emblem .core{position:relative;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 50% 36%,#6a1a9e,#2b0d49 74%);display:grid;place-items:center;box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 0 34px rgba(216,27,156,.35);border:1px solid rgba(255,91,208,.25)}
+.emblem .core img{width:58%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* TRUST strip */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(37,10,63,.5);padding:16px 0;position:relative;z-index:2}
+.trust-in{display:flex;gap:14px 40px;flex-wrap:wrap;justify-content:center;align-items:center}
+.trust-in span{font-family:'Sora';font-weight:700;font-size:.92rem;color:#c9aee6;letter-spacing:.4px;display:inline-flex;align-items:center;gap:9px}
+.trust-in svg{width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:1.9}
+
+/* SECTION base */
+.sec{padding:92px 0;position:relative}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:13px;text-shadow:0 0 16px rgba(255,91,208,.4)}
+.sec-head h2{font-weight:800;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.08;letter-spacing:-.6px;margin-bottom:13px}
+.sec-head p{color:var(--mut);font-size:1.02rem}
+
+/* SERVIÇOS */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:linear-gradient(165deg,rgba(138,36,196,.14),rgba(43,13,73,.5));border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:.35s;position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--magenta),var(--purple-2));transform:scaleX(0);transform-origin:left;transition:.35s}
+.svc:hover{transform:translateY(-7px);border-color:rgba(255,91,208,.4);box-shadow:0 24px 60px -24px #000,0 0 40px -12px rgba(216,27,156,.4)}
+.svc:hover::before{transform:scaleX(1)}
+.svc-ic{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(145deg,rgba(216,27,156,.22),rgba(138,36,196,.1));border:1px solid rgba(255,91,208,.3);box-shadow:inset 0 0 16px rgba(216,27,156,.15)}
+.svc-ic svg{width:28px;height:28px;stroke:var(--pink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-family:'Sora';font-size:1.14rem;font-weight:700;margin-bottom:9px}
+.svc p{color:var(--mut);font-size:.92rem;line-height:1.55}
+
+/* ANTES & DEPOIS */
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ba{border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;background:#2b0d49;transition:.3s}
+.ba:hover{border-color:rgba(255,91,208,.45);box-shadow:0 0 34px -10px rgba(216,27,156,.5);transform:translateY(-4px)}
+.ba img{width:100%;height:340px;object-fit:cover}
+.ba .tag{position:absolute;left:14px;top:14px;background:rgba(28,5,48,.8);backdrop-filter:blur(4px);border:1px solid rgba(255,91,208,.3);color:var(--pink);font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.5px}
+
+/* carousel */
+.car{position:relative}
+.car-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>*{scroll-snap-align:center;flex:0 0 auto}
+.car-btn{position:absolute;top:calc(50% - 10px);transform:translateY(-50%);z-index:6;width:48px;height:48px;border-radius:50%;background:rgba(28,5,48,.82);border:1px solid rgba(255,91,208,.4);color:var(--pink);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 0 22px -6px rgba(216,27,156,.6);transition:.2s}
+.car-btn:hover{background:rgba(216,27,156,.2);transform:translateY(-50%) scale(1.06)}
+.car-btn svg{width:22px;height:22px;stroke:var(--pink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.car-prev{left:-8px}.car-next{right:-8px}
+.swipe-hint{text-align:center;color:var(--mut);font-size:12.5px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:7px}
+.swipe-hint svg{width:16px;height:16px;stroke:var(--pink);fill:none;stroke-width:2}
+.post{flex:0 0 min(300px,80%);border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#2b0d49}
+.post img{width:100%;display:block}
+
+/* EQUIPE */
+.team-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.team-ph{border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
+.team-ph img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.team-ph.big{grid-row:span 2}
+.team-ph.big img{min-height:536px}
+.team-ph .cap{position:absolute;left:14px;bottom:12px;background:rgba(28,5,48,.78);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;color:var(--lilac)}
+
+/* DEPOIMENTOS */
+.depo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.depo{background:linear-gradient(165deg,rgba(138,36,196,.14),rgba(43,13,73,.5));border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(6px)}
+.depo .stars{color:#ffd54d;letter-spacing:2px;margin-bottom:12px}
+.depo p{color:var(--lilac);font-size:1.02rem;line-height:1.6;font-style:italic}
+.depo .who{margin-top:16px;display:flex;align-items:center;gap:11px}
+.depo .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--purple-2));display:grid;place-items:center;font-family:'Sora';font-weight:800;color:#fff}
+.depo .who b{font-size:.95rem;display:block}
+.depo .who span{font-size:12px;color:var(--mut)}
+
+/* NATAL */
+.natal{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,#3a0820,#1c0530)}
+.natal::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 20% 20%,rgba(216,27,156,.2),transparent 60%),radial-gradient(500px 300px at 85% 80%,rgba(200,30,40,.18),transparent 60%)}
+.natal-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.natal-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.natal-imgs img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,120,120,.25)}
+.natal-txt .eyebrow{color:#ff9bb0}
+.natal-txt h2{font-family:'Sora';font-weight:800;font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1.1;margin-bottom:14px}
+.natal-txt p{color:#e9cfe0;font-size:.98rem;margin-bottom:14px}
+
+/* CTA band */
+.band{position:relative;text-align:center;padding:72px 0;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 320px at 50% 50%,rgba(216,27,156,.2),transparent 70%)}
+.band h2{font-family:'Sora';font-weight:800;font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.08;margin-bottom:14px;letter-spacing:-.6px}
+.band h2 em{font-style:normal;color:var(--pink);text-shadow:0 0 30px rgba(255,91,208,.6)}
+.band p{font-size:1.05rem;margin-bottom:30px;color:var(--mut)}
+.band .btn{padding:17px 36px;font-size:16px}
+
+/* CONTATO */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ct-card{background:linear-gradient(160deg,rgba(138,36,196,.14),rgba(43,13,73,.5));border:1px solid var(--line);border-radius:22px;padding:34px;backdrop-filter:blur(6px)}
+.ct-item{display:flex;gap:15px;align-items:flex-start;margin-bottom:22px}
+.ct-item:last-child{margin-bottom:0}
+.ct-ic{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(216,27,156,.14);border:1px solid rgba(255,91,208,.3)}
+.ct-ic svg{width:23px;height:23px;stroke:var(--pink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ct-item h4{font-family:'Sora';font-size:1rem;margin-bottom:2px}
+.ct-item p{color:var(--mut);font-size:.94rem}
+.ct-item a{color:var(--pink);word-break:break-word}
+.todo{color:#ffd54d;font-size:.84rem;font-style:italic}
+.ct-cta{display:flex;flex-direction:column;justify-content:center}
+.ct-cta h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.08;margin-bottom:14px}
+.ct-cta p.ph{color:var(--mut);margin-bottom:12px;font-style:italic}
+.ct-cta p{color:var(--mut);margin-bottom:24px}
+.ct-cta .btn{padding:17px 30px;font-size:16px;align-self:flex-start}
+
+/* FOOTER */
+footer{background:#140323;border-top:1px solid var(--line);padding:44px 0 26px;position:relative;z-index:2}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .brand b{font-size:19px}
+.foot .socs{display:flex;gap:12px}
+.foot .socs a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(216,120,255,.07);border:1px solid var(--line);transition:.2s}
+.foot .socs a:hover{background:rgba(216,27,156,.18);border-color:rgba(255,91,208,.45);box-shadow:0 0 20px -4px rgba(216,27,156,.5)}
+.foot .socs svg{width:19px;height:19px;fill:var(--pink)}
+.foot-bottom{text-align:center;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:#8a6ba8;font-size:12.5px}
+
+/* FLOAT WA */
+.float-wa{position:fixed;right:20px;bottom:22px;z-index:200;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:bob 2.6s ease-in-out infinite}
+.float-wa svg{width:33px;height:33px;fill:#fff}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(14,3,28,.95);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88%;border-radius:12px;box-shadow:0 30px 80px -20px #000}
+.lb .x{position:absolute;top:22px;right:26px;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}
+  .emblem-wrap{order:-1;max-width:300px;margin:0 auto}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .ba-grid{grid-template-columns:1fr}.ba img{height:auto}
+  .team-grid{grid-template-columns:1fr 1fr}.team-ph.big{grid-row:span 1}.team-ph.big img{min-height:260px}
+  .depo-grid,.ct-grid,.natal-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .sec{padding:64px 0}
+  .svc-grid{grid-template-columns:1fr}
+  .natal-imgs img{height:180px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .foot{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Sorrix Arujá">
+      <span class="mk"><img src="img/logo-s.png" alt="Sorrix"></span>
+      <span><b>SORRIX</b><span>Odontologia 360° · Arujá</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Antes &amp; Depois</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+      Agendar
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stars"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <span class="pill"><span class="dot"></span> ODONTOLOGIA 360° · ATENDIMENTO HUMANIZADO</span>
+        <h1>É simples <em>transformar</em> o seu sorriso.</h1>
+        <p class="lead">Implante, ortodontia, alinhadores transparentes, clareamento, facetas e próteses — todos os tratamentos em um só lugar, com tecnologia e uma equipe que cuida de você.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorrix." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            Agende sua avaliação
+          </a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="hero-stats">
+          <div class="st"><b class="c">360°</b><span>Todos os tratamentos</span></div>
+          <div class="st"><b>+</b><span>Equipe de especialistas</span></div>
+          <div class="st"><b class="c">💜</b><span>Atendimento humanizado</span></div>
+        </div>
+      </div>
+      <div class="emblem-wrap">
+        <div class="emblem">
+          <div class="halo"></div>
+          <svg class="ring" viewBox="0 0 200 200" fill="none">
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff5bd0"/><stop offset=".5" stop-color="#d81b9c"/><stop offset="1" stop-color="#8a24c4"/>
+            </linearGradient></defs>
+            <circle cx="100" cy="100" r="95" stroke="rgba(255,91,208,.22)" stroke-width="1.5" stroke-dasharray="1.5 11"/>
+            <circle cx="100" cy="100" r="82" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="165 350"/>
+            <circle cx="100" cy="100" r="82" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="52 463" stroke-dashoffset="-275"/>
+            <circle cx="100" cy="6" r="5.5" fill="#ff5bd0"/>
+            <circle cx="186" cy="130" r="3.5" fill="#8a24c4"/>
+          </svg>
+          <div class="core"><img src="img/logo-s.png" alt="Sorrix"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-in">
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg> Odontologia 360°</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg> Equipe de especialistas</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><circle cx="12" cy="14" r="4"/></svg> Tecnologia de ponta</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg> Atendimento humanizado</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Tratamentos completos para o seu sorriso</h2>
+      <p>Da avaliação ao resultado final, com planejamento individual para cada paciente.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 2c-2 0-3 1.5-3 4 0 1 .3 1.8.3 3M12 2c2 0 3 1.5 3 4 0 1-.3 1.8-.3 3M9.3 9c-.5 2 .2 4 .2 7 0 2-.5 4-1.5 4s-1-2-1.3-4M14.7 9c.5 2-.2 4-.2 7 0 2 .5 4 1.5 4s1-2 1.3-4"/></svg></div><h3>Implante dentário</h3><p>Tecnologia que devolve mais do que um dente: estabilidade, naturalidade e confiança para sorrir.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M4 9h16M7 9v2M10 9v2.5M14 9v2.5M17 9v2M5 9c0-2 1.5-3 7-3s7 1 7 3M6 11c1 5 2 7 6 7s5-2 6-7"/></svg></div><h3>Ortodontia</h3><p>Aparelho fixo, estético, autoligado ou convencional — o tratamento certo para alinhar o seu sorriso.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M6 8c0-2 2.5-3 6-3s6 1 6 3-1 9-2 10-2-1-4-1-3 2-4 1-2-8-2-10z"/></svg></div><h3>Alinhadores Sorrix Aligner</h3><p>Alinhadores transparentes: discrição, conforto e praticidade para alinhar os dentes sem abrir mão do seu estilo.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M12 3l2 4 4 .5-3 3 .8 4.3L12 17l-3.8 1.8L9 14.5l-3-3L10 11z"/></svg></div><h3>Clareamento dental</h3><p>Um sorriso mais iluminado, sem perder a aparência natural. Mais brilho e confiança para cada foto.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Facetas</h3><p>Harmonia, autoestima e um sorriso transformado, com técnica precisa e resultado natural e sofisticado.</p></div>
+      <div class="svc rv"><div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M4 10c0-1 1-2 3-2h10c2 0 3 1 3 2 0 2-1 3-2 6-.5 1.5-1.5 2-3 2s-2-1-3-1-1.5 1-3 1-2.5-.5-3-2c-1-3-2-4-2-6z"/><path d="M4 10h16"/></svg></div><h3>Prótese &amp; Protocolo</h3><p>Reabilitação completa com próteses e protocolo sobre implantes — qualidade de vida e autoestima de volta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS / ANTES E DEPOIS -->
+<section class="sec" id="resultados">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Resultados reais</div>
+      <h2>Antes &amp; Depois</h2>
+      <p>Casos reais de pacientes da Sorrix Arujá. Cada tratamento é planejado de forma individual.</p>
+    </div>
+    <div class="ba-grid rv">
+      <div class="ba"><span class="tag">Reabilitação</span><img src="img/ba1.jpg" alt="Antes e depois - reabilitação"></div>
+      <div class="ba"><span class="tag">Prótese</span><img src="img/ba2.jpg" alt="Antes e depois - prótese"></div>
+      <div class="ba"><span class="tag">Clareamento</span><img src="img/ba3.jpg" alt="Antes e depois - clareamento"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDO / DICAS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Conteúdo Sorrix</div>
+      <h2>Dicas e tratamentos</h2>
+      <p>Um pouco do que compartilhamos para você cuidar melhor do seu sorriso.</p>
+    </div>
+    <div class="car" data-carousel>
+      <button class="car-btn car-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="car-track rv">
+        <div class="post"><img src="img/post-implante.jpg" alt="Implante dentário"></div>
+        <div class="post"><img src="img/post-clareamento.jpg" alt="Clareamento dental"></div>
+        <div class="post"><img src="img/post-aligner.jpg" alt="Alinhadores Sorrix"></div>
+        <div class="post"><img src="img/post-facetas.jpg" alt="Facetas"></div>
+        <div class="post"><img src="img/post-ortho.jpg" alt="Peças do aparelho"></div>
+      </div>
+      <button class="car-btn car-next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="swipe-hint"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> arraste para o lado</div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="sec" id="equipe">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Nosso time</div>
+      <h2>Quem cuida do seu sorriso</h2>
+      <p>Uma equipe apaixonada por pessoas, dedicada a oferecer uma odontologia humanizada e de qualidade.</p>
+    </div>
+    <div class="team-grid rv">
+      <div class="team-ph big"><img src="img/time2.jpg" alt="Equipe Sorrix Arujá"><span class="cap">Equipe Sorrix Arujá</span></div>
+      <div class="team-ph"><img src="img/especialistas.jpg" alt="Especialistas premiadas"><span class="cap">Especialistas</span></div>
+      <div class="team-ph"><img src="img/recepcao.jpg" alt="Recepção Sorrix"><span class="cap">Nossa recepção</span></div>
+      <div class="team-ph"><img src="img/time1.jpg" alt="Time Sorrix"></div>
+      <div class="team-ph"><img src="img/transformar.jpg" alt="Transforme o seu sorriso"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Depoimentos</div>
+      <h2>O que dizem nossos pacientes</h2>
+    </div>
+    <div class="depo-grid rv">
+      <div class="depo"><div class="stars">★★★★★</div><p>"Fui ser paciente na Sorrix e fiquei encantada com o atendimento, a educação e a resolutividade da equipe. Me encaixaram no mesmo dia e resolveram minha dor."</p><div class="who"><div class="av">F</div><div><b>Fernanda T.</b><span>Paciente</span></div></div></div>
+      <div class="depo"><div class="stars">★★★★★</div><p>"A prótese protocolo me devolveu a qualidade de vida e elevou minha autoestima. Voltei a sorrir com confiança. Sou muito grato à equipe Sorrix!"</p><div class="who"><div class="av">C</div><div><b>Claudinei</b><span>Paciente</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NATAL -->
+<section class="natal">
+  <div class="wrap natal-grid">
+    <div class="natal-txt rv">
+      <div class="eyebrow">🎄 Especial de Natal</div>
+      <h2>O Natal fica ainda mais especial com sorrisos verdadeiros ✨</h2>
+      <p>Preparamos a nossa clínica com muito carinho para celebrar essa época tão linda ao lado de quem faz tudo valer a pena: você, nossos pacientes, famílias e nossa equipe, que dedica o coração todos os dias.</p>
+      <p>Que o seu Natal seja repleto de saúde, paz, encontros inesquecíveis e muitos motivos para sorrir! ❤️🎅</p>
+      <a class="btn btn-pink" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%20de%20fim%20de%20ano." target="_blank" rel="noopener">Agende sua visita</a>
+    </div>
+    <div class="natal-imgs rv">
+      <img src="img/natal1.jpg" alt="Clima de Natal na Sorrix">
+      <img src="img/natal2.jpg" alt="Feliz Natal Sorrix">
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="band">
+  <div class="wrap rv">
+    <h2>Seu novo sorriso começa com uma <em>avaliação</em>.</h2>
+    <p>Agende agora pelo WhatsApp e venha viver essa experiência com a gente.</p>
+    <a class="btn btn-pink" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorrix." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" style="margin-right:4px"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg>
+      Agendar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec" id="contato">
+  <div class="wrap ct-grid">
+    <div class="ct-cta rv">
+      <div class="eyebrow">Fale com a gente</div>
+      <h2>Vamos transformar o seu sorriso?</h2>
+      <p class="ph">"Somos apaixonados por pessoas e acreditamos que cada detalhe importa quando o assunto é cuidar do seu sorriso."</p>
+      <p>Agende sua avaliação sem compromisso. A indicação de cada tratamento depende de avaliação profissional.</p>
+      <a class="btn btn-wa" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Sorrix%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#04371a"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        (11) 99485-3239
+      </a>
+    </div>
+    <div class="ct-card rv">
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2z"/></svg></div><div><h4>WhatsApp</h4><p><a href="https://wa.me/5511994853239" target="_blank" rel="noopener">(11) 99485-3239</a></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h4>Endereço</h4><p>Arujá – SP <span class="todo">(endereço completo a confirmar)</span></p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h4>Horário de atendimento</h4><p class="todo">A confirmar</p></div></div>
+      <div class="ct-item"><div class="ct-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff5bd0" stroke="none"/></svg></div><div><h4>Instagram</h4><p><a href="https://www.instagram.com/sorrixaruja/" target="_blank" rel="noopener">@sorrixaruja</a></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand">
+        <span class="mk"><img src="img/logo-s.png" alt="Sorrix"></span>
+        <span><b>SORRIX</b><span>Odontologia 360° · Arujá</span></span>
+      </a>
+      <div class="socs">
+        <a href="https://www.instagram.com/sorrixaruja/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5bd0" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#ff5bd0" stroke="none"/></svg></a>
+        <a href="https://wa.me/5511994853239" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> Sorrix Arujá — Odontologia 360°. A indicação de cada tratamento depende de avaliação profissional.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/5511994853239?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Sorrix." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2zm4.5-5.8c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbimg" src="" alt=""></div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+  rvs.forEach(el=>io.observe(el));
+  setTimeout(()=>rvs.forEach(el=>el.classList.add('in')),3000);
+}else{rvs.forEach(el=>el.classList.add('in'))}
+document.querySelectorAll('[data-carousel]').forEach(car=>{
+  const track=car.querySelector('.car-track');
+  const step=()=>{const f=track.children[0];return f?f.getBoundingClientRect().width+16:track.clientWidth*.8};
+  const p=car.querySelector('.car-prev'),n=car.querySelector('.car-next');
+  p&&p.addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+  n&&n.addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+});
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.ba img, .post img').forEach(img=>img.addEventListener('click',()=>{lbimg.src=img.src;lbimg.alt=img.alt;lb.classList.add('open')}));
+const close=()=>lb.classList.remove('open');
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
