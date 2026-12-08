@@ -245,17 +245,17 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 
 /* Fachada banner */
 .fachada-banner{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:42px;position:relative}
-.fachada-banner img{width:100%;max-height:440px;object-fit:cover;display:block}
+.fachada-banner img{width:100%;height:auto;display:block}
 .fachada-banner .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 32px 22px;background:linear-gradient(0deg,rgba(15,8,6,.82),transparent);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
 
 /* ===== Fogo real (imagem) saindo da moldura ===== */
-.fire-layer{position:absolute;left:0;right:0;bottom:0;top:-20px;z-index:1;pointer-events:none;overflow:visible}
+.fire-layer{position:absolute;left:0;right:0;bottom:0;top:-18px;z-index:1;pointer-events:none;overflow:visible;background:linear-gradient(to top,#0b0604 0%,#0b0604 56%,rgba(11,6,4,.45) 82%,rgba(11,6,4,0) 100%)}
 .fire-layer::before{content:"";position:absolute;inset:0;background:url('img/fire-anim.webp') repeat-x bottom center;background-size:auto 150%}
 
-.trust{background:linear-gradient(to top,#0b0604 0%,rgba(11,6,4,.55) 32%,rgba(11,6,4,0) 72%);position:relative;overflow:visible}
+.trust{background:transparent;position:relative;overflow:visible}
 .trust .wrap{position:relative;z-index:2;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8)}
 .trust .t b{text-shadow:0 1px 3px #000,0 2px 16px rgba(0,0,0,.85)}
-.menu-card .mhead{background:linear-gradient(to top,#0b0604 0%,rgba(11,6,4,.5) 42%,rgba(11,6,4,0) 85%);position:relative;overflow:visible;border-radius:var(--r) var(--r) 0 0}
+.menu-card .mhead{background:transparent;position:relative;overflow:visible;border-radius:var(--r) var(--r) 0 0}
 .menu-card .mhead h3,.menu-card .mhead .sizes{position:relative;z-index:2;text-shadow:0 1px 3px #000,0 2px 10px rgba(0,0,0,.8)}
 
 /* Cardápio com foto (mais rico) */
