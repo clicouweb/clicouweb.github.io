@@ -2,8 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Clicou Prospect — Caçador de clientes · Clicou Web</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#13233d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prospect">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@media(max-width:860px){.side{padding-top:calc(16px + env(safe-area-inset-top)) !important}}
+@supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom)}}
+</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
@@ -101,6 +113,7 @@ textarea{resize:vertical;min-height:120px}
 </style>
 </head>
 <body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <div class="app">
   <aside class="side">
     <div class="logo"><span class="d">🎯</span> Clicou Prospect</div>
