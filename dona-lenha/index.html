@@ -250,11 +250,7 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 
 /* ===== Fogo real (imagem) saindo da moldura ===== */
 .fire-layer{position:absolute;left:0;right:0;bottom:0;top:-34px;z-index:1;pointer-events:none;overflow:visible}
-.fire-layer::before,.fire-layer::after{content:"";position:absolute;inset:0;background:url('img/fire-tile.png') repeat-x bottom center;background-size:auto 112%;transform-origin:bottom center;will-change:transform,opacity}
-.fire-layer::before{animation:fLick .8s ease-in-out infinite alternate}
-.fire-layer::after{opacity:.5;background-size:auto 128%;transform:scaleX(-1);animation:fLick2 1.25s ease-in-out infinite alternate}
-@keyframes fLick{0%{opacity:.82;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1.13)}}
-@keyframes fLick2{0%{opacity:.38;transform:scaleX(-1) scaleY(1.1)}100%{opacity:.7;transform:scaleX(-1) scaleY(.92)}}
+.fire-layer::before{content:"";position:absolute;inset:0;background:url('img/fire-anim.webp') repeat-x bottom center;background-size:auto 115%}
 
 .trust{background:#2a0a06;position:relative;overflow:visible}
 .trust .wrap{position:relative;z-index:2;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8)}
@@ -271,7 +267,7 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 /* Cards extra com chamas */
 .mx{position:relative;overflow:visible;padding:34px 22px 20px}
 .mx .fire-strip{left:0;right:0;top:-30px;bottom:auto;height:50px;z-index:1}
-.mx .fire-strip::before,.mx .fire-strip::after{background-image:url('img/fire-small.png')}
+.mx .fire-strip::before{background-image:url('img/fire-anim-small.webp')}
 .mx b,.mx span{position:relative;z-index:2}
 .mx:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(232,50,27,.3)}
 .mx{transition:.3s}
