@@ -249,14 +249,12 @@ footer.site .logo-mark{width:48px;height:48px;border-radius:50%;display:block}
 .fachada-banner .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 32px 22px;background:linear-gradient(0deg,rgba(15,8,6,.82),transparent);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
 
 /* ===== Fogo real (imagem) saindo da moldura ===== */
-.fire-layer{position:absolute;left:0;right:0;bottom:0;top:-32px;z-index:1;pointer-events:none;overflow:visible}
-.fire-layer::before,.fire-layer::after{content:"";position:absolute;inset:0;background:url('img/fire-tile.png') repeat-x bottom center;background-size:auto 108%;transform-origin:bottom center;will-change:transform,opacity,background-position}
-.fire-layer::before{animation:fDriftA 7s linear infinite, fFlick 1.1s ease-in-out infinite alternate}
-.fire-layer::after{opacity:.72;mix-blend-mode:screen;background-size:auto 124%;animation:fDriftB 9s linear infinite, fFlick2 .8s ease-in-out infinite alternate}
-@keyframes fDriftA{from{background-position-x:0}to{background-position-x:-800px}}
-@keyframes fDriftB{from{background-position-x:0}to{background-position-x:640px}}
-@keyframes fFlick{0%{opacity:.9;transform:scaleY(.97)}100%{opacity:1;transform:scaleY(1.05)}}
-@keyframes fFlick2{0%{opacity:.5;transform:scaleY(1.03)}100%{opacity:.82;transform:scaleY(.95)}}
+.fire-layer{position:absolute;left:0;right:0;bottom:0;top:-34px;z-index:1;pointer-events:none;overflow:visible}
+.fire-layer::before,.fire-layer::after{content:"";position:absolute;inset:0;background:url('img/fire-tile.png') repeat-x bottom center;background-size:auto 112%;transform-origin:bottom center;will-change:transform,opacity}
+.fire-layer::before{animation:fLick .8s ease-in-out infinite alternate}
+.fire-layer::after{opacity:.5;background-size:auto 128%;transform:scaleX(-1);animation:fLick2 1.25s ease-in-out infinite alternate}
+@keyframes fLick{0%{opacity:.82;transform:scaleY(.9)}100%{opacity:1;transform:scaleY(1.13)}}
+@keyframes fLick2{0%{opacity:.38;transform:scaleX(-1) scaleY(1.1)}100%{opacity:.7;transform:scaleX(-1) scaleY(.92)}}
 
 .trust{background:#2a0a06;position:relative;overflow:visible}
 .trust .wrap{position:relative;z-index:2;text-shadow:0 1px 3px #000,0 2px 14px rgba(0,0,0,.8)}
