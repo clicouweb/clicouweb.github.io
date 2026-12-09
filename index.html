@@ -3,209 +3,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clicou Web · Criação de sites para pequenos negócios</title>
-<meta name="description" content="Clicou Web — criação de sites profissionais e atendente de IA no WhatsApp para pequenos negócios. 100% online, atendemos todo o Brasil. Veja nossos trabalhos.">
-<meta property="og:title" content="Clicou Web · Sites que fazem seu negócio ser levado a sério">
-<meta property="og:description" content="Sites profissionais + atendente de IA no WhatsApp. Veja o portfólio.">
+<title>Clicou Web · Sites e atendente de IA para pequenos negócios</title>
+<meta name="description" content="Clicou Web — crio sites profissionais e atendente de IA no WhatsApp para pequenos negócios. 100% online, atendo todo o Brasil. Veja os trabalhos no ar.">
+<meta property="og:title" content="Clicou Web · Seu negócio pequeno, com presença de grande">
+<meta property="og:description" content="Sites profissionais e atendente de IA no WhatsApp. Veja os trabalhos no ar e peça uma demonstração grátis.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16151A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0e14; --bg2:#121725; --card:#141a28;
-    --ink:#eef2fb; --muted:#9aa6bf; --line:rgba(255,255,255,.10);
-    --a1:#5b8cff; --a2:#9b6cff; --maxw:1080px;
+    --paper:#F2EFE8; --paper2:#EAE6DC; --card:#FFFFFF;
+    --ink:#17161B; --ink2:#2b2a31; --muted:#6a6872;
+    --line:rgba(23,22,27,.12); --line2:rgba(23,22,27,.07);
+    --wa:#1a9d5a; --wa-d:#148049;
+    --maxw:1140px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.disp{font-family:'Bricolage Grotesque','Inter',sans-serif;line-height:1.02;letter-spacing:-.015em;font-weight:800}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  .pad{padding:70px 0}
-  .grad{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1rem;padding:14px 24px;border-radius:12px;border:0;cursor:pointer;background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 30px rgba(91,140,255,.3);transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(123,108,255,.42)}
-  .btn:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
-  .btn svg{width:19px;height:19px}
-  .btn-o{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-  .btn-o:hover{border-color:var(--a1)}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;font-family:'Inter';padding:15px 24px;border-radius:14px;border:0;cursor:pointer;background:var(--wa);color:#fff;transition:background .18s,transform .18s;box-shadow:0 8px 22px -8px rgba(26,157,90,.6)}
+  .btn:hover{background:var(--wa-d);transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn svg{width:20px;height:20px}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;font-weight:600;padding:15px 22px;border-radius:14px;background:transparent;color:var(--ink);border:1.5px solid var(--line);transition:border-color .18s,background .18s}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(23,22,27,.03)}
 
-  header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:700;font-size:1.2rem}
-  .brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-size:1rem}
-  .nav .btn{padding:10px 18px;font-size:.92rem}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(242,239,232,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+  .brand .mk{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.05rem;transform:rotate(-6deg)}
+  .nav .btn{padding:11px 19px;font-size:.93rem}
 
-  .hero{position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 0%,rgba(123,108,255,.22),rgba(123,108,255,0) 70%)}
-  .hero .wrap{position:relative;text-align:center;padding:84px 22px 70px}
-  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);padding:7px 15px;border-radius:999px;font-size:.86rem;color:var(--muted);font-weight:500}
-  .pill .dt{width:7px;height:7px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71}
-  .hero h1{font-size:clamp(2.3rem,6.5vw,4rem);font-weight:700;margin:22px auto 0;max-width:16ch}
-  .hero p{color:var(--muted);font-size:1.16rem;max-width:52ch;margin:20px auto 30px}
-  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:40px;color:var(--muted);font-size:.9rem}
-  .stats b{display:block;font-family:'Space Grotesk';font-size:1.5rem;color:var(--ink)}
+  /* hero */
+  .hero{padding:70px 0 40px;position:relative}
+  .hero-grid{display:grid;gap:46px;align-items:center}
+  @media(min-width:940px){.hero-grid{grid-template-columns:1fr 1.05fr;gap:40px}}
+  .tag{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;color:var(--ink2);font-weight:500;background:var(--card);border:1px solid var(--line);padding:8px 15px;border-radius:999px}
+  .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(26,157,90,.16)}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:24px 0 0;max-width:13ch}
+  .hero h1 .u{background:linear-gradient(transparent 62%,rgba(26,157,90,.28) 62%)}
+  .hero .lead{color:var(--ink2);font-size:1.2rem;line-height:1.55;max-width:46ch;margin:22px 0 30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-note{font-size:.9rem;color:var(--muted);margin-top:16px;display:flex;align-items:center;gap:8px}
+  .hero-note svg{width:16px;height:16px;color:var(--wa)}
 
-  .shead{text-align:center;max-width:46ch;margin:0 auto}
-  .shead .eye{color:var(--a1);font-weight:600;font-size:.92rem;letter-spacing:.02em}
-  .shead h2{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:700;margin-top:8px}
-  .shead p{color:var(--muted);margin-top:12px}
+  /* hero collage */
+  .collage{position:relative;height:420px}
+  @media(max-width:939px){.collage{height:340px;margin-top:10px}}
+  .fr{position:absolute;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(23,22,27,.5),0 8px 20px -10px rgba(23,22,27,.3)}
+  .fr .tb{display:flex;align-items:center;gap:5px;padding:9px 11px;background:#fff;border-bottom:1px solid var(--line2)}
+  .fr .tb i{width:8px;height:8px;border-radius:50%;background:#dcd9d0}
+  .fr img{width:100%;height:auto;display:block}
+  .fr1{width:60%;top:6%;left:0;z-index:2}
+  .fr2{width:52%;top:0;right:0;z-index:1;transform:rotate(3deg)}
+  .fr3{width:50%;bottom:0;left:16%;z-index:3;transform:rotate(-2.5deg)}
 
-  .grid{margin-top:42px;display:grid;gap:22px}
-  @media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .work{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-  .work:hover{transform:translateY(-4px);border-color:rgba(123,108,255,.5)}
-  .frame{background:#0a0d14;padding:12px 12px 0}
-  .bar{display:flex;align-items:center;gap:6px;padding-bottom:10px}
-  .bar i{width:10px;height:10px;border-radius:50%;background:#2a3346}
-  .bar .url{margin-left:8px;flex:1;background:#0f1420;border:1px solid var(--line);border-radius:7px;font-size:.68rem;color:var(--muted);padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .shot{aspect-ratio:16/10;display:grid;place-items:center;position:relative;border-radius:10px 10px 0 0;overflow:hidden}
-  .shot .big{font-family:'Space Grotesk';font-weight:700;font-size:1.5rem;color:#fff;text-align:center;padding:0 14px;z-index:1;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.25))}
-  .s-fire{background:radial-gradient(120% 120% at 50% 0%,#ff7a2f,#b2160f)}
-  .s-igr{background:radial-gradient(120% 120% at 50% 0%,#3a4a63,#161d2b)}
-  .s-iran{background:radial-gradient(120% 120% at 50% 0%,#7b4bd6,#2a1b4d)}
-  .work .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .work .cat{color:var(--a1);font-size:.78rem;font-weight:600}
-  .work h3{font-size:1.2rem;font-weight:700}
-  .work p{color:var(--muted);font-size:.92rem;flex:1}
-  .work .go{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600;font-size:.9rem;margin-top:6px}
-  .work .go:hover{color:var(--a1)}
+  /* marquee of works */
+  .strip{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:var(--paper2);overflow:hidden;padding:16px 0}
+  .strip .row{display:flex;gap:40px;white-space:nowrap;align-items:center;width:max-content;animation:slide 32s linear infinite;color:var(--ink2);font-family:'Bricolage Grotesque';font-weight:700;font-size:1.05rem}
+  .strip .row span{opacity:.85}
+  .strip .row b{color:var(--muted);font-weight:700;font-family:'Inter'}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.strip .row{animation:none;flex-wrap:wrap;white-space:normal;width:auto}}
 
-  .serv{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .serv-grid{margin-top:40px;display:grid;gap:20px}
-  @media(min-width:760px){.serv-grid{grid-template-columns:repeat(3,1fr)}}
-  .sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-  .sv .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(91,140,255,.2),rgba(123,108,255,.2));border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem}
-  .sv h3{font-size:1.15rem;font-weight:700;margin:14px 0 6px}
-  .sv p{color:var(--muted);font-size:.93rem}
+  /* sections */
+  section.block{padding:80px 0}
+  .head{max-width:60ch}
+  .head .k{font-size:.95rem;color:var(--wa-d);font-weight:600}
+  .head h2{font-size:clamp(2rem,4.6vw,3rem);margin-top:10px}
+  .head p{color:var(--ink2);margin-top:14px;font-size:1.12rem;max-width:52ch}
 
-  .cta{text-align:center;padding:84px 0;background:radial-gradient(70% 120% at 50% 0%,rgba(123,108,255,.18),rgba(123,108,255,0) 60%)}
-  .cta h2{font-size:clamp(2rem,6vw,3.2rem);font-weight:700}
-  .cta p{color:var(--muted);margin:16px auto 28px;max-width:44ch;font-size:1.1rem}
+  /* portfolio */
+  .works{margin-top:46px;display:grid;gap:30px}
+  @media(min-width:680px){.works{grid-template-columns:1fr 1fr}}
+  .work{display:block;transition:transform .22s}
+  .work:hover{transform:translateY(-6px)}
+  .win{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 22px 44px -26px rgba(23,22,27,.42)}
+  .winbar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line2)}
+  .winbar i{width:10px;height:10px;border-radius:50%;background:#e2ded4}
+  .winbar em{margin-left:10px;font-style:normal;font-size:.76rem;color:var(--muted);background:var(--paper);border:1px solid var(--line2);border-radius:7px;padding:4px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .winshot{aspect-ratio:1280/560;overflow:hidden;background:var(--paper2)}
+  .winshot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .work .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 4px 0}
+  .work .meta h3{font-size:1.3rem}
+  .work .meta p{color:var(--muted);font-size:.92rem;margin-top:3px}
+  .work .live{flex:0 0 auto;font-weight:600;font-size:.9rem;color:var(--wa-d);display:inline-flex;align-items:center;gap:6px;margin-top:3px}
+  .work:hover .live{text-decoration:underline}
 
-  footer{border-top:1px solid var(--line);padding:34px 0}
-  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem}
-  .foot a:hover{color:var(--a1)}
-  .foot .r{display:flex;gap:18px;align-items:center}
+  /* stats */
+  .stats{background:var(--ink);color:#fff;border-radius:24px;padding:48px 40px;display:grid;gap:30px;margin-top:10px}
+  @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat b{font-family:'Bricolage Grotesque';font-weight:800;font-size:2.4rem;display:block;letter-spacing:-.02em}
+  .stat span{color:#b9b6c2;font-size:.98rem;margin-top:4px;display:block}
+  .stat.feat b{color:#4fd996}
 
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* services */
+  .serv{display:grid;gap:26px;margin-top:46px}
+  @media(min-width:860px){.serv{grid-template-columns:repeat(3,1fr)}}
+  .sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+  .sv .ic{width:52px;height:52px;border-radius:14px;background:var(--paper2);display:grid;place-items:center;margin-bottom:18px}
+  .sv .ic svg{width:26px;height:26px;color:var(--ink)}
+  .sv h3{font-size:1.3rem}
+  .sv p{color:var(--ink2);margin-top:10px;font-size:1rem}
+
+  /* process */
+  .proc{background:var(--paper2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .steps{margin-top:46px;display:grid;gap:26px;counter-reset:s}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{position:relative;padding-top:18px;border-top:2px solid var(--ink)}
+  .step .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:1rem}
+  .step h3{font-size:1.25rem;margin:12px 0 8px}
+  .step p{color:var(--ink2);font-size:1rem}
+
+  /* cta */
+  .final{text-align:center;padding:90px 24px}
+  .final h2{font-size:clamp(2.1rem,5.5vw,3.4rem);max-width:16ch;margin:0 auto}
+  .final p{color:var(--ink2);font-size:1.18rem;margin:18px auto 30px;max-width:44ch}
+
+  footer{border-top:1px solid var(--line);padding:38px 0;background:var(--paper2)}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;color:var(--ink2);font-size:.92rem}
+  .foot .r{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  .foot a:hover{color:var(--wa-d)}
+
+  /* one load reveal */
+  .rv{opacity:0;transform:translateY(14px)}
+  .in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <div class="brand"><span class="logo">⚡</span> Clicou<span class="grad">Web</span></div>
-    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
+    <div class="brand"><span class="mk">C</span>Clicou Web</div>
+    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Clicou%20Web%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
-      Fale conosco
+      Falar comigo
     </a>
   </div>
 </header>
 
 <section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag rv"><span class="dot"></span> Atendo todo o Brasil, 100% online</span>
+      <h1 class="rv">Seu negócio pequeno, com <span class="u">presença de grande</span>.</h1>
+      <p class="lead rv">Crio sites profissionais e um atendente de IA no WhatsApp que responde seus clientes 24 horas. Você me chama, recebe uma demonstração pronta e só coloca no ar.</p>
+      <div class="hero-cta rv">
+        <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Clicou%20Web%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+          Quero um orçamento
+        </a>
+        <a class="btn-ghost" href="#trabalhos">Ver os trabalhos</a>
+      </div>
+      <div class="hero-note rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Demonstração gratuita, sem compromisso.
+      </div>
+    </div>
+    <div class="collage rv">
+      <div class="fr fr2"><div class="tb"><i></i><i></i><i></i></div><img src="img/work/embelleza-pet.jpg" alt="Site da Embelleza Pet" loading="eager"></div>
+      <div class="fr fr1"><div class="tb"><i></i><i></i><i></i></div><img src="img/work/dona-lenha.jpg" alt="Site da Pizzaria Dona Lenha" loading="eager"></div>
+      <div class="fr fr3"><div class="tb"><i></i><i></i><i></i></div><img src="img/work/k5-instalacoes.jpg" alt="Site da K5 Instalações" loading="eager"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="row">
+    <span>Pizzaria Dona Lenha</span><b>·</b><span>Fire Burguer</span><b>·</b><span>I.G.R Estruturas</span><b>·</b><span>Iran Nogueira</span><b>·</b><span>Bellas Patas</span><b>·</b><span>Embelleza Pet</span><b>·</b><span>K5 Instalações</span><b>·</b><span>Sorrix</span><b>·</b>
+    <span>Pizzaria Dona Lenha</span><b>·</b><span>Fire Burguer</span><b>·</b><span>I.G.R Estruturas</span><b>·</b><span>Iran Nogueira</span><b>·</b><span>Bellas Patas</span><b>·</b><span>Embelleza Pet</span><b>·</b><span>K5 Instalações</span><b>·</b><span>Sorrix</span><b>·</b>
+  </div>
+</div>
+
+<section class="block" id="trabalhos">
   <div class="wrap">
-    <span class="pill"><span class="dt"></span> Atendemos todo o Brasil · 100% online</span>
-    <h1>Sites que fazem seu negócio <span class="grad">ser levado a sério</span></h1>
-    <p>Criação de sites profissionais e atendente de IA no WhatsApp para pequenos negócios. Rápido, bonito e pronto pra vender.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
-        Quero meu site
+    <div class="head">
+      <div class="k">Trabalhos no ar</div>
+      <h2>Veja funcionando de verdade</h2>
+      <p>Cada site foi pensado pro negócio do cliente. Clica e navega — é tudo real, publicado e no ar.</p>
+    </div>
+    <div class="works">
+      <a class="work" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/dona-lenha</em></div><div class="winshot"><img src="img/work/dona-lenha.jpg" alt="Site da Pizzaria e Açaí Dona Lenha" loading="lazy"></div></div>
+        <div class="meta"><div><h3>Pizzaria Dona Lenha</h3><p>Pizzaria, açaí e almoço · Campo Grande/MS</p></div><span class="live">ver ao vivo</span></div>
       </a>
-      <a class="btn btn-o" href="#trabalhos">Ver trabalhos</a>
+      <a class="work" href="https://clicouweb.github.io/k5-instalacoes/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/k5-instalacoes</em></div><div class="winshot"><img src="img/work/k5-instalacoes.jpg" alt="Site da K5 Instalações" loading="lazy"></div></div>
+        <div class="meta"><div><h3>K5 Instalações</h3><p>Ar-condicionado e elétrica · Guarulhos/SP</p></div><span class="live">ver ao vivo</span></div>
+      </a>
+      <a class="work" href="https://clicouweb.github.io/embelleza-pet/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/embelleza-pet</em></div><div class="winshot"><img src="img/work/embelleza-pet.jpg" alt="Site da Embelleza Pet" loading="lazy"></div></div>
+        <div class="meta"><div><h3>Embelleza Pet</h3><p>Banho e tosa · São Paulo/SP</p></div><span class="live">ver ao vivo</span></div>
+      </a>
+      <a class="work" href="https://clicouweb.github.io/sorrix/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/sorrix</em></div><div class="winshot"><img src="img/work/sorrix.jpg" alt="Site da clínica Sorrix" loading="lazy"></div></div>
+        <div class="meta"><div><h3>Sorrix Odontologia</h3><p>Clínica odontológica · Arujá/SP</p></div><span class="live">ver ao vivo</span></div>
+      </a>
+      <a class="work" href="https://clicouweb.github.io/bellas-patas/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/bellas-patas</em></div><div class="winshot"><img src="img/work/bellas-patas.jpg" alt="Site do Bellas Patas" loading="lazy"></div></div>
+        <div class="meta"><div><h3>Bellas Patas</h3><p>Pet shop, banho e tosa</p></div><span class="live">ver ao vivo</span></div>
+      </a>
+      <a class="work" href="https://clicouweb.github.io/pet-shop-lessy/" target="_blank" rel="noopener">
+        <div class="win"><div class="winbar"><i></i><i></i><i></i><em>clicouweb.github.io/pet-shop-lessy</em></div><div class="winshot"><img src="img/work/pet-shop-lessy.jpg" alt="Site do Pet Shop Lessy" loading="lazy"></div></div>
+        <div class="meta"><div><h3>Pet Shop Lessy</h3><p>Pet shop e banho · Arujá/SP</p></div><span class="live">ver ao vivo</span></div>
+      </a>
     </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
     <div class="stats">
-      <span><b>Sites no ar</b>projetos reais entregues</span>
-      <span><b>IA 24h</b>atendente no WhatsApp</span>
-      <span><b>Brasil todo</b>atendimento online</span>
+      <div class="stat feat"><b>24h</b><span>Atendente de IA respondendo no WhatsApp</span></div>
+      <div class="stat"><b>Brasil</b><span>Atendimento 100% online, em qualquer cidade</span></div>
+      <div class="stat"><b>Grátis</b><span>Demonstração pronta antes de você decidir</span></div>
+      <div class="stat"><b>No ar</b><span>Sites rápidos, no celular e acháveis no Google</span></div>
     </div>
   </div>
 </section>
 
-<section class="pad" id="trabalhos">
+<section class="block" style="padding-top:0">
   <div class="wrap">
-    <div class="shead">
-      <div class="eye">PORTFÓLIO</div>
-      <h2>Alguns trabalhos no ar</h2>
-      <p>Clique e veja funcionando de verdade — cada um pensado pro negócio do cliente.</p>
+    <div class="head">
+      <div class="k">O que eu faço</div>
+      <h2>Tudo pro seu negócio existir online</h2>
     </div>
-    <div class="grid">
-      <article class="work">
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span class="url">clicouweb.github.io/fire-burguer</span></div>
-          <div class="shot s-fire"><span class="big">🔥 Fire Burguer</span></div>
-        </div>
-        <div class="body">
-          <span class="cat">Hamburgueria · Guarulhos/SP</span>
-          <h3>Fire Burguer</h3>
-          <p>Site completo com cardápio, galeria de fotos, localização e uma atendente de IA que anota pedidos no WhatsApp.</p>
-          <a class="go" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">Ver site ao vivo →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span class="url">igr-estruturas.netlify.app</span></div>
-          <div class="shot s-igr"><span class="big">🏗️ I.G.R Estruturas</span></div>
-        </div>
-        <div class="body">
-          <span class="cat">Construção & Estruturas · Campo Grande/MS</span>
-          <h3>I.G.R Estruturas Metálicas</h3>
-          <p>Site institucional com portfólio de obras, serviços e contato direto — presença profissional pra fechar projetos.</p>
-          <a class="go" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">Ver site ao vivo →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i><span class="url">iran-nogueira.netlify.app</span></div>
-          <div class="shot s-iran"><span class="big">🎤 Iran Nogueira</span></div>
-        </div>
-        <div class="body">
-          <span class="cat">Artista · Cantor Sertanejo</span>
-          <h3>Iran Nogueira</h3>
-          <p>Site artístico com a cara do show: músicas, redes sociais e contato pra agenda de eventos.</p>
-          <a class="go" href="https://iran-nogueira.netlify.app" target="_blank" rel="noopener">Ver site ao vivo →</a>
-        </div>
-      </article>
+    <div class="serv">
+      <div class="sv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Site profissional</h3>
+        <p>Rápido e bonito no celular, com seus produtos ou serviços, fotos, mapa e botão direto pro WhatsApp. Do jeito que o seu cliente espera de quem é sério.</p>
+      </div>
+      <div class="sv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 10h.01M15 10h.01M12 2v3M8 21l1.5-4M16 21l-1.5-4"/></svg></div>
+        <h3>Atendente de IA</h3>
+        <p>Um atendente no WhatsApp que responde na hora, tira dúvida, mostra o cardápio e encaminha o pedido — 24 horas, sem deixar ninguém no vácuo.</p>
+      </div>
+      <div class="sv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8M21 7v5M21 7h-5"/></svg></div>
+        <h3>Presença no Google</h3>
+        <p>Seu negócio achável no Google e conectado ao Instagram, com uma cara que passa confiança antes mesmo do cliente te chamar.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="pad serv">
+<section class="block proc">
   <div class="wrap">
-    <div class="shead"><div class="eye">O QUE FAZEMOS</div><h2>Tudo pro seu negócio online</h2></div>
-    <div class="serv-grid">
-      <div class="sv"><div class="ic">🖥️</div><h3>Site profissional</h3><p>Rápido, bonito e no celular. Com seu cardápio/serviços, fotos, mapa e botão direto pro WhatsApp.</p></div>
-      <div class="sv"><div class="ic">🤖</div><h3>Atendente de IA</h3><p>Um atendente no WhatsApp que responde na hora, anota pedidos e nunca deixa cliente no vácuo — 24h.</p></div>
-      <div class="sv"><div class="ic">📈</div><h3>Presença no Google</h3><p>Seu negócio achável no Google e Instagram, com cara de quem é levado a sério.</p></div>
+    <div class="head">
+      <div class="k">Como funciona</div>
+      <h2>Do primeiro oi ao site no ar</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">Passo 1</div><h3>Você me chama</h3><p>Manda uma mensagem no WhatsApp contando qual é o seu negócio. Rápido e sem compromisso.</p></div>
+      <div class="step"><div class="n">Passo 2</div><h3>Recebe a demonstração</h3><p>Eu monto uma prévia do seu site, com a sua cara, pra você ver antes de decidir qualquer coisa.</p></div>
+      <div class="step"><div class="n">Passo 3</div><h3>Seu site no ar</h3><p>Aprovou, eu publico, ajusto o que precisar e deixo tudo funcionando pra vender.</p></div>
     </div>
   </div>
 </section>
 
-<section class="cta">
+<section class="final">
   <div class="wrap">
-    <h2>Bora colocar seu negócio no ar?</h2>
-    <p>Me chama no WhatsApp que eu te mostro uma demonstração sem compromisso.</p>
-    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20portf%C3%B3lio%20da%20Clicou%20Web%20e%20quero%20um%20site." target="_blank" rel="noopener">
+    <h2>Bora dar presença pro seu negócio?</h2>
+    <p>Me chama no WhatsApp e eu te mostro uma demonstração grátis, feita pro seu negócio.</p>
+    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Clicou%20Web%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener" style="font-size:1.08rem;padding:17px 30px">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
-      Falar no WhatsApp
+      Pedir demonstração grátis
     </a>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot">
-    <div class="brand"><span class="logo">⚡</span> Clicou<span class="grad">Web</span></div>
+    <div class="brand" style="font-size:1.15rem"><span class="mk" style="width:30px;height:30px;font-size:.95rem">C</span>Clicou Web</div>
     <div class="r">
+      <span>Criação de sites · Renato Costa</span>
       <a href="https://www.instagram.com/clicouweb" target="_blank" rel="noopener">@clicouweb</a>
       <a href="https://wa.me/5567992431483" target="_blank" rel="noopener">WhatsApp (67) 99243-1483</a>
     </div>
   </div>
 </footer>
 
+<script>
+  // one orchestrated load reveal (respects reduced motion via CSS)
+  window.addEventListener('load',function(){
+    var els=document.querySelectorAll('.rv');
+    els.forEach(function(el,i){ setTimeout(function(){el.classList.add('in');}, 90*i); });
+  });
+</script>
 </body>
 </html>
