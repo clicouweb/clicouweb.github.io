@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clicou Web · Sites que já criei</title>
+<meta name="description" content="Portfólio da Clicou Web — alguns dos sites que já criei para negócios reais. Clique e veja cada um funcionando.">
+<meta property="og:title" content="Clicou Web · Sites que já criei">
+<meta property="og:description" content="Clique e veja cada site funcionando de verdade.">
+<meta name="theme-color" content="#16151A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F2EFE8;--card:#FFF;--ink:#17161B;--ink2:#2b2a31;--muted:#6a6872;--line:rgba(23,22,27,.12);--line2:rgba(23,22,27,.07);--wa:#1a9d5a;--wa-d:#148049}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  h1,h2,.disp{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.05}
+
+  .hero{background:radial-gradient(90% 130% at 50% -15%,#2a2433,#141319);color:#fff;text-align:center;padding:40px 22px 36px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.45rem}
+  .brand .mk{width:38px;height:38px;border-radius:11px;background:#fff;color:#17161B;display:grid;place-items:center;font-size:1.15rem;transform:rotate(-6deg)}
+  .hero h1{font-size:clamp(1.95rem,6.6vw,2.9rem);margin:20px auto 0;max-width:15ch}
+  .hero h1 .g{color:#4fd996}
+  .hero p{color:#c6c3cf;margin:14px auto 0;max-width:40ch;font-size:1.02rem}
+  .count{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:rgba(79,217,150,.14);border:1px solid rgba(79,217,150,.45);color:#8df0bd;font-weight:600;font-size:.9rem;padding:9px 17px;border-radius:999px}
+  .count b{color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.05rem}
+  .cbar{display:flex;gap:5px;align-items:center;padding:9px 12px;background:#fff;border-bottom:1px solid var(--line2)}
+  .cbar span{width:8px;height:8px;border-radius:50%;background:#dcd9d0}
+
+  .grid{display:grid;gap:18px;padding:12px 0 8px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .site{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(23,22,27,.5);transition:transform .18s,box-shadow .18s}
+  .site:hover,.site:active{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(23,22,27,.55)}
+  .site .thumb{aspect-ratio:1280/640;overflow:hidden;background:#e8e4da}
+  .site .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .site .tile{aspect-ratio:1280/640;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,#3a4a63,#161d2b);color:#fff}
+  .site .tile svg{width:46px;height:46px;opacity:.95}
+  .site .info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px}
+  .site .info h2{font-size:1.15rem}
+  .site .info p{color:var(--muted);font-size:.86rem;margin-top:2px}
+  .site .open{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;color:#fff;background:var(--wa);padding:9px 15px;border-radius:999px}
+  .site:hover .open{background:var(--wa-d)}
+
+  .cta{text-align:center;margin:26px 0 10px;background:var(--ink);color:#fff;border-radius:20px;padding:34px 24px}
+  .cta h2{font-size:1.5rem}
+  .cta p{color:#c7c4cf;margin:10px 0 20px;font-size:1rem}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;background:var(--wa);color:#fff;padding:15px 26px;border-radius:14px;font-size:1.02rem}
+  .btn:hover{background:var(--wa-d)}
+  .btn svg{width:20px;height:20px}
+
+  footer{text-align:center;padding:26px 0 46px;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--wa-d);font-weight:600}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span class="mk">C</span>Clicou Web</div>
+  <h1>Dá uma olhada no que eu já <span class="g">coloquei no ar</span>.</h1>
+  <p>Sites de verdade, pra negócios de verdade. Toque em qualquer um e veja funcionando.</p>
+  <span class="count"><b>9</b> sites no ar</span>
+</header>
+
+<div class="wrap">
+
+  <main class="grid" style="padding-top:22px">
+    <a class="site" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/dona-lenha.jpg" alt="Site da Pizzaria e Açaí Dona Lenha" loading="lazy"></div>
+      <div class="info"><div><h2>Pizzaria Dona Lenha</h2><p>Pizzaria, açaí e almoço · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://irannogueira.com.br" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/iran.jpg" alt="Site do cantor Iran Nogueira" loading="lazy"></div>
+      <div class="info"><div><h2>Iran Nogueira</h2><p>Cantor sertanejo · site oficial</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/fire-burguer.jpg" alt="Site da Fire Burguer" loading="lazy"></div>
+      <div class="info"><div><h2>Fire Burguer</h2><p>Hamburgueria · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/k5-instalacoes/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/k5-instalacoes.jpg" alt="Site da K5 Instalações" loading="lazy"></div>
+      <div class="info"><div><h2>K5 Instalações</h2><p>Ar-condicionado e elétrica · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/embelleza-pet/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/embelleza-pet.jpg" alt="Site da Embelleza Pet" loading="lazy"></div>
+      <div class="info"><div><h2>Embelleza Pet</h2><p>Banho e tosa · São Paulo/SP</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/sorrix/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/sorrix.jpg" alt="Site da clínica Sorrix" loading="lazy"></div>
+      <div class="info"><div><h2>Sorrix Odontologia</h2><p>Clínica odontológica · Arujá/SP</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/bellas-patas/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/bellas-patas.jpg" alt="Site do Bellas Patas" loading="lazy"></div>
+      <div class="info"><div><h2>Bellas Patas</h2><p>Pet shop, banho e tosa</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://clicouweb.github.io/pet-shop-lessy/" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="thumb"><img src="../img/work/pet-shop-lessy.jpg" alt="Site do Pet Shop Lessy" loading="lazy"></div>
+      <div class="info"><div><h2>Pet Shop Lessy</h2><p>Pet shop e banho · Arujá/SP</p></div><span class="open">Abrir</span></div>
+    </a>
+    <a class="site" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">
+      <div class="cbar"><span></span><span></span><span></span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
+      <div class="info"><div><h2>I.G.R Estruturas</h2><p>Estruturas metálicas e construção · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
+    </a>
+  </main>
+
+  <section class="cta">
+    <h2>Quer um site assim pro seu negócio?</h2>
+    <p>Me chama no WhatsApp e eu te mostro uma demonstração grátis.</p>
+    <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20os%20sites%20da%20Clicou%20Web%20e%20quero%20um%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    Clicou Web · Criação de sites · <a href="https://www.instagram.com/clicouweb" target="_blank" rel="noopener">@clicouweb</a>
+  </footer>
+
+</div>
+</body>
+</html>
