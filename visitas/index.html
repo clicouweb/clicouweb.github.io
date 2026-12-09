@@ -105,14 +105,15 @@ function render(initial){
 async function count(path){
   const url=GC+encodeURIComponent(path)+'.json';
   const r=await fetch(url,{cache:'no-store'});
-  if(!r.ok) throw new Error(r.status);
+  if(r.status===404) return 0;
+  if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e;}
   const j=await r.json();
   return toNum(j.count);
 }
 async function load(){
   render();note.style.display='none';
   const rf=document.getElementById('rf');rf.querySelector('svg').classList.add('spin');
-  let total=0, anyFail=false, got=false;
+  let total=0, blocked=false, got=false;
   const rows=[...list.children];
   await Promise.all(SITES.map(async (s,i)=>{
     const row=rows[i];
@@ -122,7 +123,7 @@ async function load(){
       row.classList.remove('loading');
       row.querySelector('.val b').textContent=fmt(c);
     }catch(e){
-      anyFail=true;
+      if(e.status===403||e.status===401)blocked=true;
       row.querySelector('.val b').textContent='—';
     }
   }));
@@ -131,7 +132,7 @@ async function load(){
   rows.forEach(r=>list.appendChild(r));
   document.getElementById('total').textContent=got?fmt(total):'—';
   rf.querySelector('svg').classList.remove('spin');
-  if(!got && anyFail){note.style.display='block';}
+  if(blocked){note.style.display='block';}
   document.getElementById('foot').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · dados do GoatCounter';
 }
 document.getElementById('rf').addEventListener('click',load);
