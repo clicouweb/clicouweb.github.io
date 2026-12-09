@@ -55,6 +55,21 @@
 
   footer{text-align:center;padding:26px 0 46px;color:var(--muted);font-size:.9rem}
   footer a{color:var(--wa-d);font-weight:600}
+  .hero{position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:50%;top:-45%;width:540px;height:540px;transform:translateX(-50%);background:radial-gradient(circle,rgba(79,217,150,.20),transparent 62%);pointer-events:none}
+  .hero>*{position:relative;z-index:1}
+  .site .thumb img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .site:hover .thumb img{transform:scale(1.05)}
+  .rv{opacity:0;transform:translateY(18px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.site .thumb img,.site:hover .thumb img{transition:none;transform:none}}
+  .grid .feat{grid-column:1/-1;position:relative}
+  .feat .cbar{padding:11px 14px}.feat .cbar span{width:9px;height:9px}
+  .feat .thumb{aspect-ratio:1280/560}
+  @media(min-width:620px){.feat .thumb{aspect-ratio:1280/430}}
+  .feat .info{padding:18px 20px}
+  .feat .info h2{font-size:1.5rem}
+  .feat .tagd{position:absolute;top:0;left:0;z-index:2;margin:11px;background:var(--wa);color:#fff;font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(26,157,90,.8)}
 </style>
 </head>
 <body>
@@ -68,47 +83,48 @@
 <div class="wrap">
 
   <main class="grid" style="padding-top:22px">
-    <a class="site" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
+    <a class="site rv feat" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
+      <span class="tagd">Destaque</span>
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/dona-lenha.jpg" alt="Site da Pizzaria e Açaí Dona Lenha" loading="lazy"></div>
       <div class="info"><div><h2>Pizzaria Dona Lenha</h2><p>Pizzaria, açaí e almoço · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://irannogueira.com.br" target="_blank" rel="noopener">
+    <a class="site rv" href="https://irannogueira.com.br" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/iran.jpg" alt="Site do cantor Iran Nogueira" loading="lazy"></div>
       <div class="info"><div><h2>Iran Nogueira</h2><p>Cantor sertanejo · site oficial</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/fire-burguer.jpg" alt="Site da Fire Burguer" loading="lazy"></div>
       <div class="info"><div><h2>Fire Burguer</h2><p>Hamburgueria · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/k5-instalacoes/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/k5-instalacoes/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/k5-instalacoes.jpg" alt="Site da K5 Instalações" loading="lazy"></div>
       <div class="info"><div><h2>K5 Instalações</h2><p>Ar-condicionado e elétrica · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/embelleza-pet/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/embelleza-pet/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/embelleza-pet.jpg" alt="Site da Embelleza Pet" loading="lazy"></div>
       <div class="info"><div><h2>Embelleza Pet</h2><p>Banho e tosa · São Paulo/SP</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/sorrix/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/sorrix/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/sorrix.jpg" alt="Site da clínica Sorrix" loading="lazy"></div>
       <div class="info"><div><h2>Sorrix Odontologia</h2><p>Clínica odontológica · Arujá/SP</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/bellas-patas/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/bellas-patas/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/bellas-patas.jpg" alt="Site do Bellas Patas" loading="lazy"></div>
       <div class="info"><div><h2>Bellas Patas</h2><p>Pet shop, banho e tosa</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://clicouweb.github.io/pet-shop-lessy/" target="_blank" rel="noopener">
+    <a class="site rv" href="https://clicouweb.github.io/pet-shop-lessy/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/pet-shop-lessy.jpg" alt="Site do Pet Shop Lessy" loading="lazy"></div>
       <div class="info"><div><h2>Pet Shop Lessy</h2><p>Pet shop e banho · Arujá/SP</p></div><span class="open">Abrir</span></div>
     </a>
-    <a class="site" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">
+    <a class="site rv" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
       <div class="info"><div><h2>I.G.R Estruturas</h2><p>Estruturas metálicas e construção · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
@@ -129,5 +145,13 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
 </body>
 </html>
