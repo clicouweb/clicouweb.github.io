@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I.G.R Estruturas Metálicas e Construção</title>
+<meta name="description" content="I.G.R Estruturas Metálicas e Construção, em Campo Grande – MS: coberturas termoacústicas, pergolados, varandas, galpões e estruturas metálicas sob medida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: firme, técnico e confiável, como uma placa de obra bem-feita.
+   IDEA: a estrutura metálica: perfis, vigas e linhas de projeto que sustentam cada seção.
+   PICTURE: as obras reais da I.G.R em tela cheia, com galeria filtrável.
+   COLOUR and TYPE: grafite do logo, aço escovado e cobre do aço corten; Barlow Condensed + Barlow.
+   LAYOUT: hero em tela cheia, faixas de largura total, colunas que fecham juntas e empilhamento no celular. */
+:root{color-scheme:dark;--bg:#111214;--bg2:#1a1c1f;--steel:#d5d9de;--mute:#9aa1a9;--line:#2c3035;--cu:#c8622f;--cu2:#e07a44;--light:#eef0f2;--ink:#14161a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--steel);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0;text-wrap:balance;color:#fff;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0 0}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--cu2);font-weight:600;margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:3px;background:var(--cu)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:16px;font-family:inherit;transition:background .2s,border-color .2s}
+.btn-cu{background:var(--cu);color:#fff}.btn-cu:hover{background:var(--cu2)}
+.btn-ghost{border-color:#ffffff55;color:#fff;background:#ffffff0d}.btn-ghost:hover{border-color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--cu2);outline-offset:3px}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:10px max(4vw,16px);transition:background .3s,box-shadow .3s}
+.top.solid{background:#111214f2;box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:54px;height:45px;object-fit:cover;mix-blend-mode:screen}
+.brand b{font:700 22px/1 "Barlow Condensed";color:#fff;display:block}
+.brand small{font-size:13px;color:var(--mute)}
+.nav{display:flex;gap:26px}.nav a{text-decoration:none;font-weight:500;color:#e6e8ea}.nav a:hover{color:var(--cu2)}
+.burger{display:none;width:46px;height:46px;border:1px solid #ffffff33;background:none;border-radius:4px;color:#fff}
+@media(max-width:900px){.nav{position:fixed;inset:66px 0 auto;flex-direction:column;gap:0;background:#111214;border-top:1px solid var(--line);display:none}.nav.open{display:flex}.nav a{padding:16px 6vw;border-bottom:1px solid var(--line)}.burger{display:grid;place-items:center}.top .btn-cu{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;padding:120px max(5vw,18px) clamp(40px,6vw,80px);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0e10f2 0%,#0d0e10b3 45%,#0d0e1033 100%),linear-gradient(0deg,#111214 0%,transparent 40%)}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:800;max-width:13ch;letter-spacing:-.5px}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:52ch;color:#d9dde1;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:44px;padding-top:22px;border-top:1px solid #ffffff2a;color:#cfd3d7}
+.facts b{display:block;font:700 22px/1.1 "Barlow Condensed";color:#fff}
+
+/* vídeos em slide */
+.reels{background:var(--bg);padding-inline:0}
+.reels .head{padding-inline:max(5vw,18px)}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:#fff;font-size:22px;cursor:pointer}
+.navbtns button:hover{border-color:var(--cu)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,18px) 10px;scrollbar-width:none;scroll-padding-inline:max(5vw,18px)}
+.track::-webkit-scrollbar{display:none}
+.reel{flex:0 0 clamp(210px,22vw,270px);scroll-snap-align:start;margin:0;position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 10px 30px #0006}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel figcaption{position:absolute;inset:auto 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,#000d);color:#fff;font-size:14.5px;line-height:1.35}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots i{width:8px;height:8px;border-radius:8px;background:#ffffff33;transition:width .3s,background .3s}
+.dots i.on{width:24px;background:var(--cu)}
+
+/* faixa de serviços (fundo claro, como chapa de aço) */
+.light{background:var(--light);color:#3b4148}
+.light h2,.light h3{color:var(--ink)}.light .lead{color:#5b626a}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;margin-top:44px;background:#cdd2d7;border:2px solid #cdd2d7}
+.svc article{background:#fff;padding:30px 28px;display:flex;flex-direction:column;gap:12px}
+.svc .ico{width:52px;height:52px;border-radius:4px;background:var(--ink);display:grid;place-items:center}
+.svc .ico svg{width:30px;height:30px;stroke:var(--cu2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc p{margin:0;font-size:16px}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.about figure{margin:0;position:relative}
+.about figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.about figure img+img{position:absolute;width:44%;aspect-ratio:4/5;right:0;bottom:-12%;border:6px solid var(--bg);border-radius:4px}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{width:22px;height:22px;flex:none;margin-top:3px;stroke:var(--cu2);fill:none;stroke-width:2.4}
+@media(max-width:820px){.about{grid-template-columns:1fr}.about figure{margin-bottom:40px}}
+
+/* portfólio */
+.port{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);background:transparent;color:var(--steel);font:500 15px Barlow;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-rows:220px;grid-auto-flow:dense;gap:10px;margin-top:36px}
+.grid button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:#222}
+.grid button.tall{grid-row:span 2}.grid button.wide{grid-column:span 2}
+@media(max-width:560px){.grid{grid-auto-rows:170px;grid-template-columns:1fr 1fr}.grid button.wide{grid-column:span 2}}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grid button:hover img{transform:scale(1.05)}
+.grid span{position:absolute;inset:auto 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,#000c);color:#fff;font-size:14px;text-align:left;line-height:1.3}
+
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:46px;counter-reset:s}
+.steps li{list-style:none;padding:26px 22px 8px 0;border-top:3px solid var(--line);position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--cu);color:#fff;font:700 17px/32px "Barlow Condensed";text-align:center}
+.steps p{margin:8px 0 0;color:var(--mute);font-size:15.5px}
+.steps ol{padding:0}
+
+/* telhas */
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.mat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.spec{border-top:1px solid #c3c8cd;margin-top:26px}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #c3c8cd}
+.spec b{color:var(--ink)}
+@media(max-width:820px){.mat{grid-template-columns:1fr}}
+
+/* contato */
+.cta-band{background:linear-gradient(120deg,#1b1d21,#25282d);border-block:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.info{display:grid;gap:18px;margin-top:28px}
+.info a,.info div{display:flex;gap:14px;align-items:flex-start;text-decoration:none}
+.info svg{width:24px;height:24px;flex:none;stroke:var(--cu2);fill:none;stroke-width:1.8;margin-top:2px}
+.info small{display:block;color:var(--mute);font-size:14px}
+.info strong{color:#fff;font-weight:600}
+form{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{font:16px Barlow;color:#fff;background:#1c1e22;border:1px solid #363a40;border-radius:4px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+@media(max-width:460px){.row{grid-template-columns:1fr}}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+
+footer{padding:34px max(5vw,18px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{color:#fff}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0007}
+.wa svg{width:32px;height:32px;fill:#fff}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:#08090aF2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 14px 20px}
+.lb.on{display:flex}
+.lb img{max-height:78vh;max-width:min(1100px,100%);object-fit:contain;border-radius:4px}
+.lb p{color:#fff;margin:14px 0 0;text-align:center}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff44;background:#ffffff14;color:#fff;font-size:24px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.grid img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="I.G.R — início">
+    <img src="img/logo.jpg" alt="Logo I.G.R">
+    <span><b>I.G.R</b><small>Estruturas Metálicas e Construção</small></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#servicos">Serviços</a><a href="#videos">Vídeos</a><a href="#sobre">A empresa</a><a href="#obras">Obras</a><a href="#processo">Como trabalhamos</a><a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-cu wa-link" href="#contato">Pedir orçamento</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</header>
+
+<section class="hero" id="inicio">
+  <img src="img/o42.jpg" alt="Área gourmet com pergolado em estrutura metálica">
+  <div class="wrap" style="width:100%">
+    <div class="kicker">Campo Grande – MS</div>
+    <h1>Estruturas metálicas que transformam o seu espaço</h1>
+    <p>Coberturas termoacústicas, pergolados, varandas, galpões e estruturas sob medida, do projeto à montagem, com acabamento de alto padrão.</p>
+    <div class="cta">
+      <a class="btn btn-cu wa-link" href="https://wa.me/556781710667?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Orçamento pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="#obras">Ver obras realizadas</a>
+    </div>
+    <div class="facts">
+      <div><b>Projeto à entrega</b>Fabricação e montagem</div>
+      <div><b>Residencial e comercial</b>Casas, clínicas, igrejas, galpões</div>
+      <div><b>Todo o MS</b>Campo Grande e interior</div>
+    </div>
+  </div>
+</section>
+
+<section class="band reels" id="videos" aria-label="Vídeos das obras">
+  <div class="wrap head">
+    <div><div class="kicker">Em ação</div><h2>Nossas obras em vídeo</h2></div>
+    <div class="navbtns"><button id="rv-p" aria-label="Vídeo anterior">‹</button><button id="rv-n" aria-label="Próximo vídeo">›</button></div>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="band light" id="servicos">
+  <div class="wrap">
+    <div class="kicker">O que fazemos</div>
+    <h2>Soluções completas em aço e construção</h2>
+    <p class="lead">Buscamos soluções, inovação e tecnologia em cada obra. Atendemos residências, comércios e o agronegócio com estruturas resistentes, rápidas de montar e de visual moderno.</p>
+    <div class="svc">
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 10 12 4l10 6"/><path d="M4 9v11M20 9v11M4 14h16"/></svg></div><h3>Coberturas metálicas</h3><p>Garagens, áreas externas e fachadas com telhas termoacústicas, calhas embutidas e forro de acabamento.</p></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M5 6v14M19 6v14M3 10h18M8 6v4M12 6v4M16 6v4"/></svg></div><h3>Pergolados e varandas</h3><p>Pergolados, brises e varandas que valorizam a área gourmet e trazem sombra com elegância.</p></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 20V9l10-5 10 5v11"/><path d="M6 20v-7h12v7M2 20h20"/></svg></div><h3>Galpões</h3><p>Galpões comerciais, industriais e rurais com estrutura treliçada, vãos livres e montagem ágil.</p></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8h13l5 4"/><path d="M3 8v4h18M7 12v8"/></svg></div><h3>Coberturas em balanço</h3><p>Estruturas sem pilares na frente, com visual leve e moderno para fachadas e entradas.</p></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4V4"/></svg></div><h3>Escadas e mezaninos</h3><p>Escadas metálicas, passarelas e mezaninos sob medida, com degraus em madeira ou chapa.</p></article>
+      <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V10l6-4 6 4v11"/><path d="M10 21v-5h4v5"/></svg></div><h3>Construção e reformas</h3><p>Obras e reformas completas em alvenaria e estrutura metálica, de igrejas a imóveis comerciais.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="wrap about">
+    <figure class="rv">
+      <img src="img/o33.jpg" alt="Estrutura metálica em montagem" loading="lazy">
+      <img src="img/o06.jpg" alt="Estrutura em aço com escadas" loading="lazy">
+    </figure>
+    <div class="rv">
+      <div class="kicker">A I.G.R</div>
+      <h2>Construindo histórias com trabalho, dedicação e respeito</h2>
+      <p class="lead">A I.G.R Estruturas Metálicas e Construção nasceu em Campo Grande com um propósito claro: entregar obras bem planejadas, bem executadas e no prazo combinado. Cuidamos de cada etapa, da visita técnica à montagem final.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><strong>Projeto sob medida</strong>: cada estrutura é dimensionada para o seu espaço e uso.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><strong>Materiais de qualidade</strong>: telhas termoacústicas em PIR e poliuretano, perfis e acabamentos de primeira.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><strong>Equipe própria</strong>: fabricação e montagem com acompanhamento do começo ao fim.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span><strong>Atendimento em todo o MS</strong>: Campo Grande, Ribas do Rio Pardo, Santa Rita do Pardo e região.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band port" id="obras">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Portfólio</div><h2>Obras realizadas</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar obras"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="processo">
+  <div class="wrap">
+    <div class="kicker">Como trabalhamos</div>
+    <h2>Do primeiro contato à obra entregue</h2>
+    <ol class="steps">
+      <li><h3>Visita técnica</h3><p>Vamos até o local, entendemos a necessidade e tiramos as medidas.</p></li>
+      <li><h3>Projeto e orçamento</h3><p>Proposta clara, com materiais, prazos e valores definidos.</p></li>
+      <li><h3>Fabricação</h3><p>Corte, solda e pintura das peças, prontas para montar.</p></li>
+      <li><h3>Montagem</h3><p>Instalação rápida e limpa, com equipe própria no local.</p></li>
+      <li><h3>Entrega</h3><p>Vistoria final junto com você, com tudo funcionando.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap mat">
+    <img class="rv" src="img/o29.jpg" alt="Telhas termoacústicas vistas por baixo" loading="lazy">
+    <div class="rv">
+      <div class="kicker">Conforto térmico</div>
+      <h2>Telhas termoacústicas: menos calor, menos barulho</h2>
+      <p class="lead">Trabalhamos com telhas sanduíche de núcleo isolante, que deixam o ambiente mais fresco e silencioso, com acabamento interno pronto, inclusive em padrão que imita madeira.</p>
+      <div class="spec">
+        <div><span>Núcleo isolante</span><b>PIR ou poliuretano (PU)</b></div>
+        <div><span>Acabamento inferior</span><b>Branco ou imitando madeira</b></div>
+        <div><span>Complementos</span><b>Calhas embutidas, forros, telas de sombreamento</b></div>
+        <div><span>Aplicações</span><b>Garagens, varandas, clínicas, galpões</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta-band" id="contato">
+  <div class="wrap contact">
+    <div>
+      <div class="kicker">Contato</div>
+      <h2>Vamos tirar o seu projeto do papel?</h2>
+      <p class="lead">Fale com a gente e receba um orçamento sem compromisso.</p>
+      <div class="info">
+        <a href="https://wa.me/556781710667" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg><span><small>WhatsApp</small><strong>(67) 8171-0667</strong></span></a>
+        <a href="tel:+5567992070667"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span><small>Telefone</small><strong>(67) 99207-0667</strong></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Paracatu+1228+Campo+Grande+MS+79103-472" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Endereço</small><strong>Rua Paracatu, 1228 – Campo Grande/MS</strong><small>CEP 79103-472 · abrir no mapa</small></span></a>
+        <a href="https://www.instagram.com/igr.estruturaseconstrucao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span><small>Instagram</small><strong>@igr.estruturaseconstrucao</strong></span></a>
+        <a href="https://www.facebook.com/profile.php?id=61573469386509" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg><span><small>Facebook</small><strong>I.G.R Construções</strong></span></a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Solicite seu orçamento</h3>
+      <div class="row">
+        <label>Nome<input id="f-nome" required autocomplete="name"></label>
+        <label>Cidade<input id="f-cidade" value="Campo Grande" autocomplete="address-level2"></label>
+      </div>
+      <label>Tipo de obra
+        <select id="f-tipo"><option>Cobertura metálica</option><option>Pergolado / varanda</option><option>Galpão</option><option>Cobertura em balanço</option><option>Escada / mezanino</option><option>Construção ou reforma</option><option>Outro</option></select>
+      </label>
+      <label>Conte um pouco sobre o projeto<textarea id="f-msg" placeholder="Ex.: cobertura para garagem de 6 x 5 m com telha termoacústica"></textarea></label>
+      <button class="btn btn-cu" type="submit">Enviar pelo WhatsApp</button>
+      <a class="btn btn-cu" id="f-go" href="#" target="_blank" rel="noopener" hidden>Abrir conversa no WhatsApp</a>
+      <p class="note" id="f-note">Sua mensagem será aberta no WhatsApp da I.G.R, pronta para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 I.G.R Estruturas Metálicas e Construção · Campo Grande – MS</span>
+  <nav><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#contato">Contato</a></nav>
+</footer>
+
+<a class="wa" href="https://wa.me/556781710667?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto da obra">
+  <button class="x" id="lb-x" aria-label="Fechar">×</button>
+  <button class="pv" id="lb-p" aria-label="Foto anterior">‹</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="nx" id="lb-n" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+{
+const WA='556781710667';
+const obras=[
+ ['42','Área gourmet com pergolado metálico','pergolados','wide'],
+ ['17','Cobertura de 112 m² com telha termoacústica – Clínica Veterinária Amor em Patinhas','coberturas','tall'],
+ ['33','Estrutura metálica em montagem','estruturas',''],
+ ['03','Cobertura de 30 m² em telha PIR 30 mm com forro imitando madeira','coberturas',''],
+ ['44','Pergolado com brises verticais na área da churrasqueira','pergolados','tall'],
+ ['49','Galpão finalizado – Ribas do Rio Pardo/MS','galpoes','wide'],
+ ['05','Cobertura de garagem com telha termoacústica – Jd. Seminário','coberturas',''],
+ ['06','Estrutura em aço com escadas e passarelas','estruturas','tall'],
+ ['47','Pergolado com deck na área gourmet','pergolados',''],
+ ['27','Estrutura treliçada de cobertura com exaustores','galpoes','wide'],
+ ['20','Cobertura em balanço na fachada','coberturas','tall'],
+ ['41','Escada metálica com degraus em madeira','estruturas','tall'],
+ ['02','Reforma da IPDA – Santa Rita do Pardo/MS','obras',''],
+ ['36','Cobertura com forro branco e vidro','coberturas',''],
+ ['31','Edificação comercial em estrutura metálica','obras',''],
+ ['43','Pergolado em corredor lateral','pergolados',''],
+ ['30','Treliças metálicas em passarela','estruturas','tall'],
+ ['51','Galpão em fase de acabamento','galpoes','wide'],
+ ['37','Pergolado na área externa','pergolados',''],
+ ['35','Cobertura metálica com fechamento','coberturas',''],
+ ['40','Residência em construção com estrutura metálica','obras','wide'],
+ ['45','Cobertura de área interna com jardim','coberturas',''],
+ ['22','Galpão com forro e iluminação','galpoes','tall'],
+ ['52','Corredor com cobertura e claraboia','coberturas','tall'],
+ ['34','Cobertura residencial','coberturas',''],
+ ['25','Projeto conferido no canteiro de obras','obras',''],
+ ['26','Preparação do terreno para a obra','obras','']
+];
+const cats=[['todas','Todas'],['coberturas','Coberturas'],['pergolados','Pergolados'],['galpoes','Galpões'],['estruturas','Estruturas'],['obras','Obras e reformas']];
+const $=s=>document.querySelector(s);
+const grid=$('#grid'),fl=$('#filters');
+let shown=obras,cur=0;
+fl.innerHTML=cats.map(([k,t],i)=>`<button data-c="${k}" aria-pressed="${i==0}">${t}</button>`).join('');
+function render(c){shown=c=='todas'?obras:obras.filter(o=>o[2]==c);
+ grid.innerHTML=shown.map((o,i)=>`<button class="${c=='todas'?o[3]:''}" data-i="${i}" aria-label="Ampliar: ${o[1]}"><img src="img/o${o[0]}.jpg" alt="${o[1]}" loading="lazy"><span>${o[1]}</span></button>`).join('');}
+render('todas');
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));render(b.dataset.c);});
+const lb=$('#lb'),li=$('#lb-img'),lc=$('#lb-cap');
+function show(i){cur=(i+shown.length)%shown.length;li.src='img/o'+shown[cur][0]+'.jpg';li.alt=shown[cur][1];lc.textContent=shown[cur][1];}
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.classList.add('on');$('#lb-x').focus();});
+const close=()=>lb.classList.remove('on');
+$('#lb-x').onclick=close;$('#lb-p').onclick=()=>show(cur-1);$('#lb-n').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target==lb)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1);});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
+const vids=[['DMTE','Do corte à montagem – garagem no Jd. Seminário'],['DSZ9','O processo: cobertura de alto padrão em poliuretano'],['DHeF','Cobertura de 112 m² – Clínica Veterinária Amor em Patinhas'],['DHe0','Cobertura em balanço de 23 m² com calhas embutidas'],['DGd7','Cobertura tubular com tela de sombreamento'],['DIuh','Cobertura de garagem com estrutura metálica'],['DNBX','Cobertura de 30 m² com forro imitando madeira']];
+const track=$('#track'),dots=$('#dots');
+track.innerHTML=vids.map(([k,t])=>`<figure class="reel"><video src="vid/vid_${k}.mp4" poster="vid/p_${k}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="${t}"></video><figcaption>${t}</figcaption></figure>`).join('');
+dots.innerHTML=vids.map(()=>'<i></i>').join('');
+const reels=[...track.children];let vi=0,paused=false;
+const step=()=>reels[0].getBoundingClientRect().width+14;
+function goV(i){vi=(i+reels.length)%reels.length;track.scrollTo({left:vi*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+track.addEventListener('scroll',()=>{vi=Math.round(track.scrollLeft/step());[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==vi));},{passive:true});
+dots.children[0].classList.add('on');
+$('#rv-p').onclick=()=>goV(vi-1);$('#rv-n').onclick=()=>goV(vi+1);
+track.addEventListener('pointerenter',()=>paused=true);track.addEventListener('pointerleave',()=>paused=false);
+track.addEventListener('touchstart',()=>{paused=true;clearTimeout(window.__rt);window.__rt=setTimeout(()=>paused=false,6000);},{passive:true});
+setInterval(()=>{if(paused||document.hidden)return;const max=track.scrollWidth-track.clientWidth;if(track.scrollLeft>=max-4)goV(0);else goV(vi+1);},3500);
+if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){v.muted=true;const p=v.play();if(p)p.catch(()=>{});}else v.pause();}),{threshold:.25});track.querySelectorAll('video').forEach(v=>vo.observe(v));}
+const top=$('#top');const onS=()=>top.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+const nav=$('#nav'),bg=$('#burger');
+bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);};
+nav.addEventListener('click',e=>{if(e.target.tagName=='A'){nav.classList.remove('open');bg.setAttribute('aria-expanded',false);}});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#f-nome').value.trim();if(!n){$('#f-nome').focus();$('#f-note').textContent='Informe seu nome para continuar.';return;}
+ const t=`Olá, I.G.R! Meu nome é ${n}, de ${$('#f-cidade').value.trim()||'Campo Grande'}.\nTenho interesse em: ${$('#f-tipo').value}.\n${$('#f-msg').value.trim()}`;
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+ const go=$('#f-go');go.href=url;go.hidden=false;$('#f-note').textContent='Mensagem pronta! Toque no botão acima para abrir o WhatsApp.';
+ try{const w=window.open(url,'_blank','noopener');if(w)$('#f-note').textContent='Abrimos o WhatsApp em outra aba. Se não abriu, toque no botão acima.';}catch(_){}
+});
+}
+</script>
+<script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
