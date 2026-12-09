@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Visitas · Clicou Web</title>
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Visitas">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0e14;--card:#141a24;--line:rgba(255,255,255,.09);--ink:#eef2fb;--muted:#93a0b5;--g:#22c55e;--g2:#4fd996}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{max-width:620px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px 30px}
+  h1,.big{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.02em}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem}
+  .brand .mk{width:34px;height:34px;border-radius:10px;background:var(--g);color:#04120a;display:grid;place-items:center;transform:rotate(-6deg);font-size:1rem}
+  .refresh{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .refresh:active{transform:scale(.97)}
+  .refresh svg{width:16px;height:16px}
+  .hero{background:linear-gradient(135deg,#132019,#0f1620);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:10px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-30px;top:-30px;width:160px;height:160px;background:radial-gradient(circle,rgba(34,197,94,.25),transparent 65%)}
+  .hero .lbl{color:var(--muted);font-size:.95rem}
+  .hero .num{font-family:'Bricolage Grotesque';font-weight:800;font-size:3.4rem;line-height:1;margin-top:6px;background:linear-gradient(180deg,#fff,#9fe9bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .note{background:#2a1f12;border:1px solid #5a4327;color:#ffd98a;border-radius:14px;padding:14px 16px;font-size:.9rem;margin:12px 0;line-height:1.45;display:none}
+  .note a{color:#ffd98a;font-weight:700}
+  .list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .row .ic{width:40px;height:40px;border-radius:11px;background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.3);display:grid;place-items:center;flex:0 0 auto;font-weight:800;color:var(--g2);font-family:'Bricolage Grotesque'}
+  .row .nm{flex:1;min-width:0}
+  .row .nm b{font-size:1rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .nm span{color:var(--muted);font-size:.8rem}
+  .row .val{text-align:right;flex:0 0 auto}
+  .row .val b{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem}
+  .row .val span{display:block;color:var(--muted);font-size:.72rem}
+  .row.loading .val b{color:var(--muted);font-weight:500;font-size:1rem}
+  .foot{text-align:center;color:var(--muted);font-size:.82rem;margin-top:22px}
+  .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mk">C</span> Visitas · Clicou Web</div>
+    <button class="refresh" id="rf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg> Atualizar</button>
+  </div>
+
+  <div class="hero">
+    <div class="lbl">Total de visitas</div>
+    <div class="num" id="total">—</div>
+    <div class="sub" id="totalsub">Somando todos os seus sites</div>
+  </div>
+
+  <div class="note" id="note">
+    O contador público ainda não está liberado. Entre no painel do GoatCounter em
+    <a href="https://clicouweb.goatcounter.com/settings/main" target="_blank" rel="noopener">Settings</a>,
+    marque a opção <b>“Allow adding visitor counts to your website”</b> e salve. Depois toque em Atualizar.
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div class="foot" id="foot">Dados do GoatCounter · atualiza a cada ~1h</div>
+</div>
+
+<script>
+const GC='https://clicouweb.goatcounter.com/counter/';
+const SITES=[
+  {n:'Vitrine dos sites',p:'/sites/'},
+  {n:'Portfólio (home)',p:'/'},
+  {n:'Pizzaria Dona Lenha',p:'/dona-lenha/'},
+  {n:'I.G.R Estruturas',p:'/igr/'},
+  {n:'K5 Instalações',p:'/k5-instalacoes/'},
+  {n:'Embelleza Pet',p:'/embelleza-pet/'},
+  {n:'Sorrix Odontologia',p:'/sorrix/'},
+  {n:'Bellas Patas',p:'/bellas-patas/'},
+  {n:'Pet Shop Lessy',p:'/pet-shop-lessy/'},
+  {n:'Fire Burguer',p:'/fire-burguer/'},
+  {n:'Iran Nogueira',p:'/iran-nogueira/'},
+  {n:'Clicou Prospect',p:'/clicou-prospect/'}
+];
+const fmt=n=>new Intl.NumberFormat('pt-BR').format(n);
+const toNum=s=>parseInt(String(s).replace(/[^0-9]/g,''),10)||0;
+const list=document.getElementById('list');
+const note=document.getElementById('note');
+
+function render(initial){
+  list.innerHTML='';
+  SITES.forEach((s,i)=>{
+    const el=document.createElement('div');
+    el.className='row loading';el.dataset.i=i;
+    el.innerHTML='<div class="ic">'+s.n.charAt(0)+'</div><div class="nm"><b>'+s.n+'</b><span>'+s.p+'</span></div><div class="val"><b>…</b><span>visitas</span></div>';
+    list.appendChild(el);
+  });
+}
+async function count(path){
+  const url=GC+encodeURIComponent(path)+'.json';
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok) throw new Error(r.status);
+  const j=await r.json();
+  return toNum(j.count);
+}
+async function load(){
+  render();note.style.display='none';
+  const rf=document.getElementById('rf');rf.querySelector('svg').classList.add('spin');
+  let total=0, anyFail=false, got=false;
+  const rows=[...list.children];
+  await Promise.all(SITES.map(async (s,i)=>{
+    const row=rows[i];
+    try{
+      const c=await count(s.p);
+      total+=c;got=true;
+      row.classList.remove('loading');
+      row.querySelector('.val b').textContent=fmt(c);
+    }catch(e){
+      anyFail=true;
+      row.querySelector('.val b').textContent='—';
+    }
+  }));
+  // sort by value desc
+  rows.sort((a,b)=>toNum(b.querySelector('.val b').textContent)-toNum(a.querySelector('.val b').textContent));
+  rows.forEach(r=>list.appendChild(r));
+  document.getElementById('total').textContent=got?fmt(total):'—';
+  rf.querySelector('svg').classList.remove('spin');
+  if(!got && anyFail){note.style.display='block';}
+  document.getElementById('foot').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · dados do GoatCounter';
+}
+document.getElementById('rf').addEventListener('click',load);
+load();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
