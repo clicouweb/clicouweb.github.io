@@ -4,147 +4,179 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clicou Web · Sites que já criei</title>
-<meta name="description" content="Portfólio da Clicou Web — alguns dos sites que já criei para negócios reais. Clique e veja cada um funcionando.">
+<meta name="description" content="Portfólio da Clicou Web — sites reais, no ar, para negócios de verdade. Toque e veja cada um funcionando.">
 <meta property="og:title" content="Clicou Web · Sites que já criei">
-<meta property="og:description" content="Clique e veja cada site funcionando de verdade.">
-<meta name="theme-color" content="#16151A">
+<meta property="og:description" content="Sites reais, no ar. Toque e veja cada um funcionando.">
+<meta name="theme-color" content="#07070b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--paper:#F2EFE8;--card:#FFF;--ink:#17161B;--ink2:#2b2a31;--muted:#6a6872;--line:rgba(23,22,27,.12);--line2:rgba(23,22,27,.07);--wa:#1a9d5a;--wa-d:#148049}
+  :root{
+    --bg:#07070b; --card:#121119; --card2:#171622;
+    --ink:#f4f3fa; --muted:#9795aa; --line:rgba(255,255,255,.09);
+    --wa:#22c55e; --wa-d:#16a34a; --maxw:860px;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-  h1,h2,.disp{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.05}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  h1,h2,h3,.disp{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02}
 
-  .hero{background:radial-gradient(90% 130% at 50% -15%,#2a2433,#141319);color:#fff;text-align:center;padding:40px 22px 36px}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.45rem}
-  .brand .mk{width:38px;height:38px;border-radius:11px;background:#fff;color:#17161B;display:grid;place-items:center;font-size:1.15rem;transform:rotate(-6deg)}
-  .hero h1{font-size:clamp(1.95rem,6.6vw,2.9rem);margin:20px auto 0;max-width:15ch}
-  .hero h1 .g{color:#4fd996}
-  .hero p{color:#c6c3cf;margin:14px auto 0;max-width:40ch;font-size:1.02rem}
-  .count{display:inline-flex;align-items:center;gap:9px;margin-top:22px;background:rgba(79,217,150,.14);border:1px solid rgba(79,217,150,.45);color:#8df0bd;font-weight:600;font-size:.9rem;padding:9px 17px;border-radius:999px}
-  .count b{color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.05rem}
-  .cbar{display:flex;gap:5px;align-items:center;padding:9px 12px;background:#fff;border-bottom:1px solid var(--line2)}
-  .cbar span{width:8px;height:8px;border-radius:50%;background:#dcd9d0}
+  /* ambient background glow */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(60% 50% at 20% 0%,rgba(34,197,94,.14),transparent 60%),
+    radial-gradient(55% 45% at 85% 10%,rgba(124,92,255,.16),transparent 60%),
+    radial-gradient(60% 50% at 50% 100%,rgba(255,122,47,.10),transparent 60%);
+    animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{to{filter:hue-rotate(20deg)}}
+  @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 
-  .grid{display:grid;gap:18px;padding:12px 0 8px}
-  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
-  .site{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(23,22,27,.5);transition:transform .18s,box-shadow .18s}
-  .site:hover,.site:active{transform:translateY(-4px);box-shadow:0 22px 40px -22px rgba(23,22,27,.55)}
-  .site .thumb{aspect-ratio:1280/640;overflow:hidden;background:#e8e4da}
-  .site .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center}
-  .site .tile{aspect-ratio:1280/640;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,#3a4a63,#161d2b);color:#fff}
-  .site .tile svg{width:46px;height:46px;opacity:.95}
-  .site .info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px}
-  .site .info h2{font-size:1.15rem}
-  .site .info p{color:var(--muted);font-size:.86rem;margin-top:2px}
-  .site .open{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;color:#fff;background:var(--wa);padding:9px 15px;border-radius:999px}
-  .site:hover .open{background:var(--wa-d)}
+  /* hero */
+  .hero{text-align:center;padding:62px 20px 30px}
+  .chip{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.88rem;color:#cfcddd;font-weight:500;backdrop-filter:blur(6px)}
+  .chip b{color:#fff;font-family:'Bricolage Grotesque';font-weight:800}
+  .chip .d{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 12px var(--wa)}
+  .hero h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:24px auto 0;max-width:15ch;background:linear-gradient(180deg,#fff,#c7c5d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:40ch;margin:20px auto 0}
+  .brandline{display:inline-flex;align-items:center;gap:9px;margin-bottom:6px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.05rem;color:#fff}
+  .brandline .mk{width:30px;height:30px;border-radius:9px;background:var(--wa);color:#04120a;display:grid;place-items:center;transform:rotate(-6deg);font-size:.95rem}
 
-  .cta{text-align:center;margin:26px 0 10px;background:var(--ink);color:#fff;border-radius:20px;padding:34px 24px}
-  .cta h2{font-size:1.5rem}
-  .cta p{color:#c7c4cf;margin:10px 0 20px;font-size:1rem}
-  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;background:var(--wa);color:#fff;padding:15px 26px;border-radius:14px;font-size:1.02rem}
-  .btn:hover{background:var(--wa-d)}
+  /* featured mockup */
+  .feature{padding:30px 20px 10px}
+  .feature .win{max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;background:#0c0c13;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03),0 20px 80px -20px rgba(34,197,94,.25)}
+  .feature .bar{display:flex;align-items:center;gap:7px;padding:12px 15px;background:#14131c;border-bottom:1px solid var(--line)}
+  .feature .bar i{width:11px;height:11px;border-radius:50%;background:#2c2b3a}
+  .feature .bar i:first-child{background:#ff5f57}.feature .bar i:nth-child(2){background:#febc2e}.feature .bar i:nth-child(3){background:#28c840}
+  .feature .bar .url{margin-left:12px;flex:1;background:#0a0a10;border:1px solid var(--line);border-radius:8px;font-size:.78rem;color:#8d8ba0;padding:6px 14px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .feature .shot{position:relative;display:block}
+  .feature .shot img{width:100%;display:block}
+  .feature .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:760px;margin:16px auto 0;padding:0 4px}
+  .feature .cap h2{font-size:1.35rem}
+  .feature .cap p{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .feature .cap .go{flex:0 0 auto;background:var(--wa);color:#04120a;font-weight:700;padding:11px 20px;border-radius:999px;font-size:.92rem;box-shadow:0 10px 26px -8px rgba(34,197,94,.7)}
+
+  /* section label */
+  .lbl{text-align:center;color:var(--muted);font-size:.95rem;margin:44px 0 22px;position:relative}
+  .lbl::before,.lbl::after{content:"";position:absolute;top:50%;width:26%;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+  .lbl::before{left:0;background:linear-gradient(90deg,transparent,var(--line))}
+  .lbl::after{right:0;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* grid */
+  .grid{display:grid;gap:18px;padding:0 0 10px}
+  @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+  .site{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .site:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.22);box-shadow:0 26px 50px -24px rgba(0,0,0,.85)}
+  .site .cbar{display:flex;gap:5px;align-items:center;padding:9px 13px;background:#14131c;border-bottom:1px solid var(--line)}
+  .site .cbar span{width:8px;height:8px;border-radius:50%;background:#2c2b3a}
+  .site .thumb{aspect-ratio:1280/720;overflow:hidden;background:#0c0c13}
+  .site .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .site:hover .thumb img{transform:scale(1.06)}
+  .site .tile{aspect-ratio:1280/720;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 0%,#2b3550,#13192a);color:#aab4d0}
+  .site .tile svg{width:46px;height:46px}
+  .site .info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px}
+  .site .info h3{font-size:1.1rem}
+  .site .info p{color:var(--muted);font-size:.84rem;margin-top:2px}
+  .site .open{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.84rem;color:var(--wa);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);padding:8px 14px;border-radius:999px}
+  .site:hover .open{background:var(--wa);color:#04120a}
+
+  /* cta */
+  .cta{text-align:center;margin:40px 0 14px;border:1px solid var(--line);border-radius:22px;padding:44px 24px;background:
+    radial-gradient(90% 120% at 50% 0%,rgba(34,197,94,.14),transparent 60%),var(--card)}
+  .cta h2{font-size:clamp(1.6rem,4.5vw,2.2rem);max-width:18ch;margin:0 auto}
+  .cta p{color:var(--muted);margin:12px auto 22px;font-size:1.05rem;max-width:40ch}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:var(--wa);color:#04120a;padding:16px 28px;border-radius:14px;font-size:1.05rem;box-shadow:0 14px 34px -10px rgba(34,197,94,.7);transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px);background:#2ee06a}
   .btn svg{width:20px;height:20px}
 
-  footer{text-align:center;padding:26px 0 46px;color:var(--muted);font-size:.9rem}
-  footer a{color:var(--wa-d);font-weight:600}
-  .hero{position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;left:50%;top:-45%;width:540px;height:540px;transform:translateX(-50%);background:radial-gradient(circle,rgba(79,217,150,.20),transparent 62%);pointer-events:none}
-  .hero>*{position:relative;z-index:1}
-  .site .thumb img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-  .site:hover .thumb img{transform:scale(1.05)}
-  .rv{opacity:0;transform:translateY(18px)}
-  .rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  footer{text-align:center;padding:26px 0 48px;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--wa);font-weight:600}
+
+  .rv{opacity:0;transform:translateY(20px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.site .thumb img,.site:hover .thumb img{transition:none;transform:none}}
-  .grid .feat{grid-column:1/-1;position:relative}
-  .feat .cbar{padding:11px 14px}.feat .cbar span{width:9px;height:9px}
-  .feat .thumb{aspect-ratio:1280/560}
-  @media(min-width:620px){.feat .thumb{aspect-ratio:1280/430}}
-  .feat .info{padding:18px 20px}
-  .feat .info h2{font-size:1.5rem}
-  .feat .tagd{position:absolute;top:0;left:0;z-index:2;margin:11px;background:var(--wa);color:#fff;font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(26,157,90,.8)}
 </style>
 </head>
 <body>
+
 <header class="hero">
-  <div class="brand"><span class="mk">C</span>Clicou Web</div>
-  <h1>Dá uma olhada no que eu já <span class="g">coloquei no ar</span>.</h1>
-  <p>Sites de verdade, pra negócios de verdade. Toque em qualquer um e veja funcionando.</p>
-  <span class="count"><b>9</b> sites no ar</span>
+  <div class="brandline rv"><span class="mk">C</span> Clicou Web</div>
+  <div style="height:6px"></div>
+  <span class="chip rv"><span class="d"></span> <b>9</b> sites no ar, de verdade</span>
+  <h1 class="rv">Dá uma olhada no que eu já coloquei no ar.</h1>
+  <p class="rv">Sites reais, de negócios reais. Toque em qualquer um e veja funcionando agora.</p>
 </header>
 
-<div class="wrap">
+<section class="feature rv">
+  <a class="win" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
+    <div class="bar"><i></i><i></i><i></i><span class="url">clicouweb.github.io/dona-lenha</span></div>
+    <div class="shot"><img src="../img/work/dona-lenha.jpg" alt="Site da Pizzaria e Açaí Dona Lenha"></div>
+  </a>
+  <div class="cap">
+    <div><h2>Pizzaria Dona Lenha</h2><p>Pizzaria, açaí e almoço · Campo Grande/MS</p></div>
+    <a class="go" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">Ver ao vivo</a>
+  </div>
+</section>
 
-  <main class="grid" style="padding-top:22px">
-    <a class="site rv feat" href="https://clicouweb.github.io/dona-lenha/" target="_blank" rel="noopener">
-      <span class="tagd">Destaque</span>
-      <div class="cbar"><span></span><span></span><span></span></div>
-      <div class="thumb"><img src="../img/work/dona-lenha.jpg" alt="Site da Pizzaria e Açaí Dona Lenha" loading="lazy"></div>
-      <div class="info"><div><h2>Pizzaria Dona Lenha</h2><p>Pizzaria, açaí e almoço · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
-    </a>
+<div class="wrap">
+  <div class="lbl rv">e tem muito mais no ar</div>
+  <main class="grid">
     <a class="site rv" href="https://irannogueira.com.br" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/iran.jpg" alt="Site do cantor Iran Nogueira" loading="lazy"></div>
-      <div class="info"><div><h2>Iran Nogueira</h2><p>Cantor sertanejo · site oficial</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Iran Nogueira</h3><p>Cantor sertanejo · site oficial</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/fire-burguer/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/fire-burguer.jpg" alt="Site da Fire Burguer" loading="lazy"></div>
-      <div class="info"><div><h2>Fire Burguer</h2><p>Hamburgueria · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Fire Burguer</h3><p>Hamburgueria · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/k5-instalacoes/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/k5-instalacoes.jpg" alt="Site da K5 Instalações" loading="lazy"></div>
-      <div class="info"><div><h2>K5 Instalações</h2><p>Ar-condicionado e elétrica · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>K5 Instalações</h3><p>Ar-condicionado e elétrica · Guarulhos/SP</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/embelleza-pet/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/embelleza-pet.jpg" alt="Site da Embelleza Pet" loading="lazy"></div>
-      <div class="info"><div><h2>Embelleza Pet</h2><p>Banho e tosa · São Paulo/SP</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Embelleza Pet</h3><p>Banho e tosa · São Paulo/SP</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/sorrix/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/sorrix.jpg" alt="Site da clínica Sorrix" loading="lazy"></div>
-      <div class="info"><div><h2>Sorrix Odontologia</h2><p>Clínica odontológica · Arujá/SP</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Sorrix Odontologia</h3><p>Clínica odontológica · Arujá/SP</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/bellas-patas/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/bellas-patas.jpg" alt="Site do Bellas Patas" loading="lazy"></div>
-      <div class="info"><div><h2>Bellas Patas</h2><p>Pet shop, banho e tosa</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Bellas Patas</h3><p>Pet shop, banho e tosa</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://clicouweb.github.io/pet-shop-lessy/" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="thumb"><img src="../img/work/pet-shop-lessy.jpg" alt="Site do Pet Shop Lessy" loading="lazy"></div>
-      <div class="info"><div><h2>Pet Shop Lessy</h2><p>Pet shop e banho · Arujá/SP</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>Pet Shop Lessy</h3><p>Pet shop e banho · Arujá/SP</p></div><span class="open">Abrir</span></div>
     </a>
     <a class="site rv" href="https://igr-estruturas.netlify.app" target="_blank" rel="noopener">
       <div class="cbar"><span></span><span></span><span></span></div>
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></div>
-      <div class="info"><div><h2>I.G.R Estruturas</h2><p>Estruturas metálicas e construção · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
+      <div class="info"><div><h3>I.G.R Estruturas</h3><p>Estruturas metálicas · Campo Grande/MS</p></div><span class="open">Abrir</span></div>
     </a>
   </main>
 
-  <section class="cta">
+  <section class="cta rv">
     <h2>Quer um site assim pro seu negócio?</h2>
-    <p>Me chama no WhatsApp e eu te mostro uma demonstração grátis.</p>
+    <p>Me chama no WhatsApp que eu te mostro uma demonstração grátis, sem compromisso.</p>
     <a class="btn" href="https://wa.me/5567992431483?text=Ol%C3%A1!%20Vi%20os%20sites%20da%20Clicou%20Web%20e%20quero%20um%20pro%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
       Falar no WhatsApp
     </a>
   </section>
 
-  <footer>
-    Clicou Web · Criação de sites · <a href="https://www.instagram.com/clicouweb" target="_blank" rel="noopener">@clicouweb</a>
-  </footer>
-
+  <footer>Clicou Web · Criação de sites · <a href="https://www.instagram.com/clicouweb" target="_blank" rel="noopener">@clicouweb</a></footer>
 </div>
+
 <script>
 (function(){
   var els=[].slice.call(document.querySelectorAll('.rv'));
