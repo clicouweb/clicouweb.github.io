@@ -42,7 +42,7 @@ img{display:block;max-width:100%}
 .logo-badge{display:block;width:auto}
 .nav-badge{height:62px;transition:height .5s}
 header.scrolled .nav-badge{height:52px}
-.hero-badge{height:108px;margin-bottom:22px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.42))}
+.hero-badge{height:142px;margin-bottom:24px;filter:drop-shadow(0 8px 22px rgba(0,0,0,.42))}
 .card-badge{height:132px;margin:0 auto 22px;position:relative;z-index:2;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3))}
 .foot-badge{height:78px;margin-bottom:20px}
 .mnav-badge{height:130px;margin-bottom:18px}
@@ -52,7 +52,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s,
 header.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 10px 40px rgba(67,10,23,.07)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;max-width:1280px;margin:0 auto;transition:padding .5s}
 header.scrolled .nav{padding:12px 32px}
-.brand{display:flex;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:15px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+header.scrolled .brand{opacity:1;visibility:visible}
 .brand .logo-lockup{gap:5px}
 .brand .logo-lockup img{height:46px;transition:height .5s}
 header.scrolled .brand .logo-lockup img{height:40px}
