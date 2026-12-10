@@ -188,6 +188,11 @@ section{position:relative}
 .ct-list li{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--cream);font-size:.96rem}
 .ct-list li .ci{width:20px;height:20px;color:var(--gold-soft);flex-shrink:0}
 .ct-list li .ci svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.4;fill:none}
+.ct-list li a{color:inherit;border-bottom:1px solid var(--line);transition:border-color .25s,color .25s}
+.ct-list li a:hover{color:var(--gold-soft);border-color:var(--gold)}
+.map-wrap{margin-top:32px;border:1px solid var(--line);height:230px;position:relative;overflow:hidden;filter:grayscale(.35) contrast(1.05) brightness(.95)}
+.map-wrap iframe{width:100%;height:100%;border:0;display:block}
+.map-wrap::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(191,160,106,.18);pointer-events:none}
 .ct-card{background:var(--ink);border:1px solid var(--line);padding:42px 38px;text-align:center;position:relative}
 .ct-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(191,160,106,.18);pointer-events:none}
 .ct-card .mono{width:56px;height:56px;border:1px solid var(--gold);color:var(--gold-soft);margin:0 auto 20px;
@@ -418,10 +423,13 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
       <h2>Vamos conversar sobre o seu caso</h2>
       <p>A primeira conversa é o passo mais importante. Entre em contato para um atendimento personalizado e sigiloso, onde quer que você esteja no Brasil.</p>
       <ul class="ct-list">
-        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Atendimento em todo o Brasil · base em São Paulo</li>
+        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Engenheiro+Caetano+%C3%81lvares%2C+530+-+Casa+Verde%2C+S%C3%A3o+Paulo+-+SP%2C+02520-310" target="_blank" rel="noopener">Av. Eng. Caetano Álvares, 530 — Casa Verde, São Paulo/SP · CEP 02520-310</a></li>
         <li><span class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> Atendimento das 9h às 18h30 · plantão criminal sem horário fixo</li>
-        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-7-8-3z"/></svg></span> Consultoria preventiva e condução de processos</li>
+        <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-7-8-3z"/></svg></span> Atendimento presencial, on-line e em todo o Brasil</li>
       </ul>
+      <div class="map-wrap">
+        <iframe title="Localização do escritório" loading="lazy" src="https://www.google.com/maps?q=Avenida+Engenheiro+Caetano+%C3%81lvares,+530+-+Casa+Verde,+S%C3%A3o+Paulo+-+SP,+02520-310&output=embed"></iframe>
+      </div>
     </div>
     <div class="ct-card rv">
       <div class="mono">A</div>
@@ -461,8 +469,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
         <h4>Contato</h4>
         <a href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">Falar no WhatsApp</a>
         <a href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener">Instagram</a>
-        <span>Atendimento das 9h às 18h30</span>
-        <span>Plantão criminal · todo o Brasil</span>
+        <span>Av. Eng. Caetano Álvares, 530 · Casa Verde, SP</span>
+        <span>Atendimento das 9h às 18h30 · plantão criminal</span>
       </div>
     </div>
     <div class="foot-bottom">
