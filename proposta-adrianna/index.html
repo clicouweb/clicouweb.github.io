@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta · Site Profissional — Adriana Antunes Advocacia</title>
+<meta name="description" content="Proposta de site profissional para Adriana Antunes Advocacia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#7a182b;--wine-d:#5a0f1f;--wine-dd:#430a17;--wine-deep:#2c0610;
+  --paper:#ffffff;--paper-2:#faf6f4;--ink:#1f1014;--muted:#7a6670;--line:#eedfe3;--line-d:#742336;
+  --cream:#f8efe3;--cream-dim:#ddbfc4;--gold:#c8a24e;--gold-2:#eccf86;--gold-d:#9e7a2e;
+  --gold-grad:linear-gradient(120deg,#f3dd98,#d9b45e 42%,#b4852d 72%,#eccf86);
+  --wa:#1f9d57;--wa-2:#25b765;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.08}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--gold-2);display:inline-flex;align-items:center;gap:.7em}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+
+/* hero */
+.top{background:linear-gradient(158deg,#6f1526,#430a17 70%,#2c0610);color:var(--cream);padding:66px 0 72px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-6%;top:-20%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(228,200,121,.14),transparent 65%)}
+.top .wrap{position:relative;z-index:2}
+.brandline{display:flex;align-items:center;justify-content:space-between;margin-bottom:46px;flex-wrap:wrap;gap:14px}
+.brandline .cw{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#fff;font-weight:600;letter-spacing:.02em}
+.brandline .cw span{display:block;font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
+.brandline .date{font-size:.78rem;color:var(--cream-dim);letter-spacing:.04em}
+.top h1{font-size:clamp(2.3rem,5vw,3.6rem);color:#fff;margin:22px 0 10px}
+.top .for{font-size:1.1rem;color:var(--gold-2);font-family:'Cormorant Garamond',serif;font-style:italic}
+.top p.sub{color:var(--cream-dim);font-weight:300;max-width:52ch;margin-top:18px}
+
+/* sections */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(1.8rem,3.6vw,2.6rem);color:var(--wine);margin:14px 0 8px}
+.sec .lead{color:var(--muted);font-weight:300;margin-bottom:34px;max-width:60ch}
+
+/* incluído grid */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.feat div{background:var(--paper);padding:24px 26px;display:flex;gap:14px;align-items:flex-start}
+.feat .ck{width:22px;height:22px;flex-shrink:0;color:var(--gold-d);margin-top:2px}
+.feat .ck svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.6;fill:none}
+.feat b{font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;color:var(--ink);display:block;margin-bottom:3px}
+.feat span{font-size:.86rem;color:var(--muted);font-weight:300}
+
+/* preview */
+.prev{background:var(--paper-2)}
+.prevbox{border:1px solid var(--line);box-shadow:0 20px 60px rgba(67,10,23,.12);background:#fff;border-radius:4px;overflow:hidden}
+.prevbar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#f1ecea;border-bottom:1px solid var(--line)}
+.prevbar i{width:11px;height:11px;border-radius:50%;background:#d8c9cd;display:block}
+.prevbar .u{margin-left:12px;font-size:.76rem;color:var(--muted)}
+.prevframe{position:relative;width:100%;height:520px;overflow:hidden;background:#2c0610}
+.prevframe iframe{position:absolute;top:0;left:0;width:1440px;height:1040px;border:0;transform:scale(.722);transform-origin:top left}
+.viewbtn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--gold-grad);color:var(--wine-dd);padding:14px 28px;border-radius:2px;font-weight:600;font-size:.9rem;transition:transform .25s,box-shadow .25s;box-shadow:0 8px 24px rgba(200,162,78,.3)}
+.viewbtn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,162,78,.42)}
+
+/* investimento */
+.invest{background:linear-gradient(158deg,#7a182b,#430a17);color:var(--cream);text-align:center;padding:72px 0}
+.invest .eyebrow{color:var(--gold-2);justify-content:center;margin-bottom:18px}
+.invest h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:10px}
+.invest .price{font-family:'Cormorant Garamond',serif;font-size:clamp(3.6rem,9vw,5.6rem);color:transparent;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;line-height:1;margin:24px 0 6px;font-weight:700}
+.invest .once{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim)}
+.invest .inc{max-width:620px;margin:30px auto 0;color:var(--cream-dim);font-weight:300;font-size:.96rem}
+.invest .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.invest .tags span{border:1px solid var(--line-d);color:var(--gold-2);font-size:.76rem;padding:8px 16px;border-radius:40px;letter-spacing:.04em}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:10px}
+.step{border-top:2px solid var(--line);padding-top:22px;position:relative}
+.step::before{content:"";position:absolute;top:-2px;left:0;width:46px;height:2px;background:var(--gold-grad)}
+.step .n{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-d);font-size:1.05rem}
+.step h3{font-size:1.3rem;color:var(--wine);margin:10px 0 8px}
+.step p{font-size:.9rem;color:var(--muted);font-weight:300}
+
+/* cta final */
+.final{text-align:center;padding:72px 0}
+.final h2{color:var(--wine);margin-bottom:12px}
+.final p{color:var(--muted);font-weight:300;max-width:50ch;margin:0 auto 28px}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;padding:16px 32px;border-radius:2px;font-weight:600;font-size:.95rem;transition:background .25s,transform .25s;box-shadow:0 8px 24px rgba(31,157,87,.28)}
+.wa-btn:hover{background:var(--wa-2);transform:translateY(-2px)}
+.wa-btn svg{width:19px;height:19px;fill:#fff}
+
+footer{background:var(--wine-deep);color:var(--cream-dim);padding:40px 0;text-align:center;font-size:.82rem;font-weight:300}
+footer b{font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.2rem;display:block;margin-bottom:6px;font-weight:600}
+footer .gold{font-weight:500}
+
+@media(max-width:760px){
+  .feat{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .prevframe{height:360px}
+  .prevframe iframe{transform:scale(.47)}
+  .sec{padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="cw">Clicou Web<span>Criação de Sites</span></div>
+      <div class="date">Proposta comercial</div>
+    </div>
+    <span class="eyebrow">Proposta de site profissional</span>
+    <h1>Site de Advocacia<br>sob medida</h1>
+    <div class="for">para Adriana Antunes Advocacia — OAB/SP · OAB/DF</div>
+    <p class="sub">Um site profissional, elegante e preparado para transformar visitantes em clientes — com a identidade da Dra. Adriana e atendimento direto pelo WhatsApp.</p>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold-d)">O que está incluído</span>
+    <h2>Tudo o que o site entrega</h2>
+    <p class="lead">Um site completo de página única (one page), rápido e responsivo, pronto para ser acessado de qualquer celular ou computador.</p>
+    <div class="feat">
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Design premium e exclusivo</b><span>Identidade visual própria em vinho e dourado, com a logo ACA aplicada.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Abertura cinematográfica</b><span>Hero de impacto com foto profissional e apresentação da advogada.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Áreas de atuação</b><span>Empresarial, Cível, Família, Criminal e Contratos, bem apresentadas.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Seção “Sobre” e método</b><span>Texto profissional que transmite confiança e proximidade.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>WhatsApp integrado</b><span>Botões em vários pontos que abrem a conversa direto com a Dra.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Contato completo</b><span>E-mail, Instagram, endereço e mapa de localização do escritório.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>100% responsivo</b><span>Perfeito no celular, tablet e computador — onde o cliente estiver.</span></div></div>
+      <div><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Hospedagem e publicação</b><span>Site no ar, com contador de visitas e otimização para buscadores.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec prev">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold-d)">Prévia</span>
+    <h2>Veja o site pronto</h2>
+    <p class="lead">O site já está criado e no ar. Role a prévia abaixo ou abra em tela cheia.</p>
+    <div class="prevbox">
+      <div class="prevbar"><i></i><i></i><i></i><span class="u">clicouweb.github.io/adrianna-antunes</span></div>
+      <div class="prevframe"><iframe src="https://clicouweb.github.io/adrianna-antunes/" title="Prévia do site" loading="lazy"></iframe></div>
+    </div>
+    <a class="viewbtn" href="https://clicouweb.github.io/adrianna-antunes/" target="_blank" rel="noopener">Abrir o site completo →</a>
+  </div>
+</section>
+
+<section class="invest">
+  <div class="wrap">
+    <span class="eyebrow">Investimento</span>
+    <h2>Valor do site</h2>
+    <div class="price">R$ 1.500,00</div>
+    <div class="once">Valor único · site completo e publicado</div>
+    <p class="inc">Inclui a criação completa do site, a aplicação da identidade visual e da logo, os textos, a publicação no ar e a hospedagem — pronto para apresentar aos clientes.</p>
+    <div class="tags">
+      <span>Criação completa</span>
+      <span>Logo aplicada</span>
+      <span>Publicação e hospedagem</span>
+      <span>Responsivo</span>
+      <span>WhatsApp integrado</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold-d)">Como funciona</span>
+    <h2>Simples e rápido</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Aprovação</h3><p>A Dra. revisa o site e aprova — ou pede os ajustes que desejar.</p></div>
+      <div class="step"><span class="n">02</span><h3>Ajustes finais</h3><p>Aplicamos textos, fotos e detalhes finais conforme a preferência dela.</p></div>
+      <div class="step"><span class="n">03</span><h3>No ar</h3><p>O site fica publicado e pronto para divulgar e receber clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="gold" style="-webkit-text-fill-color:initial;color:var(--wine)">Vamos deixar no ar?</h2>
+    <p>Qualquer ajuste no site ou dúvida sobre a proposta, é só chamar.</p>
+    <a class="wa-btn" href="https://wa.me/5567992431483" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.057 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.563-5.338 11.896-11.9 11.896a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.516 5.26l-.999 3.648 3.472-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Falar com a Clicou Web
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Clicou Web</b>
+    <span class="gold" style="color:var(--gold-2)">Criação de sites profissionais</span>
+    <p style="margin-top:8px;color:var(--cream-dim)">Proposta exclusiva para Adriana Antunes Advocacia.</p>
+  </div>
+</footer>
+
+</body>
+</html>
