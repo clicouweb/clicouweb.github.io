@@ -48,6 +48,15 @@ img{display:block;max-width:100%}
 
 /* logo */
 .logo-img{display:block;height:40px;width:auto}
+.logo-lockup{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:7px}
+.logo-lockup img{display:block;width:auto}
+.logo-word{font-family:'Cormorant Garamond',serif;font-weight:600;text-transform:uppercase;letter-spacing:.46em;padding-left:.46em;line-height:1}
+.hero-lockup{margin-bottom:26px}
+.hero-lockup img{height:88px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.3))}
+.hero-lockup .logo-word{font-size:1.05rem}
+.mnav .logo-lockup{margin-bottom:14px}
+.mnav .logo-lockup img{height:58px}
+.mnav .logo-lockup .logo-word{font-size:.82rem}
 
 /* ---------- NAV ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s,box-shadow .4s,padding .4s;border-bottom:1px solid transparent}
@@ -249,7 +258,7 @@ footer{background:var(--wine-dd);color:var(--cream-dim);padding:62px 0 34px}
 
 <div class="mnav" id="mnav">
   <button class="cl" onclick="document.getElementById('mnav').classList.remove('open')">×</button>
-  <img class="logo-img" src="img/logo-aca.png" alt="ACA — Adriana Antunes Advocacia">
+  <span class="logo-lockup"><img src="img/logo-aca.png" alt="Adriana Antunes Advocacia"><span class="logo-word gold">Advogada</span></span>
   <a href="#sobre" onclick="closeM()">Sobre</a>
   <a href="#areas" onclick="closeM()">Áreas de atuação</a>
   <a href="#metodo" onclick="closeM()">Método</a>
@@ -260,7 +269,10 @@ footer{background:var(--wine-dd);color:var(--cream-dim);padding:62px 0 34px}
 <section class="hero on-wine">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <img class="hero-logo" src="img/logo-aca.png" alt="Adriana Antunes Advocacia">
+      <span class="logo-lockup hero-lockup">
+        <img src="img/logo-aca.png" alt="Adriana Antunes Advocacia">
+        <span class="logo-word gold">Advogada</span>
+      </span>
       <span class="eyebrow">Advocacia personalizada</span>
       <h1>Adriana Antunes<span class="role">Advogada · OAB/SP · OAB/DF</span></h1>
       <p class="tagline">Diálogo antes do litígio.</p>
