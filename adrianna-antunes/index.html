@@ -197,6 +197,14 @@ header.scrolled .menu-btn{color:var(--wine)}
 .ct-card .cc a{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--cream);font-size:.86rem;transition:color .25s}
 .ct-card .cc a:hover{color:var(--gold-2)}
 .ct-card .cc a svg{width:16px;height:16px;fill:currentColor}
+.ct-card .social{display:flex;gap:12px;justify-content:center;margin-top:20px;position:relative;z-index:2}
+.ct-card .social a{width:44px;height:44px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;color:var(--cream);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.ct-card .social a:hover{background:var(--gold-grad);border-color:var(--gold);color:var(--wine-dd);transform:translateY(-2px)}
+.ct-card .social a svg{width:20px;height:20px;fill:currentColor}
+.foot-col .soc{display:flex;gap:14px;margin-top:4px}
+.foot-col .soc a{margin:0}
+.foot-col .soc a svg{width:19px;height:19px;fill:currentColor;display:block;opacity:.8;transition:opacity .25s}
+.foot-col .soc a:hover svg{opacity:1}
 .ct-card .oab{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-d);font-size:.72rem;letter-spacing:.1em;color:var(--gold-2);position:relative;z-index:2}
 
 /* Footer */
@@ -450,6 +458,11 @@ footer{background:var(--wine-deep);color:var(--cream-dim);padding:66px 0 34px}
           @adrianna.antunesadvocacia
         </a>
       </div>
+      <div class="social" aria-label="Siga nas redes">
+        <a href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1018.6 12 6.6 6.6 0 0012 5.4zm0 10.9A4.3 4.3 0 1116.3 12 4.3 4.3 0 0112 16.3zm6.8-11.2a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg></a>
+        <a href="https://www.facebook.com/289152558386556" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg></a>
+        <a href="https://www.threads.net/@adrianna.antunesadvocacia" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24"><path d="M12.19 24h-.01c-3.58-.02-6.33-1.2-8.18-3.51C2.35 18.44 1.5 15.59 1.47 12.01v-.02c.03-3.58.88-6.43 2.53-8.48C5.85 1.2 8.6.02 12.18 0h.01c2.75.02 5.04.73 6.83 2.1 1.68 1.29 2.86 3.13 3.51 5.47l-2.04.57c-1.1-3.96-3.9-5.98-8.3-6.02-2.91.02-5.11.94-6.54 2.72C4.31 6.5 3.62 8.91 3.59 12c.03 3.09.72 5.5 2.06 7.16 1.43 1.78 3.63 2.7 6.54 2.72 2.62-.02 4.36-.63 5.8-2.05 1.65-1.61 1.62-3.59 1.09-4.8-.31-.71-.87-1.3-1.63-1.75-.19 1.35-.62 2.45-1.28 3.27-.89 1.1-2.14 1.7-3.73 1.79-1.2.07-2.36-.22-3.26-.8-1.06-.69-1.69-1.74-1.75-2.96-.07-1.19.41-2.29 1.33-3.08.88-.76 2.12-1.21 3.58-1.29 1.07-.06 2.07-.01 3.02.14-.13-.74-.38-1.33-.75-1.76-.51-.59-1.31-.88-2.36-.89h-.03c-.84 0-1.99.23-2.72 1.32l-1.74-1.17c.98-1.45 2.57-2.26 4.48-2.26h.04c3.18.02 5.08 1.97 5.26 5.37.11.05.21.1.31.15 1.46.68 2.52 1.72 3.08 2.99.78 1.78.86 4.68-1.5 6.98-1.8 1.76-3.99 2.56-7.01 2.59z"/></svg></a>
+      </div>
       <div class="oab">OAB/SP 366.779 · OAB/DF 77.175</div>
     </div>
   </div>
@@ -475,6 +488,8 @@ footer{background:var(--wine-deep);color:var(--cream-dim);padding:66px 0 34px}
         <a href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:vildri@hotmail.com">vildri@hotmail.com</a>
         <a href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/289152558386556" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.threads.net/@adrianna.antunesadvocacia" target="_blank" rel="noopener">Threads</a>
         <span>Av. Eng. Caetano Álvares, 530 · Casa Verde, SP</span>
         <span>9h às 18h30 · plantão criminal</span>
       </div>
