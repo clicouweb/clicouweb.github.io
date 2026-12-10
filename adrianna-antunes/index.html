@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adriana Antunes · Advocacia</title>
-<meta name="description" content="Adriana Cristina Antunes — advogada. Advocacia personalizada e preventiva: diálogo antes do litígio. Direito Empresarial, Cível, Família, Criminal e Contratos. Atendimento em todo o Brasil.">
+<meta name="description" content="Adriana Antunes — advogada (OAB/SP e OAB/DF). Advocacia personalizada e preventiva: diálogo antes do litígio. Direito Empresarial, Cível, Família, Criminal e Contratos. Atendimento em todo o Brasil.">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:title" content="Adriana Antunes · Advocacia">
@@ -15,215 +15,190 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#14161b;
-  --ink-2:#1b1e25;
-  --ink-3:#232730;
-  --line:#2f3440;
-  --paper:#f4f2ec;
-  --mist:#b9bcc4;
-  --fog:#8c909b;
-  --cream:#e9e6df;
-  --wine:#9a2234;
-  --wine-2:#b73247;
-  --gold:#bfa06a;
-  --gold-soft:#cdb488;
+  --wine:#8e1f32;
+  --wine-d:#6d1424;
+  --wine-dd:#51101b;
+  --wine-l:#a8324a;
+  --paper:#ffffff;
+  --paper-2:#fbf7f5;
+  --ink:#241318;
+  --muted:#7a6670;
+  --line:#ecdde1;
+  --line-d:#833043;
+  --cream:#f7eee2;
+  --cream-dim:#e6ccce;
+  --gold:#c29a46;
+  --gold-2:#e4c879;
+  --gold-d:#9e7a2e;
   --wa:#1f9d57;
   --wa-2:#25b765;
+  --gold-grad:linear-gradient(130deg,#f0d794 0%,#d7b35d 40%,#b4852d 72%,#e8cb80 100%);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',sans-serif;
-  background:var(--ink);
-  color:var(--cream);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.08}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.eyebrow{
-  font-size:.74rem;letter-spacing:.26em;color:var(--gold-soft);
-  font-weight:500;display:inline-flex;align-items:center;gap:.7em;text-transform:uppercase;
-}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.6;display:inline-block}
+.gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;gap:.7em;color:var(--gold-d)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);display:inline-block}
+.on-wine .eyebrow{color:var(--gold-2)}
+
+/* logo */
+.logo-img{display:block;height:40px;width:auto}
 
 /* ---------- NAV ---------- */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  transition:background .4s ease,border-color .4s ease,padding .4s ease;
-  border-bottom:1px solid transparent;
-}
-header.scrolled{background:rgba(18,20,25,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;max-width:1180px;margin:0 auto;transition:padding .4s}
-header.scrolled .nav{padding:14px 28px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s,box-shadow .4s,padding .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(80,16,27,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1180px;margin:0 auto;transition:padding .4s}
+header.scrolled .nav{padding:12px 28px}
 .brand{display:flex;align-items:center;gap:13px}
-.brand .mono{
-  width:40px;height:40px;border:1px solid var(--gold);color:var(--gold-soft);
-  display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
-  position:relative;flex-shrink:0;
-}
-.brand .mono::after{content:"";position:absolute;inset:3px;border:1px solid rgba(191,160,106,.25)}
+.brand .logo-img{height:42px}
 .brand .bt{display:flex;flex-direction:column;line-height:1.05}
-.brand .bt b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;letter-spacing:.02em;color:#fff}
-.brand .bt span{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--fog)}
-nav.links{display:flex;align-items:center;gap:34px}
-nav.links a{font-size:.82rem;letter-spacing:.02em;color:var(--mist);transition:color .25s;position:relative}
+.brand .bt b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;letter-spacing:.03em;color:var(--cream);transition:color .4s}
+.brand .bt span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);transition:color .4s}
+header.scrolled .brand .bt b{color:var(--wine)}
+header.scrolled .brand .bt span{color:var(--muted)}
+nav.links{display:flex;align-items:center;gap:32px}
+nav.links a{font-size:.82rem;color:var(--cream-dim);transition:color .25s;position:relative}
 nav.links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:width .3s}
-nav.links a:hover{color:#fff}
 nav.links a:hover::after{width:100%}
-.wa-btn{
-  display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;
-  padding:11px 20px;border-radius:2px;font-size:.82rem;font-weight:500;letter-spacing:.01em;
-  transition:background .25s,transform .25s;border:0;cursor:pointer;
-}
+header.scrolled nav.links a{color:var(--muted)}
+nav.links a:hover,header.scrolled nav.links a:hover{color:var(--gold-d)}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;padding:11px 20px;border-radius:2px;font-size:.82rem;font-weight:500;transition:background .25s,transform .25s;border:0;cursor:pointer}
 .wa-btn:hover{background:var(--wa-2);transform:translateY(-1px)}
 .wa-btn svg{width:17px;height:17px;fill:currentColor}
-.menu-btn{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.menu-btn{display:none;background:none;border:0;color:var(--cream);cursor:pointer}
+header.scrolled .menu-btn{color:var(--wine)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:96px;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:
-    radial-gradient(1100px 620px at 78% 18%, rgba(154,34,52,.16), transparent 60%),
-    radial-gradient(760px 520px at 8% 86%, rgba(191,160,106,.08), transparent 60%);
-}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;width:100%}
-.hero-copy .eyebrow{margin-bottom:26px}
-.hero h1{font-size:clamp(3.1rem,7vw,5.9rem);color:#fff;letter-spacing:-.01em;margin-bottom:10px}
-.hero h1 .role{display:block;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:.42em;text-transform:uppercase;
-  font-family:'Inter',sans-serif;font-weight:300;color:var(--gold-soft);margin-top:20px}
-.tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.15rem);
-  color:var(--cream);margin:30px 0 20px;font-weight:400;position:relative;padding-left:22px}
-.tagline::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--wine-2)}
-.hero p.lede{color:var(--mist);font-size:1.02rem;font-weight:300;max-width:46ch;margin-bottom:38px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:104px;padding-bottom:60px;background:var(--wine);color:var(--cream);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:
+  radial-gradient(900px 560px at 82% 12%, rgba(228,200,121,.16), transparent 62%),
+  radial-gradient(700px 600px at 6% 92%, rgba(0,0,0,.28), transparent 60%),
+  linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.28));}
+.hero::after{content:"";position:absolute;right:-3%;bottom:5%;width:620px;max-width:56%;height:230px;background:url(img/logo-aca.png) center/contain no-repeat;opacity:.06;z-index:0;pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center;width:100%}
+.hero-logo{height:76px;width:auto;margin-bottom:24px;filter:drop-shadow(0 3px 12px rgba(0,0,0,.3))}
+.hero .eyebrow{margin-bottom:22px}
+.hero h1{font-size:clamp(2.9rem,6.4vw,5.2rem);color:#fff;letter-spacing:-.01em}
+.hero h1 .role{display:block;font-size:clamp(.82rem,1.4vw,1rem);letter-spacing:.3em;text-transform:uppercase;font-family:'Inter',sans-serif;font-weight:400;color:var(--gold-2);margin-top:20px}
+.tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,3vw,2.15rem);color:var(--cream);margin:26px 0 18px;font-weight:400;position:relative;padding-left:22px}
+.tagline::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--gold)}
+.hero p.lede{color:var(--cream-dim);font-size:1.02rem;font-weight:300;max-width:46ch;margin-bottom:36px}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.btn-ghost{
-  display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border:1px solid var(--line);
-  color:var(--cream);font-size:.85rem;letter-spacing:.02em;transition:border-color .3s,color .3s,gap .3s;
-}
-.btn-ghost:hover{border-color:var(--gold);color:#fff;gap:14px}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border:1px solid var(--gold);color:var(--gold-2);font-size:.85rem;transition:background .3s,color .3s,gap .3s}
+.btn-ghost:hover{background:var(--gold);color:var(--wine-dd);gap:14px}
 .wa-btn.lg{padding:14px 26px;font-size:.88rem}
-
-.hero-photo{position:relative}
-.hero-photo .frame{position:relative;max-width:420px;margin-left:auto}
-.hero-photo img{width:100%;filter:grayscale(.12) contrast(1.04);position:relative;z-index:2}
-.hero-photo .frame::before{content:"";position:absolute;inset:-16px -16px 16px 16px;border:1px solid var(--gold);opacity:.55;z-index:1}
-.hero-photo .frame::after{content:"";position:absolute;left:-16px;bottom:-16px;width:46%;height:46%;
-  background:linear-gradient(135deg,var(--wine),transparent);z-index:0;opacity:.5}
-.photo-tag{position:absolute;right:-14px;bottom:26px;z-index:3;background:var(--ink);border:1px solid var(--line);
-  padding:12px 18px;max-width:200px}
+.hero-photo .frame{position:relative;max-width:410px;margin-left:auto}
+.hero-photo img{width:100%;filter:grayscale(.1) contrast(1.04);position:relative;z-index:2}
+.hero-photo .frame::before{content:"";position:absolute;inset:-15px -15px 15px 15px;border:1px solid var(--gold);z-index:1}
+.hero-photo .frame::after{content:"";position:absolute;left:-15px;bottom:-15px;width:46%;height:46%;background:linear-gradient(135deg,var(--gold-2),transparent);z-index:0;opacity:.35}
+.photo-tag{position:absolute;right:-14px;bottom:24px;z-index:3;background:var(--wine-dd);border:1px solid var(--gold);padding:12px 18px;max-width:210px}
 .photo-tag b{font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.05rem;display:block}
-.photo-tag span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
-  font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fog);display:flex;flex-direction:column;align-items:center;gap:8px}
-.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);display:block;animation:drop 1.9s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.photo-tag span{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
 
-/* ---------- MARQUEE STRIP ---------- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink-2);overflow:hidden}
-.strip .row{display:flex;gap:0;white-space:nowrap;animation:slide 32s linear infinite}
-.strip .row span{padding:16px 34px;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--mist);display:inline-flex;align-items:center;gap:34px}
-.strip .row span::after{content:"◆";color:var(--wine-2);font-size:.6rem}
+/* strip */
+.strip{background:var(--wine-dd);overflow:hidden;border-top:1px solid var(--line-d)}
+.strip .row{display:flex;white-space:nowrap;animation:slide 34s linear infinite}
+.strip .row span{padding:15px 32px;font-family:'Cormorant Garamond',serif;font-size:1.26rem;color:var(--cream-dim);display:inline-flex;align-items:center;gap:32px}
+.strip .row span::after{content:"◆";color:var(--gold);font-size:.56rem}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* ---------- SECTIONS ---------- */
-section{position:relative}
-.pad{padding:120px 0}
-.sec-head{max-width:760px;margin-bottom:62px}
-.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.5rem);color:#fff;margin:18px 0 0;letter-spacing:-.01em}
-.sec-head p{color:var(--mist);font-weight:300;margin-top:20px;font-size:1.05rem}
+/* sections */
+.pad{padding:118px 0}
+.sec-head{max-width:760px;margin-bottom:60px}
+.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.5rem);color:var(--wine);margin-top:16px;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-weight:300;margin-top:18px;font-size:1.05rem}
 
 /* About */
-.about{background:var(--ink-2);border-top:1px solid var(--line)}
+.about{background:var(--paper-2)}
 .about-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:62px;align-items:center}
 .about-photo{position:relative}
-.about-photo img{width:100%;filter:grayscale(.15) contrast(1.03)}
-.about-photo .b{position:absolute;inset:14px;border:1px solid var(--gold);opacity:.4;pointer-events:none}
-.about-photo .sig{position:absolute;left:-8px;bottom:-26px;font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:2.3rem;color:var(--gold-soft);opacity:.9}
-.about-copy h2{font-size:clamp(2rem,4vw,3rem);color:#fff;margin:14px 0 24px}
-.about-copy p{color:var(--mist);font-weight:300;margin-bottom:18px;max-width:52ch}
-.about-copy .lead{color:var(--cream);font-size:1.12rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:40px;border:1px solid var(--line)}
-.pillars div{background:var(--ink-2);padding:24px 20px}
-.pillars b{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-soft);display:block;line-height:1}
-.pillars span{font-size:.8rem;color:var(--mist);display:block;margin-top:8px}
+.about-photo img{width:100%;filter:grayscale(.12) contrast(1.03)}
+.about-photo .b{position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+.about-copy h2{font-size:clamp(2rem,4vw,3rem);color:var(--wine);margin:14px 0 22px}
+.about-copy p{color:var(--muted);font-weight:300;margin-bottom:18px;max-width:52ch}
+.about-copy .lead{color:var(--ink);font-size:1.16rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line)}
+.pillars div{background:var(--paper);padding:24px 20px}
+.pillars b{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--wine);display:block;line-height:1}
+.pillars span{font-size:.8rem;color:var(--muted);display:block;margin-top:8px}
 
 /* Áreas */
 .areas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.area{background:var(--ink);padding:40px 38px;position:relative;transition:background .35s;overflow:hidden}
-.area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--wine);transform:scaleY(0);transform-origin:top;transition:transform .4s}
-.area:hover{background:var(--ink-3)}
+.area{background:var(--paper);padding:40px 38px;position:relative;transition:background .35s;overflow:hidden}
+.area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold-grad);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.area:hover{background:var(--paper-2)}
 .area:hover::before{transform:scaleY(1)}
-.area .ic{width:40px;height:40px;margin-bottom:22px;color:var(--gold-soft)}
+.area .ic{width:40px;height:40px;margin-bottom:22px;color:var(--gold-d)}
 .area .ic svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.2;fill:none}
-.area h3{font-size:1.72rem;color:#fff;margin-bottom:12px}
-.area p{color:var(--mist);font-weight:300;font-size:.96rem;max-width:42ch}
-.area .more{margin-top:18px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);opacity:0;transform:translateX(-6px);transition:.35s}
+.area h3{font-size:1.72rem;color:var(--wine);margin-bottom:12px}
+.area p{color:var(--muted);font-weight:300;font-size:.96rem;max-width:44ch}
+.area .more{margin-top:18px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);opacity:0;transform:translateX(-6px);transition:.35s;font-weight:600}
 .area:hover .more{opacity:1;transform:none}
 
-/* Quote band */
-.band{background:linear-gradient(120deg,var(--wine),#6f1725);text-align:center;padding:104px 0;position:relative;overflow:hidden}
-.band::before{content:"“";position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:20rem;color:rgba(255,255,255,.07);line-height:1}
-.band q{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4.4vw,3.4rem);color:#fff;font-weight:500;display:block;max-width:900px;margin:0 auto;quotes:none;line-height:1.18}
-.band .by{display:inline-block;margin-top:28px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+/* Band */
+.band{background:var(--wine-d);text-align:center;padding:104px 0;position:relative;overflow:hidden}
+.band::before{content:"\201C";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:18rem;color:rgba(228,200,121,.12);line-height:1}
+.band q{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4.4vw,3.3rem);color:#fff;font-weight:500;display:block;max-width:900px;margin:0 auto;quotes:none;line-height:1.18;position:relative;z-index:2}
+.band .by{display:inline-block;margin-top:26px;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);position:relative;z-index:2}
 
-/* Process */
+/* Método */
 .proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
-.proc{border-top:1px solid var(--line);padding-top:26px}
-.proc .n{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--wine-2);letter-spacing:.1em}
-.proc h3{font-size:1.5rem;color:#fff;margin:14px 0 10px}
-.proc p{color:var(--mist);font-weight:300;font-size:.95rem}
+.proc{border-top:2px solid var(--line);padding-top:24px;position:relative}
+.proc::before{content:"";position:absolute;top:-2px;left:0;width:48px;height:2px;background:var(--gold-grad)}
+.proc .n{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold-d);letter-spacing:.08em;font-style:italic}
+.proc h3{font-size:1.5rem;color:var(--wine);margin:12px 0 10px}
+.proc p{color:var(--muted);font-weight:300;font-size:.95rem}
 
-/* Contact */
-.contact{background:var(--ink-2);border-top:1px solid var(--line)}
-.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.contact h2{font-size:clamp(2.2rem,4.6vw,3.4rem);color:#fff;margin:16px 0 20px}
-.contact p{color:var(--mist);font-weight:300;max-width:46ch;margin-bottom:30px}
-.ct-list{list-style:none;margin-top:30px}
-.ct-list li{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--cream);font-size:.96rem}
-.ct-list li .ci{width:20px;height:20px;color:var(--gold-soft);flex-shrink:0}
+/* Contato */
+.contact{background:var(--paper-2)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:58px;align-items:start}
+.contact h2{font-size:clamp(2.2rem,4.6vw,3.3rem);color:var(--wine);margin:14px 0 18px}
+.contact .intro{color:var(--muted);font-weight:300;max-width:46ch;margin-bottom:26px}
+.ct-list{list-style:none}
+.ct-list li{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);font-size:.95rem}
+.ct-list li .ci{width:20px;height:20px;color:var(--gold-d);flex-shrink:0}
 .ct-list li .ci svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.4;fill:none}
-.ct-list li a{color:inherit;border-bottom:1px solid var(--line);transition:border-color .25s,color .25s}
-.ct-list li a:hover{color:var(--gold-soft);border-color:var(--gold)}
-.map-wrap{margin-top:32px;border:1px solid var(--line);height:230px;position:relative;overflow:hidden;filter:grayscale(.35) contrast(1.05) brightness(.95)}
+.ct-list li a{color:inherit;border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+.ct-list li a:hover{color:var(--gold-d);border-color:var(--gold)}
+.map-wrap{margin-top:30px;border:1px solid var(--line);height:230px;position:relative;overflow:hidden;filter:grayscale(.2) contrast(1.02)}
 .map-wrap iframe{width:100%;height:100%;border:0;display:block}
-.map-wrap::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(191,160,106,.18);pointer-events:none}
-.ct-card{background:var(--ink);border:1px solid var(--line);padding:42px 38px;text-align:center;position:relative}
-.ct-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(191,160,106,.18);pointer-events:none}
-.ct-card .mono{width:56px;height:56px;border:1px solid var(--gold);color:var(--gold-soft);margin:0 auto 20px;
-  display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.7rem}
-.ct-card h3{font-size:1.9rem;color:#fff;margin-bottom:8px}
-.ct-card p{color:var(--mist);font-size:.92rem;margin-bottom:26px;max-width:none}
-.ct-card .wa-btn{width:100%;justify-content:center;padding:15px;font-size:.92rem;margin-bottom:12px}
-.ct-card .ig{display:inline-flex;align-items:center;gap:8px;color:var(--mist);font-size:.84rem;transition:color .25s}
-.ct-card .ig:hover{color:var(--gold-soft)}
-.ct-card .ig svg{width:16px;height:16px;fill:currentColor}
+.map-wrap::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(194,154,70,.25);pointer-events:none}
+.ct-card{background:var(--wine);color:var(--cream);padding:46px 38px;text-align:center;position:relative;overflow:hidden}
+.ct-card::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);opacity:.6;pointer-events:none}
+.ct-card::after{content:"";position:absolute;right:-8%;bottom:-6%;width:75%;height:120px;background:url(img/logo-aca.png) center/contain no-repeat;opacity:.07}
+.ct-card .card-logo{height:56px;width:auto;margin:0 auto 10px;position:relative;z-index:2}
+.ct-card h3{font-size:1.7rem;color:#fff;margin-bottom:4px;position:relative;z-index:2}
+.ct-card .sub{color:var(--gold-2);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:26px;position:relative;z-index:2}
+.ct-card .wa-btn{width:100%;justify-content:center;padding:15px;font-size:.92rem;margin-bottom:16px;position:relative;z-index:2}
+.ct-card .cc{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2}
+.ct-card .cc a{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--cream);font-size:.86rem;transition:color .25s}
+.ct-card .cc a:hover{color:var(--gold-2)}
+.ct-card .cc a svg{width:16px;height:16px;fill:currentColor}
+.ct-card .oab{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;letter-spacing:.1em;color:var(--gold-2);position:relative;z-index:2}
 
 /* Footer */
-footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34px}
+footer{background:var(--wine-dd);color:var(--cream-dim);padding:62px 0 34px}
 .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:40px}
 .foot-brand{max-width:340px}
-.foot-brand .brand{margin-bottom:18px}
-.foot-brand p{color:var(--fog);font-size:.88rem;font-weight:300}
+.foot-brand .brand{margin-bottom:16px}
+.foot-brand .brand .bt b{color:#fff}
+.foot-brand .brand .bt span{color:var(--gold-2)}
+.foot-brand p{color:var(--cream-dim);font-size:.88rem;font-weight:300}
 .foot-col h4{font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.15rem;margin-bottom:14px;font-weight:600}
-.foot-col a,.foot-col span{display:block;color:var(--mist);font-size:.86rem;margin-bottom:10px;font-weight:300;transition:color .25s}
-.foot-col a:hover{color:var(--gold-soft)}
-.foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  color:var(--fog);font-size:.76rem;font-weight:300}
-.foot-bottom .oab{color:var(--gold-soft);letter-spacing:.06em}
+.foot-col a,.foot-col span{display:block;color:var(--cream-dim);font-size:.86rem;margin-bottom:10px;font-weight:300;transition:color .25s}
+.foot-col a:hover{color:var(--gold-2)}
+.foot-bottom{border-top:1px solid var(--line-d);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--cream-dim);font-size:.76rem;font-weight:300}
+.foot-bottom .oab{color:var(--gold-2);letter-spacing:.06em}
 
-/* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
-/* float WA */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);
-  display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s,background .25s}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s,background .25s}
 .wa-float:hover{transform:scale(1.07);background:var(--wa-2)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 
@@ -231,29 +206,30 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
   nav.links{display:none}
   .menu-btn{display:block}
   .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero-photo .frame{margin:0 auto;max-width:330px}
-  .about-grid{grid-template-columns:1fr;gap:50px}
+  .hero-photo .frame{margin:0 auto;max-width:320px}
+  .about-grid{grid-template-columns:1fr;gap:48px}
   .about-photo{max-width:380px}
   .areas-grid{grid-template-columns:1fr}
   .proc-grid{grid-template-columns:1fr;gap:26px}
   .pillars{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr;gap:40px}
-  .scroll-hint{display:none}
-  .pad{padding:84px 0}
+  .pad{padding:82px 0}
+  .hero::after{font-size:20rem}
 }
-.mnav{position:fixed;inset:0;z-index:70;background:rgba(16,18,22,.98);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mnav{position:fixed;inset:0;z-index:70;background:var(--wine);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px}
 .mnav.open{display:flex}
 .mnav a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream)}
-.mnav .cl{position:absolute;top:24px;right:28px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+.mnav .logo-img{height:58px;margin-bottom:12px}
+.mnav .cl{position:absolute;top:22px;right:28px;background:none;border:0;color:var(--cream);font-size:2rem;cursor:pointer}
 </style>
 </head>
 <body>
 
-<header id="hd">
+<header id="hd" class="on-wine">
   <div class="nav">
     <a class="brand" href="#top">
-      <div class="mono">A</div>
-      <div class="bt"><b>Adriana Antunes</b><span>Advocacia</span></div>
+      <img class="logo-img" src="img/logo-aca.png" alt="ACA — Adriana Antunes Advocacia">
+      <span class="bt"><b>Adriana Antunes</b><span>Advogada</span></span>
     </a>
     <nav class="links">
       <a href="#sobre">Sobre</a>
@@ -261,7 +237,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
       <a href="#metodo">Método</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="wa-btn" href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." id="navWa" target="_blank" rel="noopener">
+    <a class="wa-btn" href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.057 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.563-5.338 11.896-11.9 11.896a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.516 5.26l-.999 3.648 3.472-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
       Falar com a advogada
     </a>
@@ -273,6 +249,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
 
 <div class="mnav" id="mnav">
   <button class="cl" onclick="document.getElementById('mnav').classList.remove('open')">×</button>
+  <img class="logo-img" src="img/logo-aca.png" alt="ACA — Adriana Antunes Advocacia">
   <a href="#sobre" onclick="closeM()">Sobre</a>
   <a href="#areas" onclick="closeM()">Áreas de atuação</a>
   <a href="#metodo" onclick="closeM()">Método</a>
@@ -280,11 +257,12 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
 </div>
 
 <a id="top"></a>
-<section class="hero">
+<section class="hero on-wine">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">Advocacia personalizada · OAB/SP</span>
-      <h1>Adriana<br>Antunes<span class="role">Advogada</span></h1>
+      <img class="hero-logo" src="img/logo-aca.png" alt="Adriana Antunes Advocacia">
+      <span class="eyebrow">Advocacia personalizada</span>
+      <h1>Adriana Antunes<span class="role">Advogada · OAB/SP · OAB/DF</span></h1>
       <p class="tagline">Diálogo antes do litígio.</p>
       <p class="lede">Uma advocacia que começa pela conversa — próxima, estratégica e preventiva. Cada cliente é atendido de forma individual, com orientação clara antes que o problema se transforme em processo.</p>
       <div class="hero-cta">
@@ -297,19 +275,18 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
     </div>
     <div class="hero-photo">
       <div class="frame">
-        <img src="img/adv-hero.jpg" alt="Adriana Cristina Antunes, advogada">
+        <img src="img/adv-hero.jpg" alt="Adriana Antunes, advogada">
         <div class="photo-tag">
-          <b>Adriana C. Antunes</b>
-          <span>Advogada · OAB/SP</span>
+          <b>Adriana Antunes</b>
+          <span>Advogada · OAB/SP · OAB/DF</span>
         </div>
       </div>
     </div>
   </div>
-  <div class="scroll-hint">Role<i></i></div>
 </section>
 
 <div class="strip">
-  <div class="row" id="strip">
+  <div class="row">
     <span>Direito Empresarial</span><span>Cível</span><span>Família</span><span>Criminal</span><span>Contratos</span><span>Advocacia Preventiva</span><span>Atendimento em todo o Brasil</span>
     <span>Direito Empresarial</span><span>Cível</span><span>Família</span><span>Criminal</span><span>Contratos</span><span>Advocacia Preventiva</span><span>Atendimento em todo o Brasil</span>
   </div>
@@ -326,8 +303,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
       <span class="eyebrow">Quem atende você</span>
       <h2>Advocacia que começa pela escuta</h2>
       <p class="lead">“Acredito no poder da informação. Orientar bem, antes do conflito, evita processos, custos e desgaste.”</p>
-      <p>Adriana Cristina Antunes construiu uma advocacia próxima e personalizada, em que cada caso é tratado com atenção individual — do primeiro contato à solução. A prioridade é entender a situação por inteiro, explicar os caminhos com clareza e buscar o acordo sempre que ele for o melhor resultado para o cliente.</p>
-      <p>Com atuação em diferentes áreas do Direito e atendimento em todo o Brasil, o escritório une técnica, estratégia e uma comunicação direta, sem juridiquês — para que você sempre saiba onde está e para onde vamos.</p>
+      <p>Adriana Antunes construiu uma advocacia próxima e personalizada, em que cada caso é tratado com atenção individual — do primeiro contato à solução. A prioridade é entender a situação por inteiro, explicar os caminhos com clareza e buscar o acordo sempre que ele for o melhor resultado para o cliente.</p>
+      <p>Com inscrição na OAB/SP e na OAB/DF e atendimento em todo o Brasil, o trabalho une técnica, estratégia e uma comunicação direta, sem juridiquês — para que você sempre saiba onde está e para onde vamos.</p>
       <div class="pillars">
         <div><b>Pessoal</b><span>Atendimento individual, do início ao fim</span></div>
         <div><b>Preventiva</b><span>Resolver antes de virar processo</span></div>
@@ -421,7 +398,7 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
     <div class="rv">
       <span class="eyebrow">Fale com a advogada</span>
       <h2>Vamos conversar sobre o seu caso</h2>
-      <p>A primeira conversa é o passo mais importante. Entre em contato para um atendimento personalizado e sigiloso, onde quer que você esteja no Brasil.</p>
+      <p class="intro">A primeira conversa é o passo mais importante. Entre em contato para um atendimento personalizado e sigiloso, onde quer que você esteja no Brasil.</p>
       <ul class="ct-list">
         <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Engenheiro+Caetano+%C3%81lvares%2C+530+-+Casa+Verde%2C+S%C3%A3o+Paulo+-+SP%2C+02520-310" target="_blank" rel="noopener">Av. Eng. Caetano Álvares, 530 — Casa Verde, São Paulo/SP · CEP 02520-310</a></li>
         <li><span class="ci"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span> Atendimento das 9h às 18h30 · plantão criminal sem horário fixo</li>
@@ -432,17 +409,25 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
       </div>
     </div>
     <div class="ct-card rv">
-      <div class="mono">A</div>
+      <img class="card-logo" src="img/logo-aca.png" alt="">
+
       <h3>Adriana Antunes</h3>
-      <p>Advocacia personalizada · OAB/SP</p>
-      <a class="wa-btn" href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." id="waCard" target="_blank" rel="noopener">
+      <div class="sub">Advogada</div>
+      <a class="wa-btn" href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.057 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.563-5.338 11.896-11.9 11.896a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.516 5.26l-.999 3.648 3.472-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         Chamar no WhatsApp
       </a>
-      <a class="ig" href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1018.6 12 6.6 6.6 0 0012 5.4zm0 10.9A4.3 4.3 0 1116.3 12 4.3 4.3 0 0112 16.3zm6.8-11.2a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg>
-        @adrianna.antunesadvocacia
-      </a>
+      <div class="cc">
+        <a href="mailto:vildri@hotmail.com">
+          <svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7 10-7"/></svg>
+          vildri@hotmail.com
+        </a>
+        <a href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1018.6 12 6.6 6.6 0 0012 5.4zm0 10.9A4.3 4.3 0 1116.3 12 4.3 4.3 0 0112 16.3zm6.8-11.2a1.5 1.5 0 11-1.5-1.5 1.5 1.5 0 011.5 1.5z"/></svg>
+          @adrianna.antunesadvocacia
+        </a>
+      </div>
+      <div class="oab">OAB/SP 366.779 · OAB/DF 77.175</div>
     </div>
   </div>
 </section>
@@ -452,8 +437,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="#top">
-          <div class="mono">A</div>
-          <div class="bt"><b>Adriana Antunes</b><span>Advocacia</span></div>
+          <img class="logo-img" src="img/logo-aca.png" alt="ACA — Adriana Antunes Advocacia">
+          <span class="bt"><b>Adriana Antunes</b><span>Advogada</span></span>
         </a>
         <p>Advocacia personalizada e preventiva. Diálogo antes do litígio, com atendimento individual em todo o Brasil.</p>
       </div>
@@ -467,15 +452,16 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
       </div>
       <div class="foot-col">
         <h4>Contato</h4>
-        <a href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a href="https://wa.me/5511983718705?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20advogada%20Adriana%20Antunes." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:vildri@hotmail.com">vildri@hotmail.com</a>
         <a href="https://www.instagram.com/adrianna.antunesadvocacia" target="_blank" rel="noopener">Instagram</a>
         <span>Av. Eng. Caetano Álvares, 530 · Casa Verde, SP</span>
-        <span>Atendimento das 9h às 18h30 · plantão criminal</span>
+        <span>9h às 18h30 · plantão criminal</span>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="yr"></span> Adriana Cristina Antunes · Advocacia. Todos os direitos reservados.</span>
-      <span class="oab">OAB/SP · Advocacia personalizada</span>
+      <span>© <span id="yr"></span> Adriana Antunes · Advocacia. Todos os direitos reservados.</span>
+      <span class="oab">OAB/SP 366.779 · OAB/DF 77.175</span>
     </div>
   </div>
 </footer>
@@ -487,7 +473,8 @@ footer{background:var(--ink);border-top:1px solid var(--line);padding:60px 0 34p
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var hd=document.getElementById('hd');
-addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>40)});
+function onScroll(){var s=scrollY>40;hd.classList.toggle('scrolled',s);hd.classList.toggle('on-wine',!s)}
+addEventListener('scroll',onScroll);onScroll();
 function closeM(){document.getElementById('mnav').classList.remove('open')}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
