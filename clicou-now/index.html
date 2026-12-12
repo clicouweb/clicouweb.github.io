@@ -64,7 +64,7 @@ nav.wrap{display:flex;align-items:center;gap:2rem;height:68px}
 .hero{position:relative;padding:5.5rem 0 6rem;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#2a2a24 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 75%);opacity:.7}
 .hero::after{content:"";position:absolute;left:50%;top:40%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(233,242,91,.09),transparent);pointer-events:none}
-.stage{position:relative;height:440px;max-width:1000px;margin:0 auto}
+.stage{position:relative;height:480px;max-width:1180px;margin:0 auto}
 .stage svg.flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .flow path{fill:none;stroke:#3a3a32;stroke-width:1.4;stroke-dasharray:4 6;animation:dash 18s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-400}}
@@ -72,13 +72,13 @@ nav.wrap{display:flex;align-items:center;gap:2rem;height:68px}
 .node .lbl{position:absolute;top:-24px;left:0;right:0;display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .node .lbl i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--dim)}
 .node-wrap{position:absolute}
-.n1{left:2%;top:12%;width:150px}.n1 .node{height:150px;width:150px}
-.n2{left:2%;top:60%;width:250px}.n2 .node{height:150px;width:250px}
-.n3{right:0;top:8%;width:390px}.n3 .node{height:240px;width:390px}
+.n1{left:0;top:6%;width:140px}.n1 .node{height:140px;width:140px}
+.n2{left:0;top:62%;width:220px}.n2 .node{height:140px;width:220px}
+.n3{right:0;top:10%;width:300px}.n3 .node{height:200px;width:300px}
 .hero-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:3}
 .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:700;line-height:1;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(0,0,0,.9)}
 .hero h1 .serif{font-size:1.12em}
-.hero p.sub{margin:1.1rem auto 1.8rem;max-width:520px;color:#cfcec7;font-size:1.05rem;text-shadow:0 2px 20px #000}
+.hero p.sub{background:rgba(7,7,7,.55);border-radius:12px;padding:.3rem .6rem;margin:1.1rem auto 1.8rem;max-width:520px;color:#cfcec7;font-size:1.05rem;text-shadow:0 2px 20px #000}
 .hero .btns{display:flex;gap:.7rem;pointer-events:auto;flex-wrap:wrap;justify-content:center}
 
 /* cenas (artes no lugar de vídeos) */
@@ -144,13 +144,13 @@ section.blk{padding:5rem 0}
 .more a:hover{color:var(--acc)}
 
 /* novelinhas */
-.pack{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem;align-items:start}
+.pack{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem;align-items:center}
 .pack .badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
 .pack h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
 .pack p{color:var(--mut);margin:1rem 0 1.6rem}
 .pack .btns{display:flex;gap:.6rem;flex-wrap:wrap}
 .vert{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
-.vert .tile .scene{aspect-ratio:9/14}
+.vert .tile .scene{aspect-ratio:3/4}
 .ep{position:absolute;bottom:10px;left:10px;right:10px;font-size:.78rem;font-weight:600;text-shadow:0 2px 10px #000}
 .ep small{display:block;font-weight:400;color:#ddd;font-size:.7rem}
 
@@ -213,6 +213,7 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
 .reveal.in{opacity:1;transform:none}
 
 /* responsivo */
+@media (max-width:1180px){.n1,.n2{left:-2%}.n3{right:-2%}.n3 .node{width:260px;height:180px}.n3{width:260px}}
 @media (max-width:1050px){
   .menu{display:none}.burger{display:block}
   .lang{display:none}
@@ -220,6 +221,11 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
   .mobile-menu a{padding:.7rem 0;border-bottom:1px solid #15150f;color:#d6d5cf}
   .tiles{grid-template-columns:repeat(3,1fr)}
   .compare .grid,.pack{grid-template-columns:1fr}
+  .stage{height:560px}.n1{top:0}.n2{top:auto;bottom:0}.n3{top:auto;bottom:4%}
+  .n1 .node{width:120px;height:120px}.n2 .node,.n2{width:180px}.n2 .node{height:120px}
+  .n3,.n3 .node{width:220px}.n3 .node{height:150px}
+  .hero-c{justify-content:flex-start;padding-top:140px}
+  .stage svg.flow{display:none}
 }
 @media (max-width:760px){
   .promo .count,.promo .cta{display:none}
@@ -266,7 +272,7 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
   <nav class="wrap">
     <a href="#" class="logo" aria-label="Clicou.now">
       <span class="mk"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z" fill="#070707"/></svg></span>
-      Clicou<span class="dot">.now</span>
+      <span>Clicou<span class="dot">.now</span></span>
     </a>
     <div class="menu">
       <a href="#ferramentas">Ferramentas</a>
@@ -298,9 +304,9 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
 <section class="hero">
   <div class="wrap">
     <div class="stage">
-      <svg class="flow" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M170 120 C 400 120, 420 230, 610 150"/>
-        <path d="M270 330 C 450 330, 470 240, 610 200"/>
+      <svg class="flow" viewBox="0 0 1180 480" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M140 100 C 520 60, 640 260, 880 150"/>
+        <path d="M220 370 C 560 420, 660 260, 880 220"/>
       </svg>
       <div class="nodes-m">
         <div class="node-wrap n1">
@@ -499,7 +505,7 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="#" class="logo"><span class="mk"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z" fill="#070707"/></svg></span>Clicou<span class="dot">.now</span></a>
+        <a href="#" class="logo"><span class="mk"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z" fill="#070707"/></svg></span><span>Clicou<span class="dot">.now</span></span></a>
         <p class="about">Plataforma de criação audiovisual com IA. Vídeos, novelinhas, imagens e voz em um só lugar.</p>
       </div>
       <div><h4>Produto</h4><ul><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#motion">Clicou Motion</a></li><li><a href="#novelinhas">Estúdio de Novelinhas</a></li><li><a href="#planos">Planos</a></li></ul></div>
