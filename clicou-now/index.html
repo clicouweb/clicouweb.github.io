@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clicou.now · Vídeo profissional em um clique</title>
+<meta name="description" content="Crie vídeos, novelinhas, imagens e vozes com inteligência artificial em um só lugar. Do roteiro à tela, em um clique.">
+<meta property="og:title" content="Clicou.now · Vídeo profissional em um clique">
+<meta property="og:description" content="Vídeos, novelinhas, imagens e vozes com IA, em um só lugar.">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e9f25b'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23070707'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --bg2:#0e0e0d; --card:#141412; --line:#26251f;
+  --txt:#f7f7f4; --mut:#a3a29a; --dim:#6f6e67;
+  --acc:#e9f25b; --acc2:#c8d63a; --warm:#ff7a45;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;font:600 .95rem Poppins,sans-serif;padding:.8rem 1.4rem;border-radius:12px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn-acc{background:var(--acc);color:#111;box-shadow:0 0 0 1px #f3f89a inset,0 10px 30px -10px rgba(233,242,91,.6)}
+.btn-acc:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #f3f89a inset,0 16px 40px -10px rgba(233,242,91,.8)}
+.btn-ghost{background:#1a1a17;color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{background:#22221e}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:600;padding:.25rem .6rem;border-radius:999px;background:#1c1c18;border:1px solid var(--line);color:var(--mut)}
+.tag.acc{background:rgba(233,242,91,.12);border-color:rgba(233,242,91,.35);color:var(--acc)}
+
+/* barra de oferta */
+.promo{background:linear-gradient(90deg,#3a1208,#2a0f0a 40%,#1a0c0a);border-bottom:1px solid #3d1a10;font-size:.82rem}
+.promo .wrap{display:flex;align-items:center;gap:1rem;padding:.55rem 0;flex-wrap:wrap;justify-content:space-between}
+.promo .l{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.promo .pill{background:#000;color:#fff;font-weight:700;font-size:.7rem;padding:.25rem .6rem;border-radius:6px;letter-spacing:.06em}
+.promo .off{background:var(--warm);color:#1a0800;font-weight:700;font-size:.72rem;padding:.15rem .5rem;border-radius:5px;font-style:italic}
+.count{display:flex;gap:.3rem;align-items:center;color:var(--mut)}
+.count b{background:#0b0b0b;border:1px solid #3a2a22;color:#fff;font-size:.78rem;padding:.2rem .4rem;border-radius:6px;min-width:2rem;text-align:center}
+.promo .cta{background:#000;border:1px solid #3a2a22;padding:.35rem .8rem;border-radius:8px;font-weight:600;font-size:.78rem}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.78);backdrop-filter:blur(14px);border-bottom:1px solid #15150f}
+nav.wrap{display:flex;align-items:center;gap:2rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo .mk{width:32px;height:32px;border-radius:10px;background:var(--acc);display:grid;place-items:center;position:relative}
+.logo .mk svg{width:16px;height:16px}
+.logo .mk::after{content:"";position:absolute;right:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 3px var(--bg)}
+.logo .dot{color:var(--acc)}
+.menu{display:flex;gap:1.6rem;font-size:.9rem;color:#d6d5cf}
+.menu a:hover{color:var(--acc)}
+.nav-r{margin-left:auto;display:flex;gap:.7rem;align-items:center}
+.lang{font-size:.82rem;color:var(--mut);border:1px solid var(--line);padding:.45rem .8rem;border-radius:999px}
+.burger{display:none;background:none;border:0;color:var(--txt);cursor:pointer}
+.mobile-menu{display:none}
+
+/* hero */
+.hero{position:relative;padding:5.5rem 0 6rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#2a2a24 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 75%);opacity:.7}
+.hero::after{content:"";position:absolute;left:50%;top:40%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(233,242,91,.09),transparent);pointer-events:none}
+.stage{position:relative;height:440px;max-width:1000px;margin:0 auto}
+.stage svg.flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flow path{fill:none;stroke:#3a3a32;stroke-width:1.4;stroke-dasharray:4 6;animation:dash 18s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-400}}
+.node{position:absolute;border-radius:14px;overflow:hidden;border:1px solid #2b2a24;background:var(--card);box-shadow:0 30px 60px -30px #000}
+.node .lbl{position:absolute;top:-24px;left:0;right:0;display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.node .lbl i{font-style:normal;text-transform:none;letter-spacing:0;color:var(--dim)}
+.node-wrap{position:absolute}
+.n1{left:2%;top:12%;width:150px}.n1 .node{height:150px;width:150px}
+.n2{left:2%;top:60%;width:250px}.n2 .node{height:150px;width:250px}
+.n3{right:0;top:8%;width:390px}.n3 .node{height:240px;width:390px}
+.hero-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:3}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:700;line-height:1;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(0,0,0,.9)}
+.hero h1 .serif{font-size:1.12em}
+.hero p.sub{margin:1.1rem auto 1.8rem;max-width:520px;color:#cfcec7;font-size:1.05rem;text-shadow:0 2px 20px #000}
+.hero .btns{display:flex;gap:.7rem;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+
+/* cenas (artes no lugar de vídeos) */
+.scene{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate}
+.scene::before{content:"";position:absolute;inset:-20%;background:var(--g);background-size:160% 160%;animation:drift 14s ease-in-out infinite alternate;z-index:-2}
+.scene::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:overlay;z-index:-1}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6%,-4%) scale(1.08)}}
+.scene .fig{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:46%;opacity:.92}
+.s-areia{--g:radial-gradient(circle at 70% 25%,#f3e2c4 0,transparent 35%),linear-gradient(160deg,#cdb998,#8f7a5c 60%,#4c3f2e)}
+.s-noite{--g:radial-gradient(circle at 30% 30%,#4b7bff55 0,transparent 40%),radial-gradient(circle at 80% 70%,#ff3d8a44 0,transparent 40%),linear-gradient(180deg,#0b1030,#05060f)}
+.s-neon{--g:radial-gradient(circle at 20% 80%,#e9f25b66 0,transparent 35%),radial-gradient(circle at 85% 20%,#00e5ff55 0,transparent 40%),linear-gradient(135deg,#101418,#06080a)}
+.s-por{--g:radial-gradient(circle at 50% 110%,#ff8a3d 0,#c2410c 25%,transparent 55%),linear-gradient(180deg,#2a0f1f,#5b1d2a 50%,#a3402b)}
+.s-mar{--g:radial-gradient(circle at 60% 20%,#d8f3ff 0,transparent 30%),linear-gradient(180deg,#5fb3d9,#1f6f9a 55%,#0b3550)}
+.s-mata{--g:radial-gradient(circle at 30% 20%,#d7f5b0 0,transparent 30%),linear-gradient(170deg,#3f6b3a,#1c3a22 60%,#0c1a10)}
+.s-noir{--g:radial-gradient(circle at 70% 30%,#ffffff22 0,transparent 30%),repeating-linear-gradient(100deg,#0000 0 28px,#ffffff08 28px 34px),linear-gradient(180deg,#1b1b1b,#050505)}
+.s-papel{--g:radial-gradient(circle at 30% 40%,#ffd166 0,#ffd166 18%,transparent 19%),radial-gradient(circle at 70% 65%,#ef476f 0,#ef476f 14%,transparent 15%),linear-gradient(135deg,#f1e9da,#e3d6bf)}
+.s-vhs{--g:repeating-linear-gradient(0deg,#ffffff07 0 2px,#0000 2px 4px),linear-gradient(90deg,#ff006e33,#3a86ff33),linear-gradient(180deg,#1d0f2e,#0b0614)}
+.s-rosa{--g:radial-gradient(circle at 40% 30%,#ffe3ee 0,transparent 35%),linear-gradient(160deg,#f4a6c3,#c2577f 60%,#5b1f3a)}
+.s-ouro{--g:radial-gradient(circle at 50% 40%,#fff3c4 0,transparent 30%),linear-gradient(160deg,#d4a94f,#8a6420 60%,#2e1f08)}
+.s-gelo{--g:radial-gradient(circle at 60% 30%,#ffffff 0,transparent 30%),linear-gradient(170deg,#c9d8e6,#7f99b2 55%,#2c3e52)}
+.play{position:absolute;inset:auto auto 12px 12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:grid;place-items:center;border:1px solid #ffffff22}
+.play::after{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+
+/* comparação / planos */
+.compare{padding:0 0 5rem}
+.panel{background:linear-gradient(180deg,#141310,#0c0c0a);border:1px solid #2a2820;border-radius:24px;padding:2.2rem;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:-10%;top:-60%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(255,122,69,.18),transparent);pointer-events:none}
+.compare .grid{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem;align-items:center;position:relative}
+.compare h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.compare h2 em{color:var(--warm);font-style:italic}
+.compare .lead{color:var(--mut);margin:.8rem 0 1.4rem}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.plan{background:#0d0d0b;border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+.plan.hl{background:linear-gradient(180deg,#2a2a14,#141409);border-color:rgba(233,242,91,.45);box-shadow:0 0 0 1px rgba(233,242,91,.15) inset}
+.plan h3{font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.plan .price{font-size:1.9rem;font-weight:800;margin:.6rem 0 .1rem;letter-spacing:-.02em}
+.plan .price small{font-size:.85rem;color:var(--mut);font-weight:500}
+.plan .per{font-size:.78rem;color:var(--dim);margin-bottom:.9rem}
+.plan ul{list-style:none;display:grid;gap:.45rem;font-size:.86rem;color:#d4d3cc}
+.plan li::before{content:"✓";color:var(--acc);margin-right:.5rem;font-weight:700}
+.note{font-size:.75rem;color:var(--dim);margin-top:1rem}
+
+/* seções */
+section.blk{padding:5rem 0}
+.sec-h{text-align:center;max-width:720px;margin:0 auto 2.6rem}
+.sec-h h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.sec-h p{color:var(--mut);margin-top:.9rem}
+.sec-h .btn{margin-top:1.4rem}
+.spark{color:var(--warm);display:inline-block;transform:translateY(-.05em);margin:0 .25em;font-weight:400}
+
+/* motion */
+.motion{background:linear-gradient(180deg,#16160d,#0b0b08 60%);border:1px solid #2b2a1c;border-radius:28px;padding:3.2rem 2rem 2.4rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.tile{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid #23221c;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:#4a4830}
+.tile .scene{aspect-ratio:4/3;height:auto}
+.tile .meta{display:flex;align-items:center;justify-content:space-between;padding:.75rem .9rem;gap:.5rem}
+.tile .meta b{font-size:.9rem;font-weight:600}
+.tile .meta a{font-size:.75rem;color:var(--acc);font-weight:600;white-space:nowrap}
+.tile .chip{position:absolute;top:10px;left:10px;background:#000a;backdrop-filter:blur(6px);font-size:.66rem;font-weight:700;padding:.2rem .5rem;border-radius:6px;letter-spacing:.06em}
+.more{text-align:center;margin-top:1.8rem}
+.more a{color:var(--mut);font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:2px}
+.more a:hover{color:var(--acc)}
+
+/* novelinhas */
+.pack{display:grid;grid-template-columns:1fr 1.5fr;gap:2.5rem;align-items:start}
+.pack .badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.pack h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.pack p{color:var(--mut);margin:1rem 0 1.6rem}
+.pack .btns{display:flex;gap:.6rem;flex-wrap:wrap}
+.vert{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.vert .tile .scene{aspect-ratio:9/14}
+.ep{position:absolute;bottom:10px;left:10px;right:10px;font-size:.78rem;font-weight:600;text-shadow:0 2px 10px #000}
+.ep small{display:block;font-weight:400;color:#ddd;font-size:.7rem}
+
+/* ferramentas */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tool{background:var(--card);border:1px solid #23221c;border-radius:18px;padding:1.5rem;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:#4a4830;transform:translateY(-3px)}
+.tool .ic{width:46px;height:46px;border-radius:12px;background:#1f1f19;border:1px solid #2f2e25;display:grid;place-items:center;margin-bottom:1rem}
+.tool .ic svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool h3{font-size:1.08rem;margin-bottom:.35rem}
+.tool p{color:var(--mut);font-size:.9rem}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:1.4rem}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"Instrument Serif",serif;font-style:italic;font-size:3rem;color:var(--acc);line-height:1}
+.step h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+.step p{color:var(--mut);font-size:.92rem}
+
+/* comunidade */
+.credit{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#121210;border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.4rem}
+.credit .l{display:flex;align-items:center;gap:.8rem}
+.credit .st{width:38px;height:38px;border-radius:10px;background:#1f1f19;display:grid;place-items:center;color:var(--acc);font-size:1.1rem}
+.credit small{color:var(--mut);display:block;font-size:.78rem}
+.masonry{columns:4 220px;column-gap:1rem}
+.masonry .tile{break-inside:avoid;margin-bottom:1rem}
+.masonry .tile .scene{aspect-ratio:var(--ar,1)}
+.by{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--mut)}
+.by i{width:20px;height:20px;border-radius:50%;background:var(--c,#555);display:inline-block}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1.02rem;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:1.5rem;font-weight:300;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:.7rem;font-size:.95rem}
+
+/* cta final */
+.final{text-align:center;padding:5rem 2rem;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(233,242,91,.16),transparent 60%),#0d0d0b;border:1px solid #2b2a1c;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.035em;line-height:1.02;font-weight:800}
+.final p{color:var(--mut);margin:1rem auto 1.8rem;max-width:520px}
+
+footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.fgrid h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:.9rem}
+.fgrid ul{list-style:none;display:grid;gap:.55rem;color:#cfcec7}
+.fgrid a:hover{color:var(--acc)}
+.fgrid .about{color:var(--mut);margin-top:.8rem;max-width:300px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid #16160f;margin-top:2.5rem;padding-top:1.5rem;color:var(--dim);font-size:.8rem}
+
+.help{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:16px;background:var(--acc);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(233,242,91,.6);z-index:60}
+.help svg{width:24px;height:24px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#1b1b17;border:1px solid #33322a;color:var(--txt);padding:.8rem 1.1rem;border-radius:12px;font-size:.88rem;transition:transform .3s;z-index:70;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* responsivo */
+@media (max-width:1050px){
+  .menu{display:none}.burger{display:block}
+  .lang{display:none}
+  .mobile-menu.open{display:grid;gap:.2rem;padding:.6rem 4vw 1rem;border-top:1px solid #15150f}
+  .mobile-menu a{padding:.7rem 0;border-bottom:1px solid #15150f;color:#d6d5cf}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .compare .grid,.pack{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .promo .count,.promo .cta{display:none}
+  .nav-r .btn{padding:.6rem .9rem;font-size:.82rem}
+  .hero{padding:3rem 0 2rem}
+  .stage{height:auto;display:flex;flex-direction:column;align-items:center}
+  .stage svg.flow{display:none}
+  .hero-c{position:relative;inset:auto;order:-1;margin-bottom:2.6rem}
+  .nodes-m{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem .8rem;width:100%}
+  .node-wrap{position:relative;inset:auto!important;width:auto!important}
+  .n1 .node,.n2 .node{width:100%!important;height:130px!important}
+  .n3{grid-column:1/-1}.n3 .node{width:100%!important;height:210px!important}
+  .plans{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .tile .meta{flex-direction:column;align-items:flex-start}
+  .vert{grid-template-columns:repeat(2,1fr)}
+  .tools,.steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .panel,.motion{padding:1.6rem 1.1rem}
+  section.blk{padding:3.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- barra de oferta -->
+<div class="promo">
+  <div class="wrap">
+    <div class="l">
+      <span class="pill">LANÇAMENTO</span>
+      <span>Acesso antecipado: os primeiros criadores ganham <b>créditos em dobro</b></span>
+      <span class="off">vagas limitadas</span>
+    </div>
+    <div class="count" aria-label="Contagem regressiva">
+      <span>Termina em</span><b id="cd-d">07</b><b id="cd-h">00</b><b id="cd-m">00</b><b id="cd-s">00</b>
+    </div>
+    <a class="cta" href="#planos" data-soon>Garantir minha vaga</a>
+  </div>
+</div>
+
+<!-- cabeçalho -->
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo" aria-label="Clicou.now">
+      <span class="mk"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z" fill="#070707"/></svg></span>
+      Clicou<span class="dot">.now</span>
+    </a>
+    <div class="menu">
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#motion">Clicou Motion</a>
+      <a href="#novelinhas">Estúdio de Novelinhas</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <div class="nav-r">
+      <span class="lang">🌐 Português</span>
+      <a class="btn btn-acc" href="#planos" data-soon>Começar grátis</a>
+      <button class="burger" aria-label="Abrir menu" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" onclick="this.classList.remove('open')">
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#motion">Clicou Motion</a>
+    <a href="#novelinhas">Estúdio de Novelinhas</a>
+    <a href="#comunidade">Comunidade</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">Dúvidas</a>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="stage">
+      <svg class="flow" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M170 120 C 400 120, 420 230, 610 150"/>
+        <path d="M270 330 C 450 330, 470 240, 610 200"/>
+      </svg>
+      <div class="nodes-m">
+        <div class="node-wrap n1">
+          <div class="node"><span class="lbl">Roteiro <i>texto</i></span>
+            <div class="scene s-papel"><span class="play"></span></div>
+          </div>
+        </div>
+        <div class="node-wrap n2">
+          <div class="node"><span class="lbl">Cena <i>imagem</i></span>
+            <div class="scene s-areia">
+              <svg class="fig" viewBox="0 0 100 120"><circle cx="50" cy="22" r="11" fill="#2b2118"/><path d="M30 120 C 30 60, 70 60, 70 120 Z" fill="#3b2e22"/><path d="M20 30 Q50 0 80 30 Z" fill="#1a1410"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="node-wrap n3">
+          <div class="node"><span class="lbl">Vídeo <i>1080p</i></span>
+            <div class="scene s-por">
+              <svg class="fig" style="width:30%" viewBox="0 0 100 120"><circle cx="50" cy="24" r="12" fill="#1b0a10"/><path d="M28 120 C 28 58, 72 58, 72 120 Z" fill="#240d14"/><path d="M12 34 Q50 -4 88 34 Z" fill="#12060a"/><path d="M50 32 V62" stroke="#12060a" stroke-width="2"/></svg>
+              <span class="play"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-c">
+        <h1>Vídeo <span class="serif">profissional</span>,<br>em um <span class="serif">clique</span></h1>
+        <p class="sub">Escreva a ideia, escolha o estilo e a Clicou.now transforma em vídeo, novelinha, imagem ou voz. Tudo num lugar só, sem precisar de equipe.</p>
+        <div class="btns">
+          <a class="btn btn-acc" href="#planos" data-soon>Começar agora →</a>
+          <a class="btn btn-ghost" href="#motion">Ver exemplos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- planos -->
+<section class="compare" id="planos">
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="grid">
+        <div>
+          <span class="caps" style="color:var(--warm)">— oferta de lançamento —</span>
+          <h2 style="margin-top:.8rem">Crie mais,<br><em>pague menos</em></h2>
+          <p class="lead">Planos pensados para quem cria conteúdo todo dia. Comece de graça e só suba de plano quando fizer sentido.</p>
+          <a class="btn btn-acc" href="#" data-soon>Quero acesso antecipado</a>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Grátis</h3>
+            <div class="price">R$ 0<small>/mês</small></div>
+            <div class="per">para experimentar</div>
+            <ul><li>Créditos de boas-vindas</li><li>Vídeos em 720p</li><li>Biblioteca de estilos</li></ul>
+          </div>
+          <div class="plan hl">
+            <h3>Criador <span class="tag acc">mais escolhido</span></h3>
+            <div class="price">R$ —<small>/mês</small></div>
+            <div class="per">valor a definir</div>
+            <ul><li>Vídeos em 1080p</li><li>Estúdio de Novelinhas</li><li>Vozes e trilhas</li><li>Sem marca d'água</li></ul>
+          </div>
+          <div class="plan">
+            <h3>Estúdio</h3>
+            <div class="price">R$ —<small>/mês</small></div>
+            <div class="per">valor a definir</div>
+            <ul><li>Tudo do Criador</li><li>Personagens fixos</li><li>Projetos em equipe</li><li>Suporte prioritário</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- clicou motion -->
+<section class="blk" id="motion" style="padding-top:0">
+  <div class="wrap">
+    <div class="motion reveal">
+      <div class="sec-h">
+        <h2>Clicou Motion <span class="spark">✳</span> <span class="serif">estilos prontos</span></h2>
+        <p>Escolha um movimento, coloque o seu personagem ou produto e deixe o resto com a gente. Cada estilo vira um vídeo novo em minutos.</p>
+        <a class="btn btn-acc" href="#" data-soon>COMEÇAR A CRIAR →</a>
+      </div>
+      <div class="tiles">
+        <div class="tile"><div class="scene s-noir"><span class="chip">NOIR</span><span class="play"></span></div><div class="meta"><b>Detetive noir</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-neon"><span class="chip">URBANO</span><span class="play"></span></div><div class="meta"><b>Promo urbana</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-rosa"><span class="chip">MODA</span><span class="play"></span></div><div class="meta"><b>Lookbook de moda</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-mata"><span class="chip">ESPORTE</span><span class="play"></span></div><div class="meta"><b>Chamada esportiva</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-papel"><span class="chip">PAPEL</span><span class="play"></span></div><div class="meta"><b>Recorte de papel</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-vhs"><span class="chip">RETRÔ</span><span class="play"></span></div><div class="meta"><b>Fita VHS anos 90</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-ouro"><span class="chip">PRODUTO</span><span class="play"></span></div><div class="meta"><b>Produto em 360°</b><a href="#" data-soon>Recriar →</a></div></div>
+        <div class="tile"><div class="scene s-mar"><span class="chip">VIAGEM</span><span class="play"></span></div><div class="meta"><b>Diário de viagem</b><a href="#" data-soon>Recriar →</a></div></div>
+      </div>
+      <div class="more"><a href="#" data-soon>Ver todos os estilos</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- estúdio de novelinhas -->
+<section class="blk" id="novelinhas">
+  <div class="wrap pack">
+    <div class="reveal">
+      <div class="badges"><span class="tag acc">● Vertical 9:16</span><span class="tag">Personagens fixos</span><span class="tag">Episódios em série</span></div>
+      <h2>Estúdio de <span class="serif">Novelinhas</span></h2>
+      <p>Do roteiro ao último episódio: crie séries curtas de suspense, romance e mistério com os mesmos personagens do começo ao fim, prontas para TikTok, Reels e Shorts.</p>
+      <div class="btns">
+        <a class="btn btn-acc" href="#" data-soon>Criar minha novelinha</a>
+        <a class="btn btn-ghost" href="#" data-soon>Ver episódios</a>
+      </div>
+    </div>
+    <div class="vert reveal">
+      <div class="tile"><div class="scene s-noite"><span class="ep">Suspense<small>Ep. 1 · O recado</small></span></div></div>
+      <div class="tile"><div class="scene s-rosa"><span class="ep">Romance<small>Ep. 3 · A carta</small></span></div></div>
+      <div class="tile"><div class="scene s-noir"><span class="ep">Mistério<small>Ep. 2 · 23h07</small></span></div></div>
+      <div class="tile"><div class="scene s-ouro"><span class="ep">Drama de família<small>Ep. 1 · A herança</small></span></div></div>
+      <div class="tile"><div class="scene s-gelo"><span class="ep">Comédia<small>Ep. 5 · O vizinho</small></span></div></div>
+      <div class="tile"><div class="scene s-por"><span class="ep">Reviravolta<small>Ep. 8 · Final</small></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ferramentas -->
+<section class="blk" id="ferramentas">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <h2>Tudo que você precisa, <span class="serif">num lugar só</span></h2>
+      <p>Pare de pular entre dez aplicativos. Na Clicou.now a ideia vira conteúdo pronto para postar.</p>
+    </div>
+    <div class="tools">
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg></div><h3>Vídeo com IA</h3><p>Descreva a cena e receba o vídeo pronto, com câmera, luz e movimento.</p></div>
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Imagens</h3><p>Capas, cenários e fotos de produto no estilo que você escolher.</p></div>
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>Voz e narração</h3><p>Vozes naturais em português para narrar, dublar e dar vida aos personagens.</p></div>
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Trilha e efeitos</h3><p>Música de fundo e efeitos sonoros que combinam com o clima do vídeo.</p></div>
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Personagens fixos</h3><p>O mesmo rosto, roupa e jeito em todos os episódios e anúncios.</p></div>
+      <div class="tool reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Legendas automáticas</h3><p>Legendas no ritmo da fala, no formato que prende nas redes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- como funciona -->
+<section class="blk" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Como <span class="serif">funciona</span></h2></div>
+    <div class="steps">
+      <div class="step reveal"><h3>Conte a ideia</h3><p>Escreva em poucas linhas o que você quer: um anúncio, uma cena, um episódio.</p></div>
+      <div class="step reveal"><h3>Escolha o estilo</h3><p>Use um estilo pronto do Clicou Motion ou crie o seu, com seus personagens.</p></div>
+      <div class="step reveal"><h3>Clique e publique</h3><p>Baixe em vertical ou horizontal e poste direto no TikTok, Reels ou Shorts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- comunidade -->
+<section class="blk" id="comunidade">
+  <div class="wrap">
+    <div class="sec-h reveal" style="text-align:left;margin-left:0"><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Feito na Clicou.now</h2></div>
+    <div class="credit reveal">
+      <div class="l"><span class="st">✦</span><div><b>Você tem 2 créditos</b><small>Cadastre-se e ganhe mais 10 para começar</small></div></div>
+      <a class="btn btn-acc" href="#" data-soon>Cadastrar</a>
+    </div>
+    <div class="masonry">
+      <div class="tile reveal" style="--ar:3/4"><div class="scene s-mar"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#5fb3d9"></i>@marina.cria</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:1/1"><div class="scene s-ouro"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#d4a94f"></i>@loja.dourada</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:9/14"><div class="scene s-noite"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#4b7bff"></i>@contos.noturnos</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:4/3"><div class="scene s-papel"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#ef476f"></i>@estudio.lua</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:1/1"><div class="scene s-neon"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#00e5ff"></i>@rua.neon</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:3/4"><div class="scene s-rosa"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#f4a6c3"></i>@bia.looks</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:4/3"><div class="scene s-mata"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#3f6b3a"></i>@trilha.br</span><a href="#" data-soon>Recriar</a></div></div>
+      <div class="tile reveal" style="--ar:9/14"><div class="scene s-vhs"><span class="play"></span></div><div class="meta"><span class="by"><i style="--c:#ff006e"></i>@fita.90</span><a href="#" data-soon>Recriar</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="blk" id="faq">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Dúvidas <span class="serif">frequentes</span></h2></div>
+    <div class="faq">
+      <details><summary>Preciso saber editar vídeo?</summary><p>Não. Você descreve o que quer em português e escolhe um estilo. A Clicou.now cuida das cenas, da voz, da trilha e das legendas.</p></details>
+      <details><summary>Posso usar os vídeos no meu negócio?</summary><p>Sim. O que você cria é seu para postar nas redes, usar em anúncios e mostrar para clientes.</p></details>
+      <details><summary>Dá para manter o mesmo personagem em vários vídeos?</summary><p>Sim. Com os personagens fixos, o rosto, a roupa e o jeito ficam iguais em todos os episódios.</p></details>
+      <details><summary>Em quais formatos posso baixar?</summary><p>Vertical 9:16 para TikTok, Reels e Shorts, quadrado para o feed e horizontal 16:9 para o YouTube.</p></details>
+      <details><summary>Como funciona o plano grátis?</summary><p>Você ganha créditos de boas-vindas ao se cadastrar para testar tudo. Quando quiser criar mais, é só escolher um plano.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- cta final -->
+<section class="blk" style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Sua próxima ideia<br>está a <span class="serif">um clique</span></h2>
+      <p>Entre na lista de acesso antecipado e seja um dos primeiros a criar na Clicou.now.</p>
+      <a class="btn btn-acc" href="#" data-soon>Quero acesso antecipado →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#" class="logo"><span class="mk"><svg viewBox="0 0 16 16"><path d="M4 2.5l9 5.5-9 5.5z" fill="#070707"/></svg></span>Clicou<span class="dot">.now</span></a>
+        <p class="about">Plataforma de criação audiovisual com IA. Vídeos, novelinhas, imagens e voz em um só lugar.</p>
+      </div>
+      <div><h4>Produto</h4><ul><li><a href="#ferramentas">Ferramentas</a></li><li><a href="#motion">Clicou Motion</a></li><li><a href="#novelinhas">Estúdio de Novelinhas</a></li><li><a href="#planos">Planos</a></li></ul></div>
+      <div><h4>Recursos</h4><ul><li><a href="#comunidade">Comunidade</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#" data-soon>Blog</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="#" data-soon>Fale conosco</a></li><li><a href="#" data-soon>Instagram</a></li><li><a href="#" data-soon>TikTok</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="ano">2026</span> Clicou.now. Todos os direitos reservados.</span><span><a href="#" data-soon>Termos</a> · <a href="#" data-soon>Privacidade</a></span></div>
+  </div>
+</footer>
+
+<a class="help" href="#" data-soon aria-label="Ajuda"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></a>
+<div class="toast" id="toast">Em breve! A Clicou.now está em fase de lançamento.</div>
+
+<script>
+// contagem regressiva (7 dias a partir da primeira visita)
+(function(){
+  var k='cn_fim',fim=+localStorage.getItem(k);
+  if(!fim||fim<Date.now()){fim=Date.now()+7*864e5;localStorage.setItem(k,fim)}
+  function p(n){return String(n).padStart(2,'0')}
+  function t(){var r=Math.max(0,fim-Date.now())/1000;
+    document.getElementById('cd-d').textContent=p(Math.floor(r/86400))+'d';
+    document.getElementById('cd-h').textContent=p(Math.floor(r%86400/3600))+'h';
+    document.getElementById('cd-m').textContent=p(Math.floor(r%3600/60))+'m';
+    document.getElementById('cd-s').textContent=p(Math.floor(r%60))+'s';}
+  t();setInterval(t,1000);
+})();
+// botões ainda sem destino
+var toast=document.getElementById('toast'),tt;
+document.querySelectorAll('[data-soon]').forEach(function(a){a.addEventListener('click',function(e){
+  if(a.getAttribute('href')==='#planos')return;
+  e.preventDefault();toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2600);
+})});
+// animação ao rolar
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.getElementById('ano').textContent=new Date().getFullYear();
+</script>
+<script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
