@@ -206,8 +206,8 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
 .help{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:16px;background:var(--acc);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(233,242,91,.6);z-index:60}
 .help svg{width:24px;height:24px}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#1b1b17;border:1px solid #33322a;color:var(--txt);padding:.8rem 1.1rem;border-radius:12px;font-size:.88rem;transition:transform .3s;z-index:70;max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200px);visibility:hidden;background:#1b1b17;border:1px solid #33322a;color:var(--txt);padding:.8rem 1.1rem;border-radius:12px;font-size:.88rem;transition:transform .3s;z-index:70;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
@@ -231,7 +231,11 @@ footer{border-top:1px solid #16160f;margin-top:5rem;padding:3.5rem 0 2.5rem;font
   .promo .count,.promo .cta{display:none}
   .nav-r .btn{padding:.6rem .9rem;font-size:.82rem}
   .hero{padding:3rem 0 2rem}
-  .stage{height:auto;display:flex;flex-direction:column;align-items:center}
+  .stage{height:auto!important;display:flex;flex-direction:column;align-items:center}
+  .hero-c{padding-top:0!important}
+  .n2,.n3{bottom:auto!important}
+  .n1 .node,.n2 .node,.n3 .node{width:100%!important}.n2{width:auto!important}
+  .hero .btns .btn{flex:1 1 100%;justify-content:center}
   .stage svg.flow{display:none}
   .hero-c{position:relative;inset:auto;order:-1;margin-bottom:2.6rem}
   .nodes-m{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem .8rem;width:100%}
