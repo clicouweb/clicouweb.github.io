@@ -19,12 +19,14 @@
   --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--char);color:var(--cream);font-family:Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--char);color:var(--cream);font-family:Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 .serif{font-family:"Playfair Display",Georgia,serif}
 .wrap{width:min(1180px,92vw);margin-inline:auto}
+@media (max-width:520px){.wrap{width:calc(100% - 40px)}}
+@media (max-width:760px){.assin{padding-bottom:96px!important}}
 section{position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ember)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
@@ -590,6 +592,6 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
 })();
 </script>
 <script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<div style="background:#0f0f0f;color:#cfcfcf;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;text-align:center;padding:14px 16px;">Site desenvolvido por <strong style="color:#fff">Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20quero%20um%20site%20profissional%20e%20seguro%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" style="color:#e0a93b;font-weight:600;text-decoration:none;white-space:nowrap">Fale comigo no WhatsApp →</a></div>
+<div class="assin" style="background:#0f0f0f;color:#cfcfcf;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;text-align:center;padding:14px 16px;">Site desenvolvido por <strong style="color:#fff">Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20quero%20um%20site%20profissional%20e%20seguro%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" style="color:#e0a93b;font-weight:600;text-decoration:none;white-space:nowrap">Fale comigo no WhatsApp →</a></div>
 </body>
 </html>
