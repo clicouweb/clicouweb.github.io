@@ -7,7 +7,20 @@
 <meta name="description" content="Chef & Chefa Pizza & Grill, na Vila Pedroso em Arujá – SP. Almoço com buffet e churrasco, rodízio de pizzas e à la carte à noite, e delivery. Nota 4,4 no Google.">
 <meta property="og:title" content="Chef & Chefa – Pizza & Grill em Arujá">
 <meta property="og:description" content="Almoço com buffet e churrasco, rodízio de pizzas à noite e delivery. Rua José Nasser Filho, 50 – Arujá.">
-<meta property="og:image" content="img/hero.jpg">
+<link rel="canonical" href="https://clicouweb.github.io/chef-chefa/">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:site_name" content="Chef &amp; Chefa Pizza &amp; Grill">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://clicouweb.github.io/chef-chefa/">
+<meta property="og:image" content="https://clicouweb.github.io/chef-chefa/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pizza de calabresa do Chef &amp; Chefa servida na tábua">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Chef & Chefa Pizza & Grill","url":"https://clicouweb.github.io/chef-chefa/","image":"https://clicouweb.github.io/chef-chefa/img/og.jpg","logo":"https://clicouweb.github.io/chef-chefa/img/logo.jpg","telephone":"+55 11 4654-3272","servesCuisine":["Pizza","Churrasco","Brasileira"],"acceptsReservations":true,"menu":"https://www.ifood.com.br/delivery/aruja-sp/chef--chefa-restaurante-e-pizzaria-vila-pedroso/ff02df3e-c472-495b-a762-49a853d20a28","address":{"@type":"PostalAddress","streetAddress":"Rua José Nasser Filho, 50 - Vila Pedroso","addressLocality":"Arujá","addressRegion":"SP","postalCode":"07434-305","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:30","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:30","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Sunday"],"opens":"18:30","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"18:30","closes":"23:00"}],"sameAs":["https://www.instagram.com/chefechefaaruja/"]}
+</script>
 <meta name="theme-color" content="#120e0c">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +39,7 @@ a{color:inherit}
 .serif{font-family:"Playfair Display",Georgia,serif}
 .wrap{width:min(1180px,92vw);margin-inline:auto}
 @media (max-width:520px){.wrap{width:calc(100% - 40px)}}
-@media (max-width:760px){.assin{padding-bottom:96px!important}}
+@media (max-width:760px){.assin{padding-bottom:110px!important}}
 section{position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ember)}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
@@ -260,6 +273,63 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero .logo,.hero p.sub,.hero .ctas,.hero .meta{opacity:1;transform:none}}
+
+/* menu do celular */
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(18,14,12,.55);backdrop-filter:blur(8px);color:var(--cream);cursor:pointer;place-items:center;margin-left:10px}
+.burger i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.3s var(--ease)}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:.3s var(--ease)}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.menu-on .burger i{background:transparent}.menu-on .burger i::before{top:0;transform:rotate(45deg)}.menu-on .burger i::after{top:0;transform:rotate(-45deg)}
+.nav .right{display:flex;align-items:center}
+.nav ul a.on{color:var(--cream)}
+.nav ul a{position:relative}.nav ul a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:var(--ember)}
+.mnav{position:fixed;inset:0;z-index:45;background:rgba(14,10,9,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:96px 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu-on .mnav{opacity:1;visibility:visible}
+.mnav a.l{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:700;color:var(--cream);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);transform:translateY(12px);opacity:0;transition:.45s var(--ease)}
+.menu-on .mnav a.l{transform:none;opacity:1}
+.mnav a.l:nth-child(2){transition-delay:.04s}.mnav a.l:nth-child(3){transition-delay:.08s}.mnav a.l:nth-child(4){transition-delay:.12s}.mnav a.l:nth-child(5){transition-delay:.16s}.mnav a.l:nth-child(6){transition-delay:.2s}.mnav a.l:nth-child(7){transition-delay:.24s}
+.mnav .b{display:grid;gap:12px;margin-top:28px}
+.mnav small{display:block;margin-top:22px;color:var(--muted);font-size:14px}
+@media (max-width:900px){.burger{display:grid}}
+@media (min-width:901px){.mnav{display:none}}
+
+/* aniversário */
+.aniv{padding:0 0 110px}
+.aniv-box{position:relative;border-radius:30px;overflow:hidden;isolation:isolate;border:1px solid rgba(232,182,90,.35);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:clamp(30px,5vw,64px)}
+.aniv-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.aniv-box::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(18,12,10,.96) 0%,rgba(18,12,10,.88) 48%,rgba(90,12,24,.72) 100%)}
+.aniv .eyebrow{color:var(--gold)}
+.aniv h2.title em{color:var(--gold)}
+.aniv .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.aniv .fine{margin-top:16px;font-size:13px;color:var(--muted)}
+.badge{justify-self:center;width:min(300px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 30% 25%,#c21f35,#6e0f1c 70%);border:2px solid rgba(232,182,90,.6);box-shadow:0 0 0 10px rgba(232,182,90,.08),0 30px 60px -20px #000;padding:30px}
+.badge b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(58px,8vw,86px);line-height:.9;color:#fff}
+.badge span{display:block;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold);margin-top:10px}
+.badge p{font-size:15px;color:#f3e6d6;margin-top:8px;line-height:1.35}
+@media (max-width:860px){.aniv-box{grid-template-columns:1fr}.badge{width:230px;order:-1}.aniv-box::before{background:linear-gradient(180deg,rgba(18,12,10,.82),rgba(18,12,10,.95))}}
+
+/* instagram */
+.insta{padding:100px 0;background:var(--char2);border-block:1px solid var(--line)}
+.insta .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig-grid a{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;display:block}
+.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ig-grid a::after{content:"";position:absolute;inset:0;background:rgba(163,22,42,.0);transition:background .3s}
+.ig-grid a:hover img{transform:scale(1.07)}.ig-grid a:hover::after{background:rgba(163,22,42,.25)}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff}
+.btn-ig:hover{transform:translateY(-2px)}
+@media (max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* barra de ações do celular */
+.mbar{display:none}
+@media (max-width:760px){
+  .fab{display:none}
+  .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(22,16,13,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -12px #000;padding:6px;transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;text-decoration:none;color:var(--cream);font-size:11.5px;font-weight:700;border-radius:14px}
+  .mbar a svg{width:22px;height:22px}
+  .mbar a.wa{background:#25d366;color:#08210f}
+}
 </style>
 </head>
 <body>
@@ -275,9 +345,25 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
       <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#visite">Horários</a></li>
     </ul>
-    <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Pedir no WhatsApp</span></a>
+    <div class="right">
+      <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Pedir no WhatsApp</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><i></i></button>
+    </div>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a class="l" href="#casa">A casa</a>
+  <a class="l" href="#pizzas">Pizzas</a>
+  <a class="l" href="#aniversario">Aniversário</a>
+  <a class="l" href="#almoco">Almoço</a>
+  <a class="l" href="#ambiente">Ambiente</a>
+  <a class="l" href="#visite">Horários e endereço</a>
+  <div class="b">
+    <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Pedir no WhatsApp</a>
+    <a class="btn btn-ghost" href="https://www.ifood.com.br/delivery/aruja-sp/chef--chefa-restaurante-e-pizzaria-vila-pedroso/ff02df3e-c472-495b-a762-49a853d20a28" target="_blank" rel="noopener">Pedir pelo iFood</a>
+  </div>
+  <small>Rua José Nasser Filho, 50 · Vila Pedroso · Arujá – SP</small>
+</nav>
 
 <main id="topo">
 <section class="hero">
@@ -369,7 +455,7 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
       <figure class="ph rv" data-lb data-cap="Pizza de calabresa"><img src="img/calabresa.jpg" alt="Pizza de calabresa com azeitonas" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
       <figure class="ph rv" data-lb data-cap="Direto do forno"><img src="img/pizza-forno.jpg" alt="Pizza saindo quentinha" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
       <figure class="ph rv" data-lb data-cap="Fatias no rodízio"><img src="img/delivery.jpg" alt="Fatias de pizza de vários sabores" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
-      <figure class="ph rv" data-lb data-cap="Pizza para a família toda"><img src="img/pizza-mesa.jpg" alt="Pizza grande na caixa" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza saindo para a mesa"><img src="img/pizza-mesa.jpg" alt="Pizza grande com queijo derretido" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
     </div>
   </div>
 </section>
@@ -384,7 +470,7 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
         <ul class="checks">
           <li>Pizzas salgadas e doces no rodízio</li>
           <li>Cardápio à la carte para quem prefere escolher</li>
-          <li>Chopes, drinks e carta de vinhos</li>
+          <li>Chopes, drinks e vinhos</li>
           <li>Delivery e retirada no balcão</li>
         </ul>
         <div class="btns">
@@ -393,6 +479,25 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
         </div>
       </div>
       <div class="pic"><img src="img/fatias.jpg" alt="Fatias de pizza de vários sabores" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="aniv" id="aniversario">
+  <div class="wrap">
+    <div class="aniv-box rv">
+      <img src="img/chocolate-uva.jpg" alt="" aria-hidden="true" loading="lazy">
+      <div>
+        <span class="eyebrow">Quarta e quinta é dia de comemorar</span>
+        <h2 class="title">Fazendo aniversário? <em>O rodízio é por nossa conta.</em></h2>
+        <p class="lead">Traga 5 pessoas para comemorar com você e o aniversariante ganha o rodízio. Válido às quartas e quintas-feiras.</p>
+        <div class="btns">
+          <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20comemorar%20meu%20anivers%C3%A1rio%20no%20rod%C3%ADzio.%20Como%20funciona%20a%20promo%C3%A7%C3%A3o%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Combinar meu aniversário</a>
+          <a class="btn btn-ghost" href="#visite">Ver horários</a>
+        </div>
+        <p class="fine">Confirme as condições com a casa pelo WhatsApp antes de ir.</p>
+      </div>
+      <div class="badge" aria-hidden="true"><div><b>5+1</b><span>Rodízio grátis</span><p>Você traz 5 amigos, o aniversariante não paga</p></div></div>
     </div>
   </div>
 </section>
@@ -480,6 +585,20 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
   </div>
 </section>
 
+<section class="insta">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">No Instagram</span>
+        <h2 class="title rv" style="margin-bottom:6px">Acompanhe a <em>@chefechefaaruja</em>.</h2>
+        <p class="lead rv">Sorteios, novidades e os sabores da semana para mais de 4 mil seguidores.</p>
+      </div>
+      <a class="btn btn-ig rv" href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Seguir no Instagram</a>
+    </div>
+    <div class="ig-grid rv"><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Pizza de carne seca com mel"><img src="img/carne-seca-mel.jpg" alt="Pizza de carne seca com mel" loading="lazy"></a><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Churrasco na brasa"><img src="img/churrasco.jpg" alt="Churrasco na brasa" loading="lazy"></a><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Pizza de chocolate com uva"><img src="img/chocolate-uva.jpg" alt="Pizza de chocolate com uva" loading="lazy"></a><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Buffet do almoço"><img src="img/buffet-sala.jpg" alt="Buffet do almoço" loading="lazy"></a><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Pizza saindo do forno"><img src="img/pizza-forno.jpg" alt="Pizza saindo do forno" loading="lazy"></a><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener" aria-label="Ver no Instagram: Costela na brasa"><img src="img/costela.jpg" alt="Costela na brasa" loading="lazy"></a></div>
+  </div>
+</section>
+
 <section class="visit" id="visite">
   <div class="wrap">
     <span class="eyebrow rv">Venha nos visitar</span>
@@ -536,6 +655,13 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
 
 <a class="fab" id="fab" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><span class="lbl">Peça pelo WhatsApp</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
 
+<nav class="mbar" id="mbar" aria-label="Ações rápidas">
+  <a class="wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+  <a href="tel:+551146543272"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Ligar</a>
+  <a href="https://www.ifood.com.br/delivery/aruja-sp/chef--chefa-restaurante-e-pizzaria-vila-pedroso/ff02df3e-c472-495b-a762-49a853d20a28" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>iFood</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chef%20%26%20Chefa%2C%20Rua%20Jos%C3%A9%20Nasser%20Filho%2C%2050%20-%20Vila%20Pedroso%2C%20Aruj%C3%A1%20-%20SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Rota</a>
+</nav>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="x" aria-label="Fechar">✕</button>
   <button class="pv" aria-label="Anterior">‹</button>
@@ -571,6 +697,24 @@ footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
     document.querySelectorAll('#hours li').forEach(function(li){li.classList.toggle('today',+li.dataset.d===n.d)});
   }
   upd();setInterval(upd,60000);
+
+  // menu do celular
+  var bg=document.getElementById('burger'),mn=document.getElementById('mnav');
+  function setM(o){document.body.classList.toggle('menu-on',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');document.documentElement.style.overflow=o?'hidden':''}
+  bg.addEventListener('click',function(){setM(!document.body.classList.contains('menu-on'))});
+  mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setM(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')setM(false)});
+  addEventListener('resize',function(){if(innerWidth>900)setM(false)});
+
+  // barra de ações (celular)
+  var mb=document.getElementById('mbar');
+  function onB(){mb.classList.toggle('on',scrollY>innerHeight*.55)}
+  addEventListener('scroll',onB,{passive:true});onB();
+
+  // seção atual no menu
+  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
 
   // botão flutuante
   var fab=document.getElementById('fab');
