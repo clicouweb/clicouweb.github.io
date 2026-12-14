@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chef &amp; Chefa | Pizza &amp; Grill em Arujá – SP</title>
+<meta name="description" content="Chef & Chefa Pizza & Grill, na Vila Pedroso em Arujá – SP. Almoço com buffet e churrasco, rodízio de pizzas e à la carte à noite, e delivery. Nota 4,4 no Google.">
+<meta property="og:title" content="Chef & Chefa – Pizza & Grill em Arujá">
+<meta property="og:description" content="Almoço com buffet e churrasco, rodízio de pizzas à noite e delivery. Rua José Nasser Filho, 50 – Arujá.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#120e0c">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#120e0c; --char2:#1b1512; --wood:#241a15; --line:rgba(246,239,228,.12);
+  --cream:#f6efe4; --muted:#c9bcaa; --wine:#a3162a; --wine2:#c21f35; --ember:#f08a3c; --gold:#e8b65a;
+  --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--char);color:var(--cream);font-family:Manrope,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+section{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ember)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+h2.title{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(34px,5.4vw,62px);line-height:1.05;letter-spacing:-.01em;margin:14px 0 16px}
+h2.title em{font-style:italic;color:var(--ember);font-weight:700}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:620px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:#25d366;color:#08210f;box-shadow:0 10px 30px -8px rgba(37,211,102,.55)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(37,211,102,.7)}
+.btn-wine{background:var(--wine);color:#fff;box-shadow:0 10px 30px -10px rgba(163,22,42,.8)}
+.btn-wine:hover{background:var(--wine2);transform:translateY(-2px)}
+.btn-ghost{background:rgba(246,239,228,.06);color:var(--cream);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(246,239,228,.12)}
+
+/* topo */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(18,14,12,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand img{height:46px;width:auto;border-radius:10px}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:700;font-size:14px;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--cream)}
+.nav .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.nav ul{display:none}}
+@media (max-width:520px){.nav .btn span{display:none}.nav .btn{padding:11px}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.12);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 80% at 80% 10%,rgba(18,14,12,0) 0%,rgba(18,14,12,.35) 55%,rgba(18,14,12,.92) 100%),
+  linear-gradient(180deg,rgba(18,14,12,.55) 0%,rgba(18,14,12,0) 22%,rgba(18,14,12,.15) 50%,rgba(18,14,12,.96) 92%)}
+.hero .content{padding:140px 0 70px}
+.hero .logo{width:min(380px,78vw);border-radius:16px;box-shadow:0 20px 60px -20px #000;opacity:0;transform:translateY(16px);animation:up .9s .2s var(--ease) forwards}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(44px,8.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:26px 0 18px;max-width:900px}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.15s}
+.hero h1 em{font-style:italic;color:var(--ember)}
+@keyframes rise{to{transform:none}}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p.sub{font-size:clamp(17px,2vw,20px);color:#e9dfd0;max-width:600px;opacity:0;animation:up .9s .55s var(--ease) forwards}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;opacity:0;animation:up .9s .75s var(--ease) forwards}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--muted);font-size:14px;font-weight:600;opacity:0;animation:up .9s .95s var(--ease) forwards}
+.hero .meta b{color:var(--cream)}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:rgba(18,14,12,.6);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--cream);backdrop-filter:blur(6px)}
+.status i{width:9px;height:9px;border-radius:50%;background:#7c7c7c}
+.status.open i{background:#35d07f;box-shadow:0 0 0 0 rgba(53,208,127,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(53,208,127,0)}100%{box-shadow:0 0 0 0 rgba(53,208,127,0)}}
+.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(246,239,228,.35);border-radius:20px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--cream);animation:sh 1.6s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:700px){.scroll-hint{display:none}.hero .content{padding-bottom:46px}}
+
+/* faixa */
+.strip{background:var(--wine);overflow:hidden;border-block:1px solid rgba(255,255,255,.08);transform:rotate(-1.2deg);margin:-14px -2vw 0;position:relative;z-index:3}
+.strip .track{display:flex;gap:0;width:max-content;animation:mq 34s linear infinite}
+.strip span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(20px,2.6vw,30px);padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.strip span::after{content:"✦";font-style:normal;font-size:.6em;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* dia e noite */
+.duo{padding:120px 0 90px}
+.duo .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+.card-time{position:relative;border-radius:26px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+.card-time img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.card-time:hover img{transform:scale(1.05)}
+.card-time::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,14,12,0) 25%,rgba(18,14,12,.94) 82%)}
+.card-time .in{padding:34px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tag.sun{background:rgba(232,182,90,.18);color:var(--gold);border:1px solid rgba(232,182,90,.35)}
+.tag.moon{background:rgba(240,138,60,.16);color:var(--ember);border:1px solid rgba(240,138,60,.35)}
+.card-time h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,3.4vw,42px);line-height:1.05;margin:14px 0 10px}
+.card-time p{color:#e3d8c8;max-width:440px}
+.card-time ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.card-time li{font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;background:rgba(246,239,228,.08);border:1px solid var(--line)}
+.card-time .hrs{margin-top:16px;font-size:14px;color:var(--muted);font-weight:600}
+.card-time .hrs b{color:var(--cream)}
+@media (max-width:860px){.duo .grid{grid-template-columns:1fr}.card-time{min-height:500px}}
+
+/* pizzas */
+.pizzas{padding:90px 0 110px;background:radial-gradient(80% 60% at 15% 0%,rgba(163,22,42,.22),transparent 60%),var(--char)}
+.pizzas .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:46px}
+.feat{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.feat:hover img{transform:scale(1.04)}
+.feat .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(180deg,transparent,rgba(10,8,7,.92))}
+.feat .cap small{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.feat .cap h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,2.6vw,34px);line-height:1.1;margin-top:6px}
+.feat .cap p{color:var(--muted);font-size:14px;margin-top:6px;max-width:420px}
+.feat.big{aspect-ratio:4/5}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:22px}
+.stack .feat{aspect-ratio:auto;min-height:280px}
+.flavors{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.flavors .ph{aspect-ratio:4/5;border-radius:18px}
+@media (max-width:900px){.feature{grid-template-columns:1fr}.stack{grid-template-rows:none;grid-template-columns:1fr 1fr}.stack .feat{aspect-ratio:3/4;min-height:0}.flavors{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.stack{grid-template-columns:1fr}.stack .feat{aspect-ratio:4/5}}
+.ph{position:relative;overflow:hidden;cursor:zoom-in;background:#000;border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .4s}
+.ph:hover img{transform:scale(1.06)}
+.ph .zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(18,14,12,.65);display:grid;place-items:center;opacity:.85}
+.ph .zoom svg{width:16px;height:16px}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.note b{color:var(--cream)}
+
+/* rodízio destaque */
+.rodizio{padding:0 0 110px}
+.rod-box{position:relative;border-radius:30px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:480px;border:1px solid var(--line);background:var(--wood)}
+.rod-box .txt{padding:clamp(30px,5vw,60px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#2a1d17,#160f0c)}
+.rod-box .pic{position:relative}
+.rod-box .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rod-box .pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1a120e 0%,rgba(26,18,14,0) 30%)}
+.checks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:#e7dccb}
+.checks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--wine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.rod-box .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:860px){.rod-box{grid-template-columns:1fr}.rod-box .pic{min-height:360px;order:-1}.rod-box .pic::before{background:linear-gradient(0deg,#1a120e 0%,rgba(26,18,14,0) 40%)}}
+
+/* almoço */
+.almoco{padding:110px 0;background:linear-gradient(180deg,var(--char2),var(--char))}
+.almoco .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;margin-top:10px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:12px}
+.mosaic .ph{border-radius:16px}
+.mosaic .a{grid-row:span 2}
+.mosaic .b{grid-row:span 2}
+.mosaic .c{grid-column:span 2;grid-row:span 2}
+.menu{margin-top:30px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(246,239,228,.03)}
+.menu h4{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:18px 22px 6px}
+.menu .row{display:flex;align-items:baseline;gap:10px;padding:10px 22px}
+.menu .row span{font-weight:700}
+.menu .row small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.menu .row i{flex:1;border-bottom:1px dotted rgba(246,239,228,.25);transform:translateY(-4px)}
+.menu .row b{font-family:"Playfair Display",Georgia,serif;font-size:19px;white-space:nowrap;color:var(--cream)}
+.menu .sep{height:1px;background:var(--line);margin:8px 0}
+.menu .foot{padding:14px 22px 18px;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.almoco .grid{grid-template-columns:1fr}.mosaic{grid-auto-rows:120px}}
+
+/* ambiente */
+.ambiente{padding:110px 0}
+.amb{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:40px}
+.amb .ph{border-radius:24px}
+.amb .main{aspect-ratio:3/2}
+.amb .side{display:grid;gap:22px}
+.amb .side .ph{aspect-ratio:auto;min-height:0}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.f{padding:20px;border-radius:18px;background:rgba(246,239,228,.04);border:1px solid var(--line)}
+.f svg{width:26px;height:26px;color:var(--ember)}
+.f b{display:block;margin-top:10px;font-size:15px}
+.f span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.amb{grid-template-columns:1fr}.amb .side{grid-template-columns:1fr 1fr}.amb .side .ph{aspect-ratio:1}.feats{grid-template-columns:1fr 1fr}}
+
+/* avaliações */
+.reviews{padding:110px 0;background:radial-gradient(70% 70% at 85% 30%,rgba(240,138,60,.12),transparent 60%),var(--char2)}
+.rv-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center;margin-top:20px}
+.score{text-align:center;padding:40px 30px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(163,22,42,.28),rgba(18,14,12,.4))}
+.score .num{font-family:"Playfair Display",Georgia,serif;font-size:clamp(84px,12vw,132px);font-weight:800;line-height:1}
+.stars{position:relative;display:inline-block;font-size:30px;letter-spacing:4px;color:rgba(246,239,228,.18);margin-top:6px}
+.stars::before{content:"★★★★★";position:absolute;left:0;top:0;width:var(--p,88%);overflow:hidden;color:var(--gold);white-space:nowrap}
+.score p{color:var(--muted);margin-top:8px;font-weight:600}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:140px 1fr 36px;gap:14px;align-items:center;font-weight:700;font-size:15px}
+.bar .t{height:10px;border-radius:10px;background:rgba(246,239,228,.08);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--wine),var(--ember));transition:width 1.4s var(--ease)}
+.bar em{font-style:normal;color:var(--muted);text-align:right}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.q{padding:26px;border-radius:22px;background:rgba(246,239,228,.04);border:1px solid var(--line)}
+.q .s{color:var(--gold);letter-spacing:3px}
+.q p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;margin-top:10px}
+.q small{display:block;margin-top:14px;color:var(--muted);font-size:13px;font-weight:600}
+@media (max-width:900px){.rv-grid,.quotes{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 30px}}
+
+/* visite */
+.visit{padding:110px 0 120px}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.panel{border-radius:26px;border:1px solid var(--line);background:rgba(246,239,228,.03);padding:30px}
+.hours{list-style:none;margin-top:6px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.hours li:last-child{border:0}
+.hours li span{color:var(--muted);text-align:right}
+.hours li.today{color:var(--ember)}
+.hours li.today span{color:var(--cream)}
+.c-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.c-row:last-of-type{border:0}
+.c-row svg{width:22px;height:22px;flex:none;color:var(--ember);margin-top:3px}
+.c-row b{display:block}
+.c-row a{color:var(--gold);font-weight:700;text-decoration:none}
+.map{width:100%;height:100%;min-height:340px;border:0;border-radius:26px;filter:grayscale(.2) contrast(1.05)}
+.mapwrap{border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:340px}
+.v-grid .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media (max-width:900px){.v-grid{grid-template-columns:1fr}}
+
+/* final */
+.final{position:relative;padding:130px 0;text-align:center;overflow:hidden;isolation:isolate}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,14,12,.9),rgba(18,14,12,.55) 50%,rgba(18,14,12,.92))}
+.final .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+footer.site{padding:40px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer.site img{height:40px;border-radius:8px}
+footer.site a{color:var(--cream);text-decoration:none;font-weight:700}
+
+/* botão flutuante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.7);transition:transform .25s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;color:#fff}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ring 2.4s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.fab .lbl{position:absolute;right:74px;white-space:nowrap;background:var(--cream);color:var(--char);font-weight:800;font-size:13px;padding:9px 14px;border-radius:12px;box-shadow:0 10px 24px -10px #000;opacity:0;transform:translateX(8px);transition:.35s var(--ease);pointer-events:none}
+.fab.show .lbl{opacity:1;transform:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,6,5,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:100%;max-height:84vh;border-radius:14px;box-shadow:0 30px 80px -20px #000}
+.lb .cap{position:absolute;left:0;right:0;bottom:3vh;text-align:center;color:var(--muted);font-weight:600;padding:0 70px}
+.lb button{position:absolute;background:rgba(246,239,228,.1);border:1px solid var(--line);color:var(--cream);width:50px;height:50px;border-radius:50%;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:18px;right:18px}
+.lb .pv{left:16px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
+@media (max-width:600px){.lb .pv,.lb .nx{top:auto;bottom:2vh;transform:none}.lb .cap{bottom:3.4vh}}
+
+/* revelação */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero .logo,.hero p.sub,.hero .ctas,.hero .meta{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Chef &amp; Chefa – início"><img src="img/logo.jpg" alt="Chef &amp; Chefa Pizza &amp; Grill"></a>
+    <ul>
+      <li><a href="#casa">A casa</a></li>
+      <li><a href="#pizzas">Pizzas</a></li>
+      <li><a href="#almoco">Almoço</a></li>
+      <li><a href="#ambiente">Ambiente</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#visite">Horários</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Pedir no WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="bg"><img src="img/hero.jpg" alt="Pizza de calabresa com azeitonas servida na tábua de madeira" fetchpriority="high"></div>
+  <div class="wrap content">
+    <img class="logo" src="img/logo.jpg" alt="Chef &amp; Chefa Pizza &amp; Grill">
+    <h1><span class="l"><span>Pizza de verdade,</span></span><span class="l"><span><em>brasa</em> de verdade.</span></span></h1>
+    <p class="sub">Almoço com buffet e churrasco, rodízio de pizzas e à la carte à noite, e delivery quentinho em Arujá.</p>
+    <div class="ctas">
+      <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Pedir no WhatsApp</a>
+      <a class="btn btn-ghost" href="#pizzas">Ver as pizzas</a>
+    </div>
+    <div class="meta">
+      <span class="status" id="status"><i></i><span>Verificando horário…</span></span>
+      <span>★ <b>4,4</b> no Google · 750 avaliações</span>
+      <span>Vila Pedroso · Arujá – SP</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="track">
+  <span>Rodízio de pizzas</span><span>Almoço com churrasco</span><span>Buffet de saladas</span><span>À la carte</span><span>Delivery</span><span>Pizzas doces</span><span>Chopes e drinks</span>
+  <span>Rodízio de pizzas</span><span>Almoço com churrasco</span><span>Buffet de saladas</span><span>À la carte</span><span>Delivery</span><span>Pizzas doces</span><span>Chopes e drinks</span>
+</div></div>
+
+<section class="duo" id="casa">
+  <div class="wrap">
+    <span class="eyebrow rv">Duas casas em uma</span>
+    <h2 class="title rv">De dia, <em>almoço</em>.<br>De noite, <em>pizza</em>.</h2>
+    <p class="lead rv">Um espaço familiar na Vila Pedroso, com buffet de saladas, pratos quentes e grelhados no almoço, e o forno a todo vapor no jantar.</p>
+    <div class="grid">
+      <article class="card-time rv">
+        <img src="img/buffet-sala.jpg" alt="Buffet de almoço visto de cima, com saladas e pratos quentes" loading="lazy">
+        <div class="in">
+          <span class="tag sun">☀ Almoço</span>
+          <h3>Buffet caprichado e churrasco na brasa</h3>
+          <p>Variedade de saladas, pratos quentes e aquele churrasco que já virou tradição da casa.</p>
+          <ul><li>Self service</li><li>Churrasco</li><li>Buffet de saladas</li><li>Marmitex</li></ul>
+          <p class="hrs">Seg a sáb <b>11h30 às 15h</b> · Dom <b>11h30 às 16h</b></p>
+        </div>
+      </article>
+      <article class="card-time rv">
+        <img src="img/pizza-mesa.jpg" alt="Pizza sendo servida na mesa entre amigos" loading="lazy">
+        <div class="in">
+          <span class="tag moon">☾ Jantar</span>
+          <h3>Rodízio de pizzas e à la carte</h3>
+          <p>Pizzas salgadas e doces saindo do forno, para pedir à vontade ou escolher no cardápio.</p>
+          <ul><li>Rodízio</li><li>À la carte</li><li>Pizzas doces</li><li>Delivery</li></ul>
+          <p class="hrs">Qua, qui e dom <b>18h30 às 22h</b> · Sex, sáb e feriados <b>18h30 às 23h</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pizzas" id="pizzas">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow rv">Sabores da casa</span>
+        <h2 class="title rv">Feita para <em>dividir</em><br>(ou não).</h2>
+      </div>
+      <p class="lead rv">Massa assada no forno, recheio generoso e combinações que só tem aqui. Toque nas fotos para ver maior.</p>
+    </div>
+
+    <div class="feature">
+      <figure class="feat big rv" data-lb data-cap="Pizza de carne seca com queijo coalho e mel">
+        <img src="img/carne-seca-mel.jpg" alt="Fatia de pizza de carne seca com queijo coalho e mel" loading="lazy">
+        <figcaption class="cap"><small>Sabor nordestino</small><h3>Carne seca com queijo coalho e mel</h3><p>Salgado e docinho no mesmo pedaço, com um fio de mel por cima.</p></figcaption>
+      </figure>
+      <div class="stack">
+        <figure class="feat rv" data-lb data-cap="Pizza de chocolate ao leite e branco com uva verde">
+          <img src="img/chocolate-uva.jpg" alt="Pizza de chocolate ao leite e branco com uvas verdes" loading="lazy">
+          <figcaption class="cap"><small>Doce</small><h3>Chocolate ao leite e branco com uva verde</h3><p>No cardápio à la carte e no delivery.</p></figcaption>
+        </figure>
+        <figure class="feat rv" data-lb data-cap="Fatias de vários sabores">
+          <img src="img/fatias.jpg" alt="Fatias de pizzas de vários sabores sobre a mesa de madeira" loading="lazy">
+          <figcaption class="cap"><small>Rodízio</small><h3>Um sabor diferente a cada rodada</h3></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="flavors">
+      <figure class="ph rv" data-lb data-cap="Pizza com brócolis e bacon"><img src="img/pizza-brocolis.jpg" alt="Pizza com brócolis e bacon" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza com palmito"><img src="img/pizza-palmito.jpg" alt="Pizza com palmito e salsinha" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza de frango"><img src="img/pizza-frango.jpg" alt="Pizza de frango com cobertura cremosa" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza com batata palha"><img src="img/pizza-batata.jpg" alt="Pizza com batata palha" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza de calabresa"><img src="img/calabresa.jpg" alt="Pizza de calabresa com azeitonas" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Direto do forno"><img src="img/pizza-forno.jpg" alt="Pizza saindo quentinha" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Fatias no rodízio"><img src="img/delivery.jpg" alt="Fatias de pizza de vários sabores" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+      <figure class="ph rv" data-lb data-cap="Pizza para a família toda"><img src="img/pizza-mesa.jpg" alt="Pizza grande na caixa" loading="lazy"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rodizio">
+  <div class="wrap">
+    <div class="rod-box rv">
+      <div class="txt">
+        <span class="eyebrow">A noite é da pizza</span>
+        <h2 class="title">Rodízio <em>sem pressa</em>.</h2>
+        <p class="lead">Pizzas doces e salgadas passando na mesa, num ambiente tranquilo para reunir a família e os amigos.</p>
+        <ul class="checks">
+          <li>Pizzas salgadas e doces no rodízio</li>
+          <li>Cardápio à la carte para quem prefere escolher</li>
+          <li>Chopes, drinks e carta de vinhos</li>
+          <li>Delivery e retirada no balcão</li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-wine" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20rod%C3%ADzio%20de%20pizzas." target="_blank" rel="noopener">Perguntar sobre o rodízio</a>
+          <a class="btn btn-ghost" href="https://www.ifood.com.br/delivery/aruja-sp/chef--chefa-restaurante-e-pizzaria-vila-pedroso/ff02df3e-c472-495b-a762-49a853d20a28" target="_blank" rel="noopener">Pedir pelo iFood</a>
+        </div>
+      </div>
+      <div class="pic"><img src="img/fatias.jpg" alt="Fatias de pizza de vários sabores" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="almoco" id="almoco">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="eyebrow rv">Almoço</span>
+        <h2 class="title rv">O almoço <em>de todo dia</em>, do jeito certo.</h2>
+        <p class="lead rv">Buffet com variedade de saladas e pratos quentes, e o churrasco preparado na hora. Também tem marmitex e pratos executivos para levar ou receber em casa.</p>
+        <div class="menu rv">
+          <h4>Marmitex</h4>
+          <div class="row"><span>Frango na brasa<small>Arroz, feijão, farofa, fritas e legumes</small></span><i></i><b>R$ 29,00</b></div>
+          <div class="row"><span>Churrasco misto<small>Frango, linguiça e carne</small></span><i></i><b>R$ 35,00</b></div>
+          <div class="row"><span>Churrasco de carne</span><i></i><b>R$ 40,00</b></div>
+          <div class="sep"></div>
+          <h4>Executivo · serve 1</h4>
+          <div class="row"><span>Filé de coxa na brasa</span><i></i><b>R$ 68,00</b></div>
+          <div class="row"><span>Parmegiana de berinjela</span><i></i><b>R$ 68,00</b></div>
+          <div class="row"><span>Picanha na brasa</span><i></i><b>R$ 132,00</b></div>
+          <div class="sep"></div>
+          <h4>À la carte · serve 2</h4>
+          <div class="row"><span>Parmegiana de carne</span><i></i><b>R$ 195,00</b></div>
+          <div class="row"><span>Churrasco de picanha</span><i></i><b>R$ 245,00</b></div>
+          <p class="foot">Preços do cardápio de delivery. Podem mudar sem aviso; confirme no pedido.</p>
+        </div>
+      </div>
+      <div class="mosaic">
+        <figure class="ph a rv" data-lb data-cap="Churrasco preparado na hora"><img src="img/churrasco.jpg" alt="Churrasqueiro cortando carne na hora" loading="lazy"></figure>
+        <figure class="ph b rv" data-lb data-cap="Carnes na brasa"><img src="img/brasa.jpg" alt="Espetos de carne na brasa" loading="lazy"></figure>
+        <figure class="ph c rv" data-lb data-cap="Buffet de saladas"><img src="img/saladas.jpg" alt="Buffet de saladas com cenoura, vagem e legumes" loading="lazy"></figure>
+        <figure class="ph a rv" data-lb data-cap="Pratos quentes no buffet"><img src="img/buffet.jpg" alt="Buffet com macarrão, fritas e legumes" loading="lazy"></figure>
+        <figure class="ph b rv" data-lb data-cap="Queijo coalho na brasa"><img src="img/queijo-coalho.jpg" alt="Queijo coalho grelhado" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ambiente" id="ambiente">
+  <div class="wrap">
+    <span class="eyebrow rv">O espaço</span>
+    <h2 class="title rv">Lugar para <em>ficar</em>.</h2>
+    <p class="lead rv">Salão amplo, mesas na cobertura e clima de casa. Já recebeu até festa de casamento.</p>
+    <div class="amb">
+      <figure class="ph main rv" data-lb data-cap="Fachada do Chef &amp; Chefa, na Rua José Nasser Filho, 50"><img src="img/fachada.jpg" alt="Fachada do Chef &amp; Chefa com o letreiro vermelho" loading="lazy"></figure>
+      <div class="side">
+        <figure class="ph rv" data-lb data-cap="O salão à noite"><img src="img/salao.jpg" alt="Salão do restaurante cheio à noite" loading="lazy"></figure>
+        <figure class="ph rv" data-lb data-cap="Carnes na brasa"><img src="img/costela.jpg" alt="Carne assando na brasa" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="f rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><b>Mesas na cobertura</b><span>Ao ar livre, no alto</span></div>
+      <div class="f rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8M12 15v7M6 3h12l-1 7a5 5 0 0 1-10 0L6 3z"/></svg><b>Vinhos e drinks</b><span>Chopes, cervejas e coquetéis</span></div>
+      <div class="f rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 6M12 10H8M9 13a5 5 0 1 0 6.5 5"/></svg><b>Acessível</b><span>Entrada, banheiro e assentos</span></div>
+      <div class="f rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><b>Aceita reservas</b><span>Combine pelo WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <span class="eyebrow rv">Quem vem, volta</span>
+    <h2 class="title rv">O que dizem <em>no Google</em>.</h2>
+    <div class="rv-grid">
+      <div class="score rv">
+        <div class="num">4,4</div>
+        <div class="stars" style="--p:88%">★★★★★</div>
+        <p>750 avaliações no Google</p>
+      </div>
+      <div class="bars rv" id="bars">
+        <p class="note" style="margin:0 0 4px">Assuntos mais comentados nas avaliações</p>
+        <div class="bar"><span>Rodízio</span><div class="t"><i data-w="100"></i></div><em>40</em></div>
+        <div class="bar"><span>Buffet</span><div class="t"><i data-w="22.5"></i></div><em>9</em></div>
+        <div class="bar"><span>Pizzas doces</span><div class="t"><i data-w="20"></i></div><em>8</em></div>
+        <div class="bar"><span>Churrasco</span><div class="t"><i data-w="15"></i></div><em>6</em></div>
+        <div class="bar"><span>Self service</span><div class="t"><i data-w="15"></i></div><em>6</em></div>
+      </div>
+    </div>
+    <div class="quotes">
+      <blockquote class="q rv"><div class="s">★★★★★</div><p>“Ambiente tranquilo, funcionários muito educados, gentis e cordiais.”</p><small>Avaliação no Google</small></blockquote>
+      <blockquote class="q rv"><div class="s">★★★★★</div><p>“Rodízio bem servido de pizzas doces e salgadas. Excelente atendimento.”</p><small>Avaliação no Google</small></blockquote>
+      <blockquote class="q rv"><div class="s">★★★★★</div><p>“Fizemos nossa festa de casamento nesse sábado e foi incrível.”</p><small>Avaliação no Google</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visite">
+  <div class="wrap">
+    <span class="eyebrow rv">Venha nos visitar</span>
+    <h2 class="title rv">Horários e <em>endereço</em>.</h2>
+    <div class="v-grid">
+      <div class="panel rv">
+        <ul class="hours" id="hours">
+          <li data-d="1">Segunda <span>Almoço 11h30–15h</span></li>
+          <li data-d="2">Terça <span>Almoço 11h30–15h</span></li>
+          <li data-d="3">Quarta <span>11h30–15h · 18h30–22h</span></li>
+          <li data-d="4">Quinta <span>11h30–15h · 18h30–22h</span></li>
+          <li data-d="5">Sexta <span>11h30–15h · 18h30–23h</span></li>
+          <li data-d="6">Sábado <span>11h30–15h · 18h30–23h</span></li>
+          <li data-d="0">Domingo <span>11h30–16h · 18h30–22h</span></li>
+        </ul>
+        <p class="note">Feriados: jantar das <b>18h30 às 23h</b>.</p>
+        <div style="margin-top:18px">
+          <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Rua José Nasser Filho, 50</b>Vila Pedroso, Arujá – SP, 07434-305</div></div>
+          <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><b>Telefone e WhatsApp</b><a href="tel:+551146543272">(11) 4654-3272</a></div></div>
+          <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener">@chefechefaaruja</a></div></div>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa." target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chef%20%26%20Chefa%2C%20Rua%20Jos%C3%A9%20Nasser%20Filho%2C%2050%20-%20Vila%20Pedroso%2C%20Aruj%C3%A1%20-%20SP" target="_blank" rel="noopener">Traçar rota</a>
+        </div>
+      </div>
+      <div class="mapwrap rv">
+        <iframe class="map" title="Mapa do Chef &amp; Chefa em Arujá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Chef%20%26%20Chefa%2C%20Rua%20Jos%C3%A9%20Nasser%20Filho%2C%2050%20-%20Vila%20Pedroso%2C%20Aruj%C3%A1%20-%20SP%2C%2007434-305&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <img src="img/hero.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <span class="eyebrow rv" style="justify-content:center">Bateu a fome?</span>
+    <h2 class="title rv">Sua pizza está a<br><em>uma mensagem</em> de distância.</h2>
+    <div class="ctas rv">
+      <a class="btn btn-wa" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.ifood.com.br/delivery/aruja-sp/chef--chefa-restaurante-e-pizzaria-vila-pedroso/ff02df3e-c472-495b-a762-49a853d20a28" target="_blank" rel="noopener">Pedir pelo iFood</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="Chef &amp; Chefa Pizza &amp; Grill">
+    <div>Rua José Nasser Filho, 50 · Vila Pedroso · Arujá – SP<br><a href="tel:+551146543272">(11) 4654-3272</a> · <a href="https://www.instagram.com/chefechefaaruja/" target="_blank" rel="noopener">@chefechefaaruja</a></div>
+    <div>© <span id="ano">2026</span> Chef &amp; Chefa</div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/551146543272?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Chef%20%26%20Chefa%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp"><span class="lbl">Peça pelo WhatsApp</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="x" aria-label="Fechar">✕</button>
+  <button class="pv" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="nx" aria-label="Próxima">›</button>
+  <div class="cap"></div>
+</div>
+
+<script>
+(function(){
+  // menu fixo
+  var nav=document.getElementById('nav');
+  function onS(){nav.classList.toggle('solid',scrollY>40)}
+  addEventListener('scroll',onS,{passive:true});onS();
+
+  // revelar ao rolar
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var bars=document.getElementById('bars');
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bars.querySelectorAll('i[data-w]').forEach(function(i){i.style.width=i.dataset.w+'%'});o.disconnect()}},{threshold:.3}).observe(bars);
+
+  // aberto agora (horário de Brasília)
+  var H={0:[[690,960],[1110,1320]],1:[[690,900]],2:[[690,900]],3:[[690,900],[1110,1320]],4:[[690,900],[1110,1320]],5:[[690,900],[1110,1380]],6:[[690,900],[1110,1380]]};
+  function sp(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);return{d:d,m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)}}
+  function fmt(m){var h=Math.floor(m/60),mi=m%60;return h+'h'+(mi?String(mi).padStart(2,'0'):'')}
+  function upd(){
+    var n=sp(),el=document.getElementById('status'),t=el.querySelector('span'),open=null,next=null;
+    (H[n.d]||[]).forEach(function(r){if(n.m>=r[0]&&n.m<r[1])open=r;if(!next&&n.m<r[0])next=r});
+    el.classList.toggle('open',!!open);
+    if(open){t.textContent='Aberto agora · até '+fmt(open[1])}
+    else if(next){t.textContent='Fechado · abre hoje às '+fmt(next[0])}
+    else{var d=(n.d+1)%7;t.textContent='Fechado · abre amanhã às '+fmt(H[d][0][0])}
+    document.querySelectorAll('#hours li').forEach(function(li){li.classList.toggle('today',+li.dataset.d===n.d)});
+  }
+  upd();setInterval(upd,60000);
+
+  // botão flutuante
+  var fab=document.getElementById('fab');
+  setTimeout(function(){fab.classList.add('show');setTimeout(function(){fab.classList.remove('show')},5000)},3500);
+
+  // galeria ampliada
+  var items=[].slice.call(document.querySelectorAll('[data-lb]')),lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap'),cur=0;
+  function show(i){cur=(i+items.length)%items.length;var im=items[cur].querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=items[cur].dataset.cap||im.alt}
+  items.forEach(function(it,i){it.addEventListener('click',function(){show(i);lb.classList.add('on');document.body.style.overflow='hidden'})});
+  function close(){lb.classList.remove('on');document.body.style.overflow=''}
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.pv').onclick=function(e){e.stopPropagation();show(cur-1)};
+  lb.querySelector('.nx').onclick=function(e){e.stopPropagation();show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+  document.getElementById('ano').textContent=new Date().getFullYear();
+})();
+</script>
+<script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div style="background:#0f0f0f;color:#cfcfcf;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;text-align:center;padding:14px 16px;">Site desenvolvido por <strong style="color:#fff">Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20quero%20um%20site%20profissional%20e%20seguro%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" style="color:#e0a93b;font-weight:600;text-decoration:none;white-space:nowrap">Fale comigo no WhatsApp →</a></div>
+</body>
+</html>
