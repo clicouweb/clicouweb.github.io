@@ -456,8 +456,8 @@ function renderKPIs(){
 }
 function applyFilters(){
   const fs=document.getElementById('f-site').value,fw=document.getElementById('f-wa').value,
-    fr=parseFloat(document.getElementById('f-rating').value),fv=parseInt(document.getElementById('f-rev').value),
-    ft=document.getElementById('f-text').value.toLowerCase();
+    fr=parseFloat(document.getElementById('f-rating').value),fv=parseInt(document.getElementById('f-rev').value);
+  let ft=document.getElementById('f-text').value.toLowerCase();
   if(ft.indexOf('@')>-1)ft=''; /* e-mail de preenchimento automático do navegador não é busca de lead */
   return leads.filter(l=>{
     if(fs==='no'&&hasSite(l))return false;if(fs==='yes'&&!hasSite(l))return false;
