@@ -202,6 +202,7 @@ textarea{resize:vertical;min-height:120px}
           <button class="btn btn-gh btn-sm" id="btn-gmaps" style="align-self:flex-end">🗺️ Google Maps</button>
           <button class="btn btn-gh btn-sm" id="btn-export" style="align-self:flex-end">⬇ Exportar CSV</button>
           <button class="btn btn-gh btn-sm" id="btn-enrich-all" style="align-self:flex-end">✨ Enriquecer todos</button>
+          <button class="btn btn-o btn-sm" id="btn-add-lead" style="align-self:flex-end">➕ Adicionar lead</button>
           <button class="btn btn-gh btn-sm" id="btn-clear" style="align-self:flex-end">🗑 Limpar tudo</button>
         </div>
         <div class="radar">
@@ -249,6 +250,7 @@ textarea{resize:vertical;min-height:120px}
             <li><b>Buscar leads:</b> use a busca grátis (OpenStreetMap) por nicho + cidade, ou importe uma lista (ex.: export do ProspectAI).</li>
             <li><b>Radar:</b> os leads aparecem pontuados de 0 a 100 (🔥 Quente / Morno / Frio). Quem <b>não tem site</b> e é um negócio ativo pontua mais alto — é o melhor cliente pra você.</li>
             <li><b>Filtre</b> por "sem site", nota, avaliações, etc., e foque nos quentes.</li>
+            <li><b>Não achou um negócio que você conhece?</b> Ele pode não estar no mapa livre. No Radar, use <b>➕ Adicionar lead</b> e cadastre na mão (nome, WhatsApp, Instagram, endereço) — vira card normal, com score e botão 🌐 Gerar site se não tiver site.</li>
             <li><b>Gerar demo:</b> em cada lead, crie um site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link.</li>
             <li><b>🌐 Gerar site (só em quem NÃO tem site):</b> abre um prompt completo, já preenchido com os dados do cliente, pra colar no Claude Duet. Ele pesquisa o cliente em toda a internet e cria o site profissional de verdade, no padrão dos sites da Clicou Web. É diferente da demo rápida.</li>
             <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
@@ -284,12 +286,12 @@ function renderHistory(){
   if(!history.length){box.innerHTML='<p class="muted">Nenhuma pesquisa ainda. Faça a primeira varredura acima que ela fica registrada aqui.</p>';return}
   box.innerHTML=history.map((h,i)=>{
     const d=new Date(h.when);const dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    const termo=h.tipo==='import'?'📥 Importação de lista':esc(h.niche||'')+(h.bairro?' — '+esc(h.bairro):'')+' · '+esc(h.city||'')+(h.uf?'/'+esc(h.uf):'');
-    const res=h.tipo==='import'?esc(h.added||0)+' lead(s) importado(s)':esc(h.found||0)+' encontrado(s) · '+esc(h.added||0)+' novo(s)';
+    const termo=h.tipo==='import'?'📥 Importação de lista':h.tipo==='manual'?'✍️ Cadastro manual: '+esc(h.name||''):esc(h.niche||'')+(h.bairro?' — '+esc(h.bairro):'')+' · '+esc(h.city||'')+(h.uf?'/'+esc(h.uf):'');
+    const res=(h.tipo==='import'||h.tipo==='manual')?esc(h.added||0)+' lead(s) adicionado(s)':esc(h.found||0)+' encontrado(s) · '+esc(h.added||0)+' novo(s)';
     return '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line,#e5e5e5);padding:8px 0">'
       +'<div><b>'+termo+'</b><br><span class="muted">'+dt+' · '+res+'</span></div>'
       +'<div class="row">'
-      +(h.tipo==='import'?'':'<button class="btn btn-gh btn-sm" data-hist-rerun="'+i+'">🔁 Buscar de novo</button>')
+      +((h.tipo==='import'||h.tipo==='manual')?'':'<button class="btn btn-gh btn-sm" data-hist-rerun="'+i+'">🔁 Buscar de novo</button>')
       +'<button class="btn btn-gh btn-sm" data-hist-view="'+i+'">📡 Ver leads</button>'
       +'<button class="btn btn-gh btn-sm" data-hist-del="'+i+'">✖</button>'
       +'</div></div>'}).join('');
@@ -562,6 +564,41 @@ function dragCard(e,id){dragId=id}
 function dropCard(e,s){if(dragId){setStage(dragId,s);dragId=null}}
 function setStage(id,s){const l=leads.find(x=>x.id===id);if(l){l.stage=s;save();renderFunnel()}}
 function delLead(id){leads=leads.filter(l=>l.id!==id);save();renderRadar();renderFunnel()}
+
+/* ---------- ADICIONAR LEAD MANUAL ---------- */
+function openAddLead(){
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>➕ Adicionar lead</h2>
+    <p class="muted">Pra cliente que a varredura não achou (ex.: não está no mapa livre). Preencha o que você sabe — só o nome é obrigatório. Deixe o site vazio se ele não tiver site: assim o card ganha o botão 🌐 Gerar site.</p>
+    <div class="grid g2" style="margin-top:10px">
+      <div><label>Nome do negócio *</label><input id="m-name" placeholder="ex: Barbearia Mister Duarte"></div>
+      <div><label>Telefone / WhatsApp</label><input id="m-phone" placeholder="ex: 67 99238-2665"></div>
+      <div><label>Categoria / ramo</label><input id="m-category" placeholder="ex: barbearia, pet shop, pizzaria"></div>
+      <div><label>Instagram (@ ou link)</label><input id="m-instagram" placeholder="ex: misterduarteaerorancho"></div>
+      <div style="grid-column:1/-1"><label>Endereço</label><input id="m-address" placeholder="Rua, número, bairro, cidade, UF"></div>
+      <div><label>Site (se tiver)</label><input id="m-site" placeholder="deixe vazio se não tiver site"></div>
+      <div><label>Facebook (link)</label><input id="m-facebook" placeholder=""></div>
+      <div><label>E-mail</label><input id="m-email" placeholder=""></div>
+      <div><label>Horário de funcionamento</label><input id="m-hours" placeholder="ex: seg a sex 9h-20h, sáb 9h-18h"></div>
+      <div><label>Nota no Google</label><input id="m-rating" placeholder="ex: 4.8"></div>
+      <div><label>Nº de avaliações</label><input id="m-reviews" placeholder="ex: 57"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn btn-o" onclick="saveAddLead()">💾 Salvar lead</button>
+    <button class="btn btn-gh" onclick="closeModal()">Cancelar</button></div>`);
+  setTimeout(()=>{const i=document.getElementById('m-name');if(i)i.focus()},50);
+}
+function saveAddLead(){
+  const g=id=>document.getElementById(id).value.trim();
+  const name=g('m-name');
+  if(!name){toast('Preencha o nome do negócio');return}
+  const rating=g('m-rating')?num(g('m-rating')):null;
+  const reviews=g('m-reviews')?parseInt(g('m-reviews')):null;
+  const lead={name,phone:g('m-phone'),category:g('m-category'),instagram:g('m-instagram'),address:g('m-address'),site:g('m-site'),facebook:g('m-facebook'),email:g('m-email'),hours:g('m-hours'),rating,reviews,lat:null,lon:null,manual:true};
+  const added=addLeads([lead]);
+  addHistory({tipo:'manual',name,added});
+  closeModal();
+  if(added){clearRadarFilters();switchView('radar');toast('Lead adicionado ✅')}
+  else toast('Esse lead já estava na lista — completei os dados que faltavam');
+}
 
 /* ---------- ENRIQUECER (lê o site do lead, grátis) ---------- */
 async function fetchSiteText(u){
@@ -871,6 +908,7 @@ document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV
 document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
 document.getElementById('btn-export').onclick=exportCSV;
 document.getElementById('btn-enrich-all').onclick=e=>enrichAll(e.target);
+document.getElementById('btn-add-lead').onclick=openAddLead;
 document.getElementById('btn-gmaps').onclick=()=>{const q=lastQuery||(applyFilters()[0]&&applyFilters()[0].name);if(!q){toast('Faça uma busca primeiro');return}window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank')};
 document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos E o histórico de pesquisas?')){leads=[];history=[];save();saveHistory();renderHistory();renderRadar();renderFunnel()}};
 document.getElementById('btn-hist-clear').onclick=()=>{if(confirm('Limpar só o histórico de pesquisas? Os leads ficam salvos.')){history=[];saveHistory();renderHistory();toast('Histórico limpo — leads mantidos')}};
