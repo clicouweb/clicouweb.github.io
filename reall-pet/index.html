@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reall Pet · Centro Médico Veterinário e Pet Boutique em Arujá</title>
+<meta name="description" content="Clínica e cirurgia, internação, vacinação, cardiologia, banho e tosa, farmácia e boutique para o seu pet em Arujá. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#0d0c0a">
+<meta property="og:title" content="Reall Pet · Centro Médico Veterinário e Pet Boutique">
+<meta property="og:description" content="Tratamento de realeza para o seu pet, em Arujá. Agende pelo WhatsApp.">
+<meta property="og:image" content="https://clicouweb.github.io/reall-pet/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0a; --ink-2:#16140f; --ink-3:#201d16;
+  --gold:#d4af37; --gold-l:#f3d27a; --gold-d:#9a7b2e;
+  --cream:#f6f1e5; --paper:#fbf8f1; --stone:#bdb6a6; --brown:#3a3122;
+  --teal:#2bc4c9; --wa:#25d366; --wa-d:#1ebe5a;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1180px;
+  --gilt:linear-gradient(115deg,#f3d27a 0%,#d4af37 38%,#9a7b2e 62%,#e9c867 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+.gilt{background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--stone);max-width:58ch}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 1rem/1 var(--sans);text-decoration:none;padding:1.05em 1.6em;border-radius:999px;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#08260f}
+.btn-wa:hover{background:var(--wa-d);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(37,211,102,.6)}
+.btn-gold{background:var(--gilt);color:#1b1407}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px -12px rgba(212,175,55,.8)}
+.btn-line{border:1px solid rgba(212,175,55,.55);color:var(--gold-l)}
+.btn-line:hover{background:rgba(212,175,55,.08)}
+.btn-line.dark{color:var(--brown);border-color:var(--gold-d)}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s ease, padding .3s ease, border-color .3s ease;padding:18px 0;border-bottom:1px solid transparent}
+.top.solid{background:rgba(13,12,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom-color:rgba(212,175,55,.18)}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto;transition:height .3s ease}
+.top.solid .brand img{height:38px}
+.brand span{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--stone);letter-spacing:.02em;margin-top:3px}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-size:.95rem;color:#e7e0cf;position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s ease;transform-origin:left}
+.nav a:hover::after{transform:scaleX(1)}
+.top .btn{padding:.8em 1.25em;font-size:.92rem}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(212,175,55,.45);color:var(--gold-l);width:44px;height:44px;border-radius:50%;cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:130px 0 70px;background:
+  radial-gradient(900px 520px at 78% 40%,rgba(212,175,55,.13),transparent 60%),
+  radial-gradient(700px 400px at 10% 90%,rgba(154,123,46,.12),transparent 65%),var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.9rem);margin:0 0 26px;font-weight:600}
+.hero h1 .gilt{background-size:220% 100%;animation:shine 2.4s .5s ease-out both}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.hero p.sub{font-size:1.18rem;color:#d9d1bf;max-width:50ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 40px}
+.seals{display:flex;flex-wrap:wrap;gap:12px 30px;padding-top:26px;border-top:1px solid rgba(212,175,55,.22);font-size:.95rem;color:var(--stone)}
+.seals div{display:flex;align-items:center;gap:10px}
+.seals b{color:var(--cream);font-weight:500}
+.stars{display:inline-flex;gap:2px;color:var(--gold)}
+.stars svg{width:15px;height:15px}
+
+/* Retrato emoldurado (o momento da página) */
+.portrait{position:relative;justify-self:center;width:min(440px,100%)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:220px 220px 10px 10px;padding:14px;background:var(--gilt);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,210,122,.3)}
+.frame::before{content:"";position:absolute;inset:7px;border-radius:213px 213px 6px 6px;border:1px solid rgba(27,20,7,.55);pointer-events:none;z-index:2}
+.frame .inner{width:100%;height:100%;border-radius:206px 206px 4px 4px;overflow:hidden;background:#1a1610}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.crown{position:absolute;left:50%;top:-46px;transform:translateX(-50%);width:84px;z-index:3;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.plaque{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);background:var(--ink-2);border:1px solid rgba(212,175,55,.5);color:var(--gold-l);font-family:var(--serif);font-style:italic;font-size:1.05rem;padding:7px 22px;border-radius:4px;white-space:nowrap;z-index:3}
+.hero .frame{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .crown{animation:drop 1s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 12px 3px rgba(243,210,122,.55);opacity:0;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+
+/* Faixa de diferenciais */
+.perks{background:var(--ink-2);border-block:1px solid rgba(212,175,55,.2)}
+.perks ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr)}
+.perks li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:28px 10px;font-size:.95rem;color:#e7e0cf}
+.perks li + li{border-left:1px solid rgba(212,175,55,.14)}
+.perks svg{width:30px;height:30px;color:var(--gold)}
+
+/* Serviços — menu em papel marfim */
+.services{background:var(--paper);color:#2a241a;padding:110px 0}
+.services .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.services h2{color:#1d1810;max-width:14ch}
+.services .head p{color:#5d5442;max-width:44ch}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 70px}
+.menu-col h3{font-size:1.9rem;color:var(--gold-d);font-style:italic;font-weight:600;display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.menu-col h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.menu-col figure{margin:22px 0 10px;border-radius:6px;overflow:hidden;aspect-ratio:16/9;position:relative}
+.menu-col figure img{width:100%;height:100%;object-fit:cover}
+.svc{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:22px 0;border-bottom:1px solid #e6dcc4}
+.svc h4{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:#1d1810;line-height:1.15}
+.svc p{grid-column:1;color:#5d5442;font-size:1rem}
+.svc a{grid-row:1 / span 2;grid-column:2;align-self:center;text-decoration:none;font-size:.9rem;font-weight:500;color:#1d1810;border:1px solid #d9c99c;border-radius:999px;padding:.55em 1.05em;display:inline-flex;align-items:center;gap:7px;transition:background .2s, border-color .2s}
+.svc a:hover{background:#f1e7cc;border-color:var(--gold-d)}
+.svc a svg{width:16px;height:16px;color:#1ea952}
+
+/* Sobre */
+.about{padding:120px 0;background:radial-gradient(700px 500px at 15% 30%,rgba(212,175,55,.08),transparent 60%),var(--ink)}
+.about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
+.about .photo{position:relative}
+.about .photo img{border-radius:8px;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:30% 50%}
+.about .photo::after{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(212,175,55,.45);border-radius:10px;z-index:-1}
+.about .photo figcaption{margin-top:14px;font-size:.88rem;color:var(--stone)}
+.about h2{margin-bottom:24px}
+.about p{color:#d9d1bf;margin-bottom:18px;max-width:60ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.fact{border:1px solid rgba(212,175,55,.25);border-radius:8px;padding:18px 20px;background:rgba(255,255,255,.015)}
+.fact b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--gold-l);line-height:1.1}
+.fact span{font-size:.93rem;color:var(--stone)}
+
+/* Galeria de tosa */
+.groom{padding:120px 0 130px;background:var(--ink-2);border-top:1px solid rgba(212,175,55,.15)}
+.groom .head{text-align:center;max-width:660px;margin:0 auto 70px}
+.groom h2{font-style:italic;margin-bottom:18px}
+.groom .head p{color:#d9d1bf}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;align-items:end}
+.gallery button{all:unset;cursor:zoom-in;display:block;position:relative}
+.gallery .frame{aspect-ratio:3/4;padding:10px;transition:transform .35s ease}
+.gallery .frame::before{inset:5px}
+.gallery button:hover .frame{transform:translateY(-6px)}
+.gallery button:nth-child(2) .frame{aspect-ratio:3/4.4}
+.gallery .plaque{font-size:1rem;padding:5px 18px;bottom:-17px}
+.groom .after{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:70px;color:var(--stone);text-align:center}
+
+/* Boutique */
+.shop{padding:120px 0;background:var(--cream);color:#2a241a}
+.shop .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.shop h2{color:#1d1810;margin-bottom:22px}
+.shop p{color:#5d5442;max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px;list-style:none}
+.tags li{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#3a2f1c;border:1px solid #d9c99c;border-radius:999px;padding:.3em 1em;background:var(--paper)}
+.shop .photo{position:relative}
+.shop .photo img{border-radius:220px 220px 8px 8px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(58,47,28,.55)}
+.shop .photo::before{content:"";position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:232px 232px 12px 12px;pointer-events:none}
+
+/* Avaliações */
+.reviews{padding:120px 0;background:var(--ink)}
+.reviews .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:22px}
+.score .num{font-family:var(--serif);font-size:5rem;font-weight:600;line-height:.9}
+.score .big-stars{display:flex;gap:4px;position:relative}
+.score .big-stars svg{width:26px;height:26px}
+.score .row{position:relative;display:inline-block}
+.score .row .fill{position:absolute;inset:0;overflow:hidden;width:0;transition:width 1.6s cubic-bezier(.3,.7,.2,1)}
+.score.on .row .fill{width:96%}
+.score .base{color:#3d3626}
+.score .fill .big-stars{color:var(--gold)}
+.score small{display:block;color:var(--stone);margin-top:8px;font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.quote{border:1px solid rgba(212,175,55,.22);border-radius:10px;padding:30px 26px 26px;background:linear-gradient(180deg,rgba(212,175,55,.05),transparent 60%);display:flex;flex-direction:column}
+.quote::before{content:"\201C";font-family:var(--serif);font-size:4.2rem;line-height:.6;color:var(--gold);height:30px}
+.quote p{font-family:var(--serif);font-size:1.3rem;line-height:1.35;color:var(--cream);flex:1}
+.quote footer{margin-top:22px;font-size:.9rem;color:var(--stone)}
+.quote footer b{color:var(--cream);font-weight:500;display:block}
+
+/* Visita */
+.visit{padding:120px 0;background:var(--ink-2);border-top:1px solid rgba(212,175,55,.15)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:stretch}
+.visit h2{margin-bottom:28px}
+.info{display:grid;gap:26px}
+.info .row{display:grid;grid-template-columns:28px 1fr;gap:16px}
+.info svg{width:24px;height:24px;color:var(--gold);margin-top:3px}
+.info h3{font-family:var(--sans);font-size:.95rem;font-weight:500;color:var(--stone);margin-bottom:2px}
+.info p, .info a{font-size:1.08rem;color:var(--cream);text-decoration:none}
+.info a:hover{color:var(--gold-l)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;margin-top:6px;color:var(--stone)}
+.status i{width:9px;height:9px;border-radius:50%;background:#777}
+.status.open i{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.map{border-radius:10px;overflow:hidden;border:1px solid rgba(212,175,55,.3);min-height:420px;background:#1a1712}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.35) contrast(1.05)}
+.note{margin-top:18px;font-size:.93rem;color:var(--stone)}
+
+/* Chamada final */
+.final{position:relative;padding:130px 0;text-align:center;background:radial-gradient(600px 360px at 50% 40%,rgba(212,175,55,.16),transparent 70%),var(--ink);overflow:hidden}
+.final img{width:96px;margin:0 auto 30px}
+.final h2{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:18px}
+.final p{color:#d9d1bf;margin:0 auto 38px;max-width:46ch}
+
+/* Rodapé */
+.foot{background:#080706;border-top:1px solid rgba(212,175,55,.2);padding:54px 0 30px;color:var(--stone);font-size:.93rem}
+.foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:start}
+.foot img{height:70px;width:auto}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--gold-l)}
+.foot .demo{grid-column:1 / -1;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;font-size:.85rem;color:#8f887a}
+
+/* WhatsApp flutuante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.6);text-decoration:none}
+.fab svg{width:32px;height:32px;color:#fff}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(8,7,6,.94);display:none;place-items:center;padding:24px}
+.lb.on{display:grid}
+.lb img{max-height:86vh;max-width:min(900px,100%);border-radius:8px;border:1px solid rgba(212,175,55,.4)}
+.lb button{position:absolute;top:18px;right:18px;background:none;border:1px solid rgba(212,175,55,.5);color:var(--gold-l);width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+
+/* Revelar ao rolar (sutil, só nos blocos grandes) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .nav{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .top .btn{display:none}
+  .nav.open{display:flex;position:fixed;inset:64px 0 auto;flex-direction:column;gap:0;background:rgba(13,12,10,.97);border-bottom:1px solid rgba(212,175,55,.25);padding:8px 20px 20px}
+  .nav.open a{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:1.05rem}
+  .perks ul{grid-template-columns:repeat(3,1fr)}
+  .perks li:nth-child(4){border-left:0}
+  .perks li:nth-child(n+4){border-top:1px solid rgba(212,175,55,.14)}
+  .quotes{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .hero{padding:110px 0 60px;min-height:auto}
+  .hero .wrap,.about .wrap,.shop .wrap,.visit .wrap{grid-template-columns:1fr;gap:56px}
+  .portrait{order:-1;width:min(300px,78%);margin-top:30px}
+  .services,.about,.groom,.shop,.reviews,.visit{padding:84px 0}
+  .services .head{flex-direction:column;align-items:start;gap:16px;margin-bottom:36px}
+  .menu{grid-template-columns:1fr;gap:40px}
+  .gallery{grid-template-columns:1fr 1fr;gap:40px 22px}
+  .gallery button:nth-child(3){grid-column:1 / -1;width:58%;justify-self:center}
+  .shop .photo{width:min(340px,86%);justify-self:center}
+  .about .photo{width:min(420px,92%);justify-self:center}
+  .foot .wrap{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:560px){
+  .hero h1{font-size:2.55rem}
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+  .perks ul{grid-template-columns:1fr 1fr}
+  .perks li{padding:22px 8px}
+  .perks li:nth-child(odd){border-left:0}
+  .perks li:nth-child(4){border-left:1px solid rgba(212,175,55,.14)}
+  .perks li:nth-child(n+3){border-top:1px solid rgba(212,175,55,.14)}
+  .svc{grid-template-columns:1fr}
+  .svc a{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}
+  .quotes{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr;gap:10px}
+  .fact{padding:14px}
+  .fact b{font-size:1.35rem}
+  .score .num{font-size:4rem}
+  .brand small{display:none}
+  .visit .ctas .btn,.final .btn,.shop .btn{width:100%;justify-content:center}
+  .map,.map iframe{min-height:320px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Reall Pet, voltar ao início">
+      <img src="img/logo-mark.png" alt="" width="200" height="258">
+      <span>Reall Pet<small>Centro Médico Veterinário e Pet Boutique</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">A Reall Pet</a>
+      <a href="#tosa">Banho e tosa</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#visita">Como chegar</a>
+    </nav>
+    <a class="btn btn-gold" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar um horário." href="#">Agendar no WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Tratamento de <span class="gilt">realeza</span> para quem já é da realeza da sua casa.</h1>
+      <p class="sub">Centro Médico Veterinário e Pet Boutique em Arujá. Clínica, banho e tosa, farmácia e boutique, com o cuidado e o carinho que o seu pet merece.</p>
+      <div class="ctas">
+        <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar um horário." href="#"><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-line" href="#servicos">Nossos serviços</a>
+      </div>
+      <div class="seals">
+        <div><span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span><b>4,8 no Google</b> · 62 avaliações</span></div>
+        <div><span><b>Seg a sáb</b>, 9h às 19h</span></div>
+        <div><span>Av. dos Expedicionários, 153 · Arujá</span></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <img class="crown" src="img/coroa.png" alt="" width="125" height="85">
+      <div class="frame"><div class="inner"><img src="img/shihtzu-laco.jpg" alt="Shih-tzu de pelo longo com laço azul, foto do Instagram da Reall Pet" width="677" height="674"></div></div>
+      <span class="plaque">Do nosso Instagram</span>
+      <i class="sparkle" style="left:-6%;top:22%;animation-delay:.4s"></i>
+      <i class="sparkle" style="right:-4%;top:48%;animation-delay:1.6s"></i>
+      <i class="sparkle" style="left:8%;bottom:10%;animation-delay:2.7s"></i>
+    </div>
+  </div>
+</section>
+
+<section class="perks" aria-label="O que você encontra na Reall Pet">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Centro médico veterinário</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>Banho e tosa</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/></svg>Farmácia pet</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Boutique</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 16V9l3-4h9l4 4h2v7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>Taxi Dog</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></svg>Entrega</li>
+    </ul>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Tudo o que o seu pet precisa, num lugar só</h2>
+      <p>Da consulta ao laço de fita. Escolha o serviço e fale com a gente pelo WhatsApp para marcar o horário.</p>
+    </div>
+    <div class="menu">
+      <div class="menu-col reveal">
+        <h3>Saúde</h3>
+        <figure><img src="img/dachshund.jpg" alt="Filhote de dachshund ao lado de um estetoscópio na mesa de atendimento" loading="lazy" style="object-position:50% 22%"></figure>
+        <div class="svc"><h4>Clínica e cirurgia</h4><p>Consultas, exames e procedimentos cirúrgicos com acompanhamento de perto.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar uma consulta."><svg><use href="#wa"/></svg>Agendar</a></div>
+        <div class="svc"><h4>Internação</h4><p>Seu pet cuidado e monitorado quando mais precisa.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e queria saber sobre internação."><svg><use href="#wa"/></svg>Falar</a></div>
+        <div class="svc"><h4>Vacinação</h4><p>Vacinas em dia e campanhas sazonais para manter a saúde protegida.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar a vacina do meu pet."><svg><use href="#wa"/></svg>Agendar</a></div>
+        <div class="svc"><h4>Cardiologia</h4><p>Avaliação cardiológica para um coração saudável em cada fase da vida.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar uma consulta cardiológica."><svg><use href="#wa"/></svg>Agendar</a></div>
+        <div class="svc"><h4>Farmácia pet</h4><p>Medicamentos e cuidados sempre à mão, sem correria.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e queria consultar um medicamento."><svg><use href="#wa"/></svg>Consultar</a></div>
+      </div>
+      <div class="menu-col reveal">
+        <h3>Beleza e conforto</h3>
+        <figure><img src="img/bernese.jpg" alt="Boiadeiro bernês deitado na mesa, de língua de fora" loading="lazy" style="object-position:50% 40%"></figure>
+        <div class="svc"><h4>Banho e tosa</h4><p>Beleza e bem-estar com produtos premium e mãos que não machucam.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e quero agendar banho e tosa para o meu pet."><svg><use href="#wa"/></svg>Agendar</a></div>
+        <div class="svc"><h4>Boutique</h4><p>Camas, mantas, roupinhas, acessórios e rações selecionadas.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e queria ver as novidades da loja."><svg><use href="#wa"/></svg>Ver novidades</a></div>
+        <div class="svc"><h4>Taxi Dog</h4><p>A gente busca e leva o seu pet com segurança.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e queria agendar o Taxi Dog."><svg><use href="#wa"/></svg>Agendar</a></div>
+        <div class="svc"><h4>Entrega</h4><p>Ração, acessórios e medicamentos levados até a sua casa.</p><a href="#" data-wa="Olá! Vim pelo site da Reall Pet e queria fazer um pedido para entrega."><svg><use href="#wa"/></svg>Pedir</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <figure class="photo reveal">
+      <img src="img/fachada.jpg" alt="Fachada da Reall Pet com o letreiro Centro Veterinário e Pet Boutique e o carro da loja" loading="lazy" width="674" height="674">
+      <figcaption>A loja nova, na Av. dos Expedicionários, 153.</figcaption>
+    </figure>
+    <div class="reveal">
+      <h2>Aqui, o seu pet é tratado como <span class="gilt">realeza</span></h2>
+      <p>Somos um Centro Médico Veterinário e Pet Boutique em Arujá, com atendimento clínico e cirúrgico, banho e tosa, farmácia e uma loja completa. Tudo no mesmo lugar, num espaço novo e acolhedor.</p>
+      <p>Não é à toa que somos nota 4,8 no Google: aqui cada animal é cuidado com amor, do check-up à tosa.</p>
+      <div class="facts">
+        <div class="fact"><b>4,8</b><span>de nota no Google, em 62 avaliações</span></div>
+        <div class="fact"><b>Seg a sáb</b><span>das 9h às 19h</span></div>
+        <div class="fact"><b>Acessível</b><span>espaço preparado para cadeirantes</span></div>
+        <div class="fact"><b>Entrega</b><span>e Taxi Dog para facilitar sua rotina</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="groom" id="tosa">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="gilt">Aqui mora a beleza</h2>
+      <p>Banho e tosa com capricho, produtos premium e uma equipe que trata cada pet com paciência e carinho, do shih-tzu ao gigante.</p>
+    </div>
+    <div class="gallery">
+      <button type="button" data-full="img/luna.jpg" aria-label="Ampliar foto da Luna">
+        <div class="frame"><div class="inner"><img src="img/luna.jpg" alt="Luna, shih-tzu tosada com laço rosa" loading="lazy" style="object-position:50% 20%"></div></div>
+        <span class="plaque">Luna</span>
+      </button>
+      <button type="button" data-full="img/shihtzu-pascoa.jpg" aria-label="Ampliar foto do shih-tzu na Páscoa">
+        <div class="frame"><div class="inner"><img src="img/shihtzu-pascoa.jpg" alt="Shih-tzu tosado com laço vermelho em cenário de Páscoa" loading="lazy" style="object-position:40% 70%"></div></div>
+        <span class="plaque">Páscoa na Reall</span>
+      </button>
+      <button type="button" data-full="img/yorkshire.jpg" aria-label="Ampliar foto da Kiara">
+        <div class="frame"><div class="inner"><img src="img/yorkshire.jpg" alt="Kiara, yorkshire com laço, de perfil" loading="lazy" style="object-position:62% 30%"></div></div>
+        <span class="plaque">Kiara</span>
+      </button>
+    </div>
+    <div class="after reveal">
+      <span>Quer ver o seu pet assim?</span>
+      <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Reall Pet e quero agendar banho e tosa para o meu pet." href="#"><svg><use href="#wa"/></svg>Agendar banho e tosa</a>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="boutique">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Conforto e estilo para o seu melhor amigo</h2>
+      <p>Na boutique você encontra camas, mantas, roupinhas, acessórios e rações selecionadas, com novidades sempre chegando. Fale com a gente para ver o que tem disponível.</p>
+      <ul class="tags">
+        <li>Camas</li><li>Mantas</li><li>Roupinhas</li><li>Acessórios</li><li>Rações</li><li>Medicamentos</li>
+      </ul>
+      <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Reall Pet e queria ver as novidades da loja." href="#"><svg><use href="#wa"/></svg>Ver novidades no WhatsApp</a>
+    </div>
+    <div class="photo reveal">
+      <img src="img/buldogues.jpg" alt="Dois buldogues franceses vestindo roupinhas vermelhas" loading="lazy" width="674" height="674">
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="head">
+      <h2>Quem conhece, recomenda</h2>
+      <div class="score" id="score">
+        <div class="num gilt">4,8</div>
+        <div>
+          <span class="row" role="img" aria-label="Nota 4,8 de 5">
+            <span class="big-stars base"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+            <span class="fill"><span class="big-stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></span>
+          </span>
+          <small>62 avaliações no Google</small>
+        </div>
+      </div>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote reveal"><p>Ótimo atendimento! Fazem com muito amor, nunca queimaram meu cachorro e ele não tem trauma de lá. Diferente de outros lugares que levei. Parabéns a toda equipe!</p><footer><b>Jandy P.</b>Avaliação no Google</footer></blockquote>
+      <blockquote class="quote reveal"><p>Atendimento top, funcionários que atendem com amor e muito atenciosos, sabem tratar com amor e o respeito que nossos anjinhos merecem.</p><footer><b>Dulce A.</b>Avaliação no Google</footer></blockquote>
+      <blockquote class="quote reveal"><p>Levamos uma gatinha com problemas na pata e fomos o segundo cliente a ser atendido. A veterinária super acessível, super atenciosa, muito fofa.</p><footer><b>Felipe F.</b>Avaliação no Google</footer></blockquote>
+      <blockquote class="quote reveal"><p>Muito amor e cuidado com nossos pets. Equipe maravilhosa e serviço excepcional. Super recomendo.</p><footer><b>Anderson A.</b>Avaliação no Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visita">
+  <div class="wrap">
+    <div>
+      <h2>Venha nos visitar</h2>
+      <div class="info">
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h3>Endereço</h3><p>Av. dos Expedicionários, 153, Jardim Rincão<br>Arujá, SP · CEP 07432-575</p></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Horário</h3><p>Segunda a sábado, das 9h às 19h<br>Feriados: consulte pelo WhatsApp</p><span class="status" id="status"><i></i><span></span></span></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><h3>Telefones</h3><p><a data-wa="Olá! Vim pelo site da Reall Pet." href="#">(11) 97196-2695</a> · WhatsApp<br><a href="tel:+551146533905">(11) 4653-3905</a> · fixo</p></div></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><h3>E-mail e Instagram</h3><p><a href="mailto:reallpet@gmail.com">reallpet@gmail.com</a><br><a href="https://www.instagram.com/reallpet/" target="_blank" rel="noopener">@reallpet</a></p></div></div>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar um horário." href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Av.+dos+Expedicion%C3%A1rios,+153+-+Jardim+Rinc%C3%A3o,+Aruj%C3%A1+-+SP,+07432-575" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+      <p class="note">Não pode vir até aqui? A gente busca e leva com o Taxi Dog, e faz entrega.</p>
+    </div>
+    <div class="map">
+      <iframe title="Mapa da Reall Pet em Arujá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Reall%20Pet%2C%20Av.%20dos%20Expedicion%C3%A1rios%2C%20153%2C%20Aruj%C3%A1%20-%20SP&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <img src="img/logo-mark.png" alt="" width="200" height="258">
+    <h2>Seu pet merece <span class="gilt">tratamento real</span></h2>
+    <p>Agende agora pelo WhatsApp e venha conhecer a Reall Pet.</p>
+    <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar um horário." href="#"><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo-full.png" alt="Reall Pet" width="300" height="442">
+    <div>
+      <p>Reall Pet · Centro Médico Veterinário e Pet Boutique</p>
+      <p>Av. dos Expedicionários, 153, Jardim Rincão, Arujá, SP</p>
+      <p>Segunda a sábado, das 9h às 19h</p>
+    </div>
+    <div>
+      <p><a data-wa="Olá! Vim pelo site da Reall Pet." href="#">(11) 97196-2695</a></p>
+      <p><a href="tel:+551146533905">(11) 4653-3905</a></p>
+      <p><a href="https://www.instagram.com/reallpet/" target="_blank" rel="noopener">@reallpet</a></p>
+    </div>
+    <p class="demo">Esta é uma demonstração criada para apresentar à Reall Pet. Ainda não é o site oficial da empresa.</p>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Olá! Vim pelo site da Reall Pet e gostaria de agendar um horário." href="#" aria-label="Falar com a Reall Pet no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" id="lbClose" aria-label="Fechar">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function(){
+  var WA="5511971962695";
+  document.querySelectorAll("[data-wa]").forEach(function(a){
+    a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(a.getAttribute("data-wa"));
+    a.target="_blank"; a.rel="noopener";
+  });
+  var top=document.getElementById("top");
+  function onScroll(){ top.classList.toggle("solid", window.scrollY>30); }
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  var nav=document.getElementById("nav"), mb=document.getElementById("menuBtn");
+  mb.addEventListener("click", function(){ var o=nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); top.classList.add("solid"); });
+  nav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); }); });
+
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add(e.target.id==="score"?"on":"in"); io.unobserve(e.target);} }); }, {threshold:.15});
+    document.querySelectorAll(".reveal,#score").forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")}); document.getElementById("score").classList.add("on"); }
+
+  // Aberto agora (horário de Brasília): seg a sáb, 9h às 19h
+  var st=document.getElementById("status");
+  try{
+    var p=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());
+    var wd=(p.find(function(x){return x.type==="weekday"})||{}).value||"", h=parseInt((p.find(function(x){return x.type==="hour"})||{}).value,10);
+    var open=!/^dom/i.test(wd) && h>=9 && h<19;
+    st.classList.toggle("open", open);
+    st.lastElementChild.textContent = open ? "Aberto agora" : "Fechado agora · abre às 9h" + (/^s[áa]b/i.test(wd) && h>=19 ? " de segunda" : "");
+  }catch(e){ st.style.display="none"; }
+
+  var lb=document.getElementById("lb"), li=document.getElementById("lbImg"), lc=document.getElementById("lbClose"), last;
+  document.querySelectorAll("[data-full]").forEach(function(b){ b.addEventListener("click", function(){ last=b; li.src=b.getAttribute("data-full"); li.alt=b.querySelector("img").alt; lb.classList.add("on"); lc.focus(); }); });
+  function close(){ lb.classList.remove("on"); if(last) last.focus(); }
+  lc.addEventListener("click", close); lb.addEventListener("click", function(e){ if(e.target===lb) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && lb.classList.contains("on")) close(); });
+})();
+</script>
+<div class="assin" style="background:#0f0f0f;color:#cfcfcf;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;text-align:center;padding:14px 16px;">Site desenvolvido por <strong style="color:#fff">Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20quero%20um%20site%20profissional%20e%20seguro%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" style="color:#e0a93b;font-weight:600;text-decoration:none;white-space:nowrap">Fale comigo no WhatsApp →</a></div>
+<script defer src="https://clicouweb.github.io/monitoramento.js?v=1"></script></body>
+</html>
