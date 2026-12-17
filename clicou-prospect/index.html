@@ -250,6 +250,7 @@ textarea{resize:vertical;min-height:120px}
             <li><b>Radar:</b> os leads aparecem pontuados de 0 a 100 (🔥 Quente / Morno / Frio). Quem <b>não tem site</b> e é um negócio ativo pontua mais alto — é o melhor cliente pra você.</li>
             <li><b>Filtre</b> por "sem site", nota, avaliações, etc., e foque nos quentes.</li>
             <li><b>Gerar demo:</b> em cada lead, crie um site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link.</li>
+            <li><b>🌐 Gerar site (só em quem NÃO tem site):</b> abre um prompt completo, já preenchido com os dados do cliente, pra colar no Claude Duet. Ele pesquisa o cliente em toda a internet e cria o site profissional de verdade, no padrão dos sites da Clicou Web. É diferente da demo rápida.</li>
             <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
             <li><b>Enriquecer:</b> no card de quem tem site, o botão ✨ Enriquecer lê o site dele e completa Facebook, YouTube, TikTok, e-mail, se tem WhatsApp/iFood/Pix no site — e marca ⚠️ quando o site não responde à leitura (confira no navegador antes de usar isso com o cliente). "✨ Enriquecer todos" no Radar faz isso na lista inteira.</li>
             <li><b>Funil:</b> acompanhe cada lead de "Mapa" até "Pronto".</li>
@@ -519,6 +520,7 @@ function cardHTML(l){
     </div>
     <div class="why">${l.why.join(' · ')}</div>
     <div class="acts">
+      ${hasSite(l)?'':`<button class="btn btn-o btn-sm" onclick="genSitePrompt('${l.id}')" title="Prompt pronto pro Claude Duet criar o site profissional deste cliente">🌐 Gerar site</button>`}
       <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
       ${hasSite(l)?`<button class="btn btn-gh btn-sm" onclick="enrichLead('${l.id}',this)">${l.enriched?'🔄 Re-enriquecer':'✨ Enriquecer'}</button>`:''}
       <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
@@ -596,6 +598,50 @@ async function enrichAll(btn){
   for(const l of targets){done++;btn.textContent='⏳ Enriquecendo '+done+'/'+targets.length+'...';if(await enrichLead(l.id,null,true))ok++}
   btn.disabled=false;btn.textContent='✨ Enriquecer todos';renderRadar();
   toast('Pronto: '+ok+' site(s) lidos, '+(targets.length-ok)+' não responderam à leitura');
+}
+
+/* ---------- GERAR SITE (prompt pro Claude Duet) ---------- */
+function genSitePrompt(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  const wa=waNumber(l.phone);
+  const dados=[
+    'Nome do negócio: '+l.name,
+    'Ramo/categoria: '+(l.category||'pesquisar'),
+    l.address?('Endereço: '+l.address):'Endereço: pesquisar',
+    l.phone?('Telefone/WhatsApp: '+l.phone+(wa?' (link direto: https://wa.me/'+wa+')':'')):'Telefone/WhatsApp: pesquisar',
+    (l.social||l.instagram)?('Instagram: '+instaUrl(l.social||l.instagram)):'Instagram: pesquisar',
+    l.facebook?('Facebook: '+l.facebook):'Facebook: pesquisar',
+    l.email?('E-mail: '+l.email):'',
+    l.hours?('Horário de funcionamento: '+l.hours):'Horário de funcionamento: pesquisar',
+    l.cuisine?('Especialidade: '+l.cuisine):'',
+    l.delivery?'Faz delivery (confirmar canais: iFood, WhatsApp etc.)':'',
+    (l.rating?('Nota no Google: '+l.rating+(l.reviews?' ('+l.reviews+' avaliações)':'')):'')
+  ].filter(Boolean).join('\n');
+  const prompt=`Você é o Claude Duet, criador de sites profissionais da Clicou Web. Crie um site COMPLETO, profissional e pronto para publicar para o cliente abaixo. Não é uma demo simples: é o site de verdade, no mesmo padrão de qualidade dos sites que você já criou para a Clicou Web (ex.: DUVYX, Sorrix, Pet Shop Lessy) — bonito, rápido, impecável no celular e feito para transformar visitante em cliente no WhatsApp.
+
+DADOS JÁ CONHECIDOS DO CLIENTE (coletados pelo Clicou Prospect):
+${dados}
+
+PASSO 1 — PESQUISE O CLIENTE EM TODA A INTERNET ANTES DE ESCREVER QUALQUER LINHA:
+- Busque o negócio no Google e no Google Maps: serviços oferecidos, fotos, nota, avaliações reais de clientes, horário, descrição.
+- Abra o Instagram e o Facebook do negócio: identidade visual (cores, logo, estilo das fotos), serviços mais divulgados, promoções, tom da comunicação.
+- Procure o negócio em sites de delivery, guias da cidade e redes sociais (YouTube, TikTok) se existirem.
+- Use SOMENTE informações reais que você encontrar. É proibido inventar preços, depoimentos, serviços ou dados. O que não for encontrado de jeito nenhum, deixe marcado como [A CONFIRMAR] num ponto visível só no final do código, nunca inventado no texto do site.
+
+PASSO 2 — CRIE O SITE NESTE PADRÃO:
+- Página única (HTML completo, pronto para publicar), 100% responsiva e mobile-first, carregamento rápido, em português brasileiro.
+- Estrutura: (1) topo com nome/logo e botão de WhatsApp; (2) capa (hero) com o nome, a frase mais forte do negócio e botão "Chamar no WhatsApp"; (3) Sobre o negócio; (4) Serviços/produtos encontrados na pesquisa, cada um com descrição curta; (5) Galeria com fotos reais do negócio (das redes sociais/ficha do Google, quando acessíveis); (6) Avaliações reais de clientes (só as encontradas, com nome); (7) Horário de funcionamento; (8) Endereço com botão de rota no Google Maps; (9) Contato com WhatsApp, Instagram e demais redes encontradas; (10) botão flutuante de WhatsApp visível o tempo todo.
+- Visual: cores e estilo seguindo a identidade do cliente (logo/Instagram dele); se não houver identidade definida, use uma paleta profissional do ramo dele. Tipografia limpa e moderna, espaçamento generoso, nada de aparência amadora ou de "site feito por IA".
+- SEO básico: título e descrição da página com o nome do negócio + o serviço + a cidade, e textos pensando em quem busca esse serviço na cidade dele.
+- Todos os botões de WhatsApp apontando para o número confirmado na pesquisa (preferindo o link direto informado acima, se houver).
+- Rodapé discreto: "Site criado por Clicou Web".
+
+ENTREGA: devolva o código completo do site, pronto para publicar, e no final uma listinha curta do que ficou [A CONFIRMAR], se houver. Não faça perguntas antes de entregar: pesquise, decida com bom gosto e entregue o site pronto.`;
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>🌐 Gerar site — ${esc(l.name)}</h2>
+    <p class="muted">Prompt pronto, já preenchido com os dados deste cliente. Copie e cole no <b>Claude Duet</b>: ele vai pesquisar o cliente na internet e criar o site profissional completo (não é a demo rápida).</p>
+    <div class="wa-prev" id="site-prompt" style="background:#eef6ff;border-color:#bfdbfe;max-height:46vh;overflow:auto">${esc(prompt)}</div>
+    <div class="row"><button class="btn btn-o" onclick="copyText(document.getElementById('site-prompt').innerText)">📋 Copiar prompt</button>
+    <a class="btn btn-gh" href="https://claude.ai/new" target="_blank">Abrir o Claude →</a></div>`);
 }
 
 /* ---------- DEMO + WHATSAPP ---------- */
