@@ -140,6 +140,7 @@ h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
 .card{background:linear-gradient(180deg,#1b1710,#0e0c08);border:1px solid rgba(247,201,72,.28);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--gilt)}
 .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:var(--glow)}
+.grid .card:last-child{grid-column:span 2}
 .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--gilt);color:#120c00;margin-bottom:6px;box-shadow:0 8px 24px -8px rgba(247,201,72,.8)}
 .ico svg{width:30px;height:30px}
 .card h3{font-size:1.75rem;color:#fff}
@@ -293,6 +294,7 @@ h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
   .badge{right:-8%;bottom:-6%;padding:8px 12px}
   .badge b{font-size:1.8rem}
   .grid{grid-template-columns:1fr}
+  .grid .card:last-child{grid-column:auto}
   .feat{grid-column:auto;min-height:320px}
   .feat h3{font-size:2.2rem}
   .quotes{grid-template-columns:1fr}
