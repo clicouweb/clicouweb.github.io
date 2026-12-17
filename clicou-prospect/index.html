@@ -164,6 +164,15 @@ textarea{resize:vertical;min-height:120px}
           </div>
         </div>
 
+        <div class="panel" id="hist-panel" style="margin-top:16px">
+          <h2>🕘 Histórico de pesquisas</h2>
+          <p class="sub">Tudo que você já pesquisou fica salvo aqui neste navegador, junto com os leads. Fechar ou atualizar a página não apaga. Só some se você apagar aqui ou no "Limpar tudo" do Radar.</p>
+          <div id="hist-list"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-gh btn-sm" id="btn-hist-clear">🗑 Limpar histórico (mantém os leads)</button>
+          </div>
+        </div>
+
         <div id="src-import" class="panel hide">
           <h2>Importar lista de leads</h2>
           <p class="sub">Cole um CSV (ou exporte do ProspectAI e cole aqui). Cabeçalho na 1ª linha. Colunas reconhecidas: nome, telefone, site, nota, avaliacoes, endereco, categoria, instagram, email.</p>
@@ -182,7 +191,7 @@ textarea{resize:vertical;min-height:120px}
           <div class="f"><label>WhatsApp/Tel</label><select id="f-wa"><option value="">Todos</option><option value="yes">Tem</option><option value="no">Não tem</option></select></div>
           <div class="f"><label>Nota mínima</label><select id="f-rating"><option value="0">Qualquer</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select></div>
           <div class="f"><label>Avaliações mín.</label><select id="f-rev"><option value="0">Qualquer</option><option value="10">10+</option><option value="50">50+</option><option value="100">100+</option></select></div>
-          <div class="f" style="flex:1;min-width:160px"><label>Buscar</label><input id="f-text" placeholder="nome..."></div>
+          <div class="f" style="flex:1;min-width:160px"><label>Buscar</label><input id="f-text" placeholder="nome..." autocomplete="off" name="prospect-busca-texto" type="search"></div>
           <div class="row" style="align-self:flex-end">
             <span class="chip on" data-tier="all">Todos</span>
             <span class="chip" data-tier="hot">🔥 Quente</span>
@@ -242,7 +251,7 @@ textarea{resize:vertical;min-height:120px}
             <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
             <li><b>Funil:</b> acompanhe cada lead de "Mapa" até "Pronto".</li>
           </ol>
-          <p class="muted" style="margin-top:14px">Seus leads ficam salvos neste navegador. A busca grátis do OpenStreetMap não tem a nota do Google (pra isso, importe uma lista que já tenha nota).</p>
+          <p class="muted" style="margin-top:14px">Seus leads e o histórico das suas pesquisas ficam salvos neste navegador (em "Buscar leads" → Histórico de pesquisas). A busca grátis do OpenStreetMap não tem a nota do Google (pra isso, importe uma lista que já tenha nota).</p>
         </div>
       </section>
 
@@ -256,11 +265,42 @@ textarea{resize:vertical;min-height:120px}
 <script>
 /* ---------- estado ---------- */
 const LS='clicou_prospect_leads_v1';
+const LSH='clicou_prospect_history_v1';
 let leads=[];
+let history=[];
 let filterTier='all';
 let map,markers;
 try{leads=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){leads=[]}
+try{history=JSON.parse(localStorage.getItem(LSH)||'[]')}catch(e){history=[]}
 function save(){localStorage.setItem(LS,JSON.stringify(leads));renderKPIs()}
+function saveHistory(){try{localStorage.setItem(LSH,JSON.stringify(history.slice(0,100)))}catch(e){}}
+function addHistory(h){history.unshift(Object.assign({when:Date.now()},h));history=history.slice(0,100);saveHistory();renderHistory()}
+function renderHistory(){
+  const box=document.getElementById('hist-list');if(!box)return;
+  if(!history.length){box.innerHTML='<p class="muted">Nenhuma pesquisa ainda. Faça a primeira varredura acima que ela fica registrada aqui.</p>';return}
+  box.innerHTML=history.map((h,i)=>{
+    const d=new Date(h.when);const dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const termo=h.tipo==='import'?'📥 Importação de lista':esc(h.niche||'')+(h.bairro?' — '+esc(h.bairro):'')+' · '+esc(h.city||'')+(h.uf?'/'+esc(h.uf):'');
+    const res=h.tipo==='import'?esc(h.added||0)+' lead(s) importado(s)':esc(h.found||0)+' encontrado(s) · '+esc(h.added||0)+' novo(s)';
+    return '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line,#e5e5e5);padding:8px 0">'
+      +'<div><b>'+termo+'</b><br><span class="muted">'+dt+' · '+res+'</span></div>'
+      +'<div class="row">'
+      +(h.tipo==='import'?'':'<button class="btn btn-gh btn-sm" data-hist-rerun="'+i+'">🔁 Buscar de novo</button>')
+      +'<button class="btn btn-gh btn-sm" data-hist-view="'+i+'">📡 Ver leads</button>'
+      +'<button class="btn btn-gh btn-sm" data-hist-del="'+i+'">✖</button>'
+      +'</div></div>'}).join('');
+  box.querySelectorAll('[data-hist-del]').forEach(b=>b.onclick=()=>{history.splice(parseInt(b.dataset.histDel),1);saveHistory();renderHistory();toast('Pesquisa removida do histórico (os leads continuam)')});
+  box.querySelectorAll('[data-hist-view]').forEach(b=>b.onclick=()=>{clearRadarFilters();switchView('radar')});
+  box.querySelectorAll('[data-hist-rerun]').forEach(b=>b.onclick=()=>{const h=history[parseInt(b.dataset.histRerun)];if(!h)return;document.getElementById('o-niche').value=h.niche||'';document.getElementById('o-city').value=h.city||'';document.getElementById('o-uf').value=h.uf||'SP';document.getElementById('o-bairro').value=h.bairro||'';if(h.qtd)document.getElementById('o-qtd').value=h.qtd;window.scrollTo({top:0,behavior:'smooth'});scan()});
+}
+function clearRadarFilters(){
+  const ft=document.getElementById('f-text');if(ft)ft.value='';
+  const fs=document.getElementById('f-site');if(fs)fs.value='';
+  const fw=document.getElementById('f-wa');if(fw)fw.value='';
+  const fr=document.getElementById('f-rating');if(fr)fr.value='0';
+  const fv=document.getElementById('f-rev');if(fv)fv.value='0';
+  filterTier='all';document.querySelectorAll('.chip[data-tier]').forEach(x=>x.classList.toggle('on',x.dataset.tier==='all'));
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 
@@ -380,8 +420,9 @@ async function scan(){
         if(out.length>=qtd)break;}
     }
     if(!out.length){st.textContent='Buscando por nome...';try{out=await nominatimScan(niche,bairro,city,uf,qtd);}catch(e){}}
-    if(!out.length){st.textContent=serversDown?'Os servidores de busca grátis (OpenStreetMap) estão instáveis agora. Tente de novo em instantes ou use "Importar lista" (dados do Google).':'Nenhum negócio achado para "'+niche+'" em '+city+' no mapa livre. Tente outro termo (ex: "restaurante", "farmácia") ou use "Importar lista".';return}
+    if(!out.length){addHistory({niche,bairro,city,uf,qtd,found:0,added:0});st.textContent=serversDown?'Os servidores de busca grátis (OpenStreetMap) estão instáveis agora. Tente de novo em instantes ou use "Importar lista" (dados do Google).':'Nenhum negócio achado para "'+niche+'" em '+city+' no mapa livre. Tente outro termo (ex: "restaurante", "farmácia") ou use "Importar lista".';return}
     const added=addLeads(out);
+    addHistory({niche,bairro,city,uf,qtd,found:out.length,added});
     lastQuery=[niche,bairro,city,uf].filter(Boolean).join(' ');
     st.innerHTML='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados. <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
     toast(added+' leads adicionados');
@@ -710,12 +751,15 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
 document.querySelectorAll('.chip[data-tier]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-tier]').forEach(x=>x.classList.remove('on'));c.classList.add('on');filterTier=c.dataset.tier;renderRadar()});
 ['f-site','f-wa','f-rating','f-rev','f-text'].forEach(id=>document.getElementById(id).addEventListener('input',renderRadar));
 document.getElementById('btn-scan').onclick=scan;
-document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV(document.getElementById('imp-text').value));toast(added+' leads importados');if(added)switchView('radar')};
+document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV(document.getElementById('imp-text').value));addHistory({tipo:'import',added});toast(added+' leads importados');if(added){clearRadarFilters();switchView('radar')}};
 document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
 document.getElementById('btn-export').onclick=exportCSV;
 document.getElementById('btn-gmaps').onclick=()=>{const q=lastQuery||(applyFilters()[0]&&applyFilters()[0].name);if(!q){toast('Faça uma busca primeiro');return}window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank')};
-document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos?')){leads=[];save();renderRadar();renderFunnel()}};
+document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos E o histórico de pesquisas?')){leads=[];history=[];save();saveHistory();renderHistory();renderRadar();renderFunnel()}};
+document.getElementById('btn-hist-clear').onclick=()=>{if(confirm('Limpar só o histórico de pesquisas? Os leads ficam salvos.')){history=[];saveHistory();renderHistory();toast('Histórico limpo — leads mantidos')}};
 document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
+clearRadarFilters();
+renderHistory();
 renderKPIs();
 </script>
 <script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
