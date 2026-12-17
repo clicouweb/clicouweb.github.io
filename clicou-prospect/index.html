@@ -331,8 +331,7 @@ function scoreLead(l){
   else{s+=5}
   if(l.instagram&&l.instagram.trim()){s+=5;why.push('Tem Instagram (+5)')}
   if(!l.hours){s+=5;why.push('Sem horário no mapa (+5)')}
-  if(l.enriched&&l.enriched.siteOk===false){s+=15;why.push('Site não respondeu à leitura (+15): conferir')}
-  else if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push('Site sem botão de WhatsApp (+5)')}
+  if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push('Site sem botão de WhatsApp (+5)')}
   s=Math.min(100,Math.max(0,Math.round(s)));
   return {score:s,why}
 }
@@ -503,7 +502,7 @@ function cardHTML(l){
       ${l.instagram?'<span class="badge">Instagram</span>':''}
       ${l.facebook?'<span class="badge">Facebook</span>':''}
       ${l.delivery?'<span class="badge">🛵 Delivery</span>':''}
-      ${l.enriched&&l.enriched.siteOk===false?'<span class="badge no">⚠️ Site não respondeu</span>':''}
+      ${l.enriched&&l.enriched.siteOk===false?'<span class="badge">🔍 Não consegui ler o site daqui</span>':''}
       ${l.enriched&&l.enriched.wa?'<span class="badge yes">WhatsApp no site</span>':''}
       ${l.enriched&&l.enriched.ifood?'<span class="badge">iFood</span>':''}
       ${l.enriched&&l.enriched.pix?'<span class="badge">Pix no site</span>':''}</div>
@@ -826,6 +825,8 @@ document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os le
 document.getElementById('btn-hist-clear').onclick=()=>{if(confirm('Limpar só o histórico de pesquisas? Os leads ficam salvos.')){history=[];saveHistory();renderHistory();toast('Histórico limpo — leads mantidos')}};
 document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
 clearRadarFilters();
+/* recalcula o score de todos com as regras atuais (corrige pontuações de regras antigas) */
+leads.forEach(l=>{const sc=scoreLead(l);l.score=sc.score;l.why=sc.why});save();
 renderHistory();
 renderKPIs();
 /* o navegador pode preencher o campo Buscar com e-mail DEPOIS da página abrir; limpa de novo se for e-mail */
