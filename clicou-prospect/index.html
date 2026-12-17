@@ -251,7 +251,7 @@ textarea{resize:vertical;min-height:120px}
             <li><b>Filtre</b> por "sem site", nota, avaliações, etc., e foque nos quentes.</li>
             <li><b>Gerar demo:</b> em cada lead, crie um site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link.</li>
             <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
-            <li><b>Enriquecer:</b> no card de quem tem site, o botão ✨ Enriquecer lê o site dele e completa Facebook, YouTube, TikTok, e-mail, se tem WhatsApp/iFood/Pix no site — e marca ⚠️ se o site estiver fora do ar. "✨ Enriquecer todos" no Radar faz isso na lista inteira.</li>
+            <li><b>Enriquecer:</b> no card de quem tem site, o botão ✨ Enriquecer lê o site dele e completa Facebook, YouTube, TikTok, e-mail, se tem WhatsApp/iFood/Pix no site — e marca ⚠️ quando o site não responde à leitura (confira no navegador antes de usar isso com o cliente). "✨ Enriquecer todos" no Radar faz isso na lista inteira.</li>
             <li><b>Funil:</b> acompanhe cada lead de "Mapa" até "Pronto".</li>
           </ol>
           <p class="muted" style="margin-top:14px">Seus leads e o histórico das suas pesquisas ficam salvos neste navegador (em "Buscar leads" → Histórico de pesquisas). A busca grátis do OpenStreetMap não tem a nota do Google (pra isso, importe uma lista que já tenha nota).</p>
@@ -331,7 +331,7 @@ function scoreLead(l){
   else{s+=5}
   if(l.instagram&&l.instagram.trim()){s+=5;why.push('Tem Instagram (+5)')}
   if(!l.hours){s+=5;why.push('Sem horário no mapa (+5)')}
-  if(l.enriched&&l.enriched.siteOk===false){s+=15;why.push('Site fora do ar (+15): oportunidade')}
+  if(l.enriched&&l.enriched.siteOk===false){s+=15;why.push('Site não respondeu à leitura (+15): conferir')}
   else if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push('Site sem botão de WhatsApp (+5)')}
   s=Math.min(100,Math.max(0,Math.round(s)));
   return {score:s,why}
@@ -503,7 +503,7 @@ function cardHTML(l){
       ${l.instagram?'<span class="badge">Instagram</span>':''}
       ${l.facebook?'<span class="badge">Facebook</span>':''}
       ${l.delivery?'<span class="badge">🛵 Delivery</span>':''}
-      ${l.enriched&&l.enriched.siteOk===false?'<span class="badge no">⚠️ Site fora do ar</span>':''}
+      ${l.enriched&&l.enriched.siteOk===false?'<span class="badge no">⚠️ Site não respondeu</span>':''}
       ${l.enriched&&l.enriched.wa?'<span class="badge yes">WhatsApp no site</span>':''}
       ${l.enriched&&l.enriched.ifood?'<span class="badge">iFood</span>':''}
       ${l.enriched&&l.enriched.pix?'<span class="badge">Pix no site</span>':''}</div>
@@ -564,8 +564,9 @@ function delLead(id){leads=leads.filter(l=>l.id!==id);save();renderRadar();rende
 
 /* ---------- ENRIQUECER (lê o site do lead, grátis) ---------- */
 async function fetchSiteText(u){
-  try{const r=await fetchT(u,{},10000);if(r.ok)return await r.text()}catch(e){}
-  try{const r=await fetchT('https://api.allorigins.win/raw?url='+encodeURIComponent(u),{},15000);if(r.ok)return await r.text()}catch(e){}
+  try{const r=await fetchT(u,{},8000);if(r.ok)return await r.text()}catch(e){}
+  try{const r=await fetchT('https://api.allorigins.win/raw?url='+encodeURIComponent(u),{},30000);if(r.ok)return await r.text()}catch(e){}
+  try{const r=await fetchT('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),{},20000);if(r.ok)return await r.text()}catch(e){}
   return null;
 }
 async function enrichLead(id,btn,quiet){
@@ -586,7 +587,7 @@ async function enrichLead(id,btn,quiet){
     if(!l.email){const em=html.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);if(em)l.email=em[0]}
   }
   l.enriched=en;const sc=scoreLead(l);l.score=sc.score;l.why=sc.why;save();
-  if(!quiet){renderRadar();toast(en.siteOk?'Lead enriquecido ✅':'Site não respondeu — marcado como fora do ar ⚠️')}
+  if(!quiet){renderRadar();toast(en.siteOk?'Lead enriquecido ✅':'Site não respondeu por nenhum caminho — confira no navegador antes de falar com o cliente ⚠️')}
   return en.siteOk;
 }
 async function enrichAll(btn){
@@ -595,7 +596,7 @@ async function enrichAll(btn){
   btn.disabled=true;let ok=0,done=0;
   for(const l of targets){done++;btn.textContent='⏳ Enriquecendo '+done+'/'+targets.length+'...';if(await enrichLead(l.id,null,true))ok++}
   btn.disabled=false;btn.textContent='✨ Enriquecer todos';renderRadar();
-  toast('Pronto: '+ok+' site(s) lidos, '+(targets.length-ok)+' fora do ar/sem resposta');
+  toast('Pronto: '+ok+' site(s) lidos, '+(targets.length-ok)+' não responderam à leitura');
 }
 
 /* ---------- DEMO + WHATSAPP ---------- */
