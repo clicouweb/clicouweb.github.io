@@ -637,11 +637,16 @@ PASSO 2 — CRIE O SITE NESTE PADRÃO:
 - Rodapé discreto: "Site criado por Clicou Web".
 
 ENTREGA: devolva o código completo do site, pronto para publicar, e no final uma listinha curta do que ficou [A CONFIRMAR], se houver. Não faça perguntas antes de entregar: pesquise, decida com bom gosto e entregue o site pronto.`;
+  /* O botão É o comando: copia o prompt e já abre o Claude com ele preenchido, pronto pra enviar.
+     O Claude Duet recebe, pesquisa o cliente em toda a internet e monta o site sozinho. */
+  try{navigator.clipboard.writeText(prompt)}catch(e){}
+  const claudeUrl='https://claude.ai/new?q='+encodeURIComponent(prompt);
+  window.open(claudeUrl,'_blank');
   openModal(`<span class="close" onclick="closeModal()">×</span><h2>🌐 Gerar site — ${esc(l.name)}</h2>
-    <p class="muted">Prompt pronto, já preenchido com os dados deste cliente. Copie e cole no <b>Claude Duet</b>: ele vai pesquisar o cliente na internet e criar o site profissional completo (não é a demo rápida).</p>
+    <p class="muted"><b>Comando enviado!</b> Abri o Claude numa aba nova já com o prompt deste cliente preenchido e também copiei o prompt. É só <b>enviar no Claude</b> que o Claude Duet pesquisa o cliente em toda a internet e monta o site profissional sozinho. Se a aba não abriu, use os botões abaixo.</p>
     <div class="wa-prev" id="site-prompt" style="background:#eef6ff;border-color:#bfdbfe;max-height:46vh;overflow:auto">${esc(prompt)}</div>
     <div class="row"><button class="btn btn-o" onclick="copyText(document.getElementById('site-prompt').innerText)">📋 Copiar prompt</button>
-    <a class="btn btn-gh" href="https://claude.ai/new" target="_blank">Abrir o Claude →</a></div>`);
+    <a class="btn btn-gh" href="${claudeUrl}" target="_blank">Abrir o Claude com o comando →</a></div>`);
 }
 
 /* ---------- DEMO + WHATSAPP ---------- */
