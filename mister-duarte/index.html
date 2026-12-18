@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Mister Duarte | Barbearia e Clube de Assinaturas em Campo Grande - MS</title>
+<meta name="description" content="Barbearia Mister Duarte em Campo Grande - MS, desde 2013. Corte, barba e sobrancelha na navalha, planos de assinatura (Elite, Gold e One) e atendimento de alto padrão nas unidades Guanandi II e Aero Rancho. Agende pelo WhatsApp.">
+<meta name="keywords" content="barbearia Campo Grande, barbearia Guanandi II, barbearia Aero Rancho, barbearia por assinatura Campo Grande, corte masculino, barba na navalha, Mister Duarte, clube de assinaturas barbearia MS">
+<meta name="author" content="Barbearia Mister Duarte">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="Barbearia Mister Duarte | Campo Grande - MS (desde 2013)">
+<meta property="og:description" content="Mais que um corte, uma experiência. Corte, barba e navalha, planos de assinatura e alto padrão em Campo Grande - MS.">
+<meta property="og:image" content="assets/foto-01-Dg_LrfvIwQP.jpg">
+<meta property="og:locale" content="pt_BR">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0c0c0e; --bg2:#121216; --panel:#17171c; --panel2:#1f1f26; --line:#2b2b33;
+  --gold:#d9a94a; --gold-2:#f1cf79; --gold-dk:#a1761c;
+  --white:#f6f4ee; --muted:#bcb8b0; --red:#c0392b; --blue:#2452a8;
+  --radius:16px; --shadow:0 24px 60px rgba(0,0,0,.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display{font-family:'Oswald','Arial Narrow',system-ui,sans-serif;letter-spacing:.5px;line-height:1.04;text-transform:uppercase}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+.gold{color:var(--gold)}
+
+.pole{height:5px;width:100%;background:repeating-linear-gradient(135deg,var(--red) 0 16px,#fff 16px 32px,var(--blue) 32px 48px,#fff 48px 64px);background-size:128px 100%;animation:poleMove 3s linear infinite;position:fixed;top:0;left:0;right:0;z-index:101}
+@keyframes poleMove{to{background-position:128px 0}}
+
+/* header */
+header{position:fixed;top:5px;left:0;right:0;z-index:100;transition:all .35s ease;background:linear-gradient(to bottom,rgba(8,8,10,.9),rgba(8,8,10,0));padding:16px 0}
+header.scrolled{background:rgba(12,12,14,.97);padding:9px 0;box-shadow:0 10px 30px rgba(0,0,0,.6);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:66px;height:66px;border-radius:50%;flex:none;background:#000;border:2px solid rgba(217,169,74,.55);object-fit:cover;padding:4px;transition:.35s}
+header.scrolled .brand img{width:54px;height:54px}
+.brand b{font-family:'Oswald';font-size:1.35rem;font-weight:700;letter-spacing:1.5px;line-height:1}
+
+.brand span{display:block;font-family:'Inter';font-size:.6rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-top:3px}
+.menu{display:flex;gap:24px;align-items:center}
+.menu a{font-family:'Oswald';font-weight:500;font-size:.9rem;letter-spacing:1px;opacity:.85;transition:.2s;text-transform:uppercase}
+.menu a:hover{opacity:1;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-family:'Oswald';font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:13px 22px;border-radius:50px;font-size:.9rem;border:none;transition:.25s;white-space:nowrap}
+.btn svg{flex:none}
+.btn-wa{background:#25d366;color:#07310f;box-shadow:0 8px 22px rgba(37,211,102,.32)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.5)}
+.btn-gold{background:linear-gradient(145deg,var(--gold-2),var(--gold-dk));color:#1a1407;box-shadow:0 8px 22px rgba(217,169,74,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(217,169,74,.5)}
+.btn-ghost{background:transparent;color:var(--white);border:2px solid rgba(246,244,238,.28)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hamb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamb span{width:26px;height:3px;background:var(--white);border-radius:3px;transition:.3s}
+/* hero split */
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;padding-top:70px}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:60px 5vw 60px calc((100vw - 1180px)/2 + 20px);background:radial-gradient(ellipse at 20% 0%,rgba(217,169,74,.12),transparent 55%),var(--bg)}
+.hero-txt .inner{max-width:560px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald';letter-spacing:3px;font-size:.72rem;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold)}
+.hero-txt h1{font-size:clamp(3rem,7vw,5.6rem);color:var(--white);text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.hero-txt h1 .l2{display:block;color:var(--gold)}
+.hero-txt .tag{font-size:clamp(1rem,2vw,1.22rem);color:#dedbd3;margin:20px 0 30px;font-weight:500}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+.hero-cta .btn{padding:15px 26px;font-size:.98rem}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}
+.trust .t b{font-family:'Anton';font-size:1.5rem;color:var(--gold);line-height:1;display:block}
+.trust .t span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;font-family:'Oswald'}
+.hero-img{position:relative;background:#000;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 18%),linear-gradient(to top,rgba(12,12,14,.6),transparent 40%)}
+
+
+/* rotating logo badge */
+.logo-badge{position:relative;width:250px;height:250px;margin-bottom:28px}
+.logo-badge .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.logo-badge .ring text{fill:var(--gold);font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;letter-spacing:3.5px;text-transform:uppercase}
+.logo-badge .logo-center{position:absolute;top:50%;left:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:#000;padding:16px;object-fit:contain;border:1px solid rgba(217,169,74,.4);box-shadow:0 0 0 10px rgba(0,0,0,.45),0 14px 36px rgba(0,0,0,.55)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:980px){.logo-badge{margin:0 auto 22px}}
+@media(max-width:480px){.logo-badge{width:196px;height:196px}.logo-badge .logo-center{width:116px;height:116px;padding:12px}.logo-badge .ring text{font-size:13.5px;letter-spacing:2.5px}}
+
+/* sections */
+.sec{padding:88px 0}
+.bg-alt{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.sec-head{text-align:center;max-width:700px;margin:0 auto 52px}
+.sec-head .kick{font-family:'Oswald';letter-spacing:4px;color:var(--gold);font-size:.78rem;text-transform:uppercase;font-weight:600;display:block;margin-bottom:13px}
+.sec-head h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--white)}
+
+.sec-head p{color:var(--muted);margin-top:15px;font-size:1.04rem}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.about-txt .kick{font-family:'Oswald';letter-spacing:4px;color:var(--gold);font-size:.78rem;text-transform:uppercase;font-weight:600;display:block;margin-bottom:13px}
+.about-txt h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:16px}
+.about-txt p{color:#cfccc4;margin-bottom:15px;font-size:1.03rem}
+.about-txt p strong{color:var(--white)}
+.about-img{position:relative}
+.about-img img{width:100%;height:470px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-img .badge{position:absolute;bottom:-20px;left:-18px;background:linear-gradient(145deg,var(--gold-2),var(--gold-dk));color:#1a1407;padding:18px 24px;border-radius:14px;box-shadow:var(--shadow);max-width:230px}
+.about-img .badge b{font-family:'Anton';font-size:1.05rem;display:block;line-height:1.1}
+.about-img .badge span{font-size:.8rem;font-weight:600}
+/* services */
+.grid{display:grid;gap:20px}
+
+.svc-grid{grid-template-columns:repeat(4,1fr)}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;transition:.3s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:.35s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(217,169,74,.45);background:var(--panel2)}
+.svc:hover::before{transform:scaleY(1)}
+.svc.feat{background:linear-gradient(160deg,rgba(217,169,74,.13),var(--panel));border-color:rgba(217,169,74,.4)}
+.svc .ic{font-size:1.8rem;margin-bottom:14px;display:inline-block}
+.svc h3{font-size:1.2rem;color:var(--white);margin-bottom:8px;line-height:1.15}
+.svc h3 .tagf{display:inline-block;font-size:.56rem;background:var(--gold);color:#1a1407;padding:3px 8px;border-radius:50px;vertical-align:middle;margin-left:4px;font-family:'Inter';font-weight:700;letter-spacing:.5px}
+.svc p{color:var(--muted);font-size:.93rem}
+
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px 28px;display:flex;flex-direction:column;transition:.3s;position:relative}
+.plan:hover{transform:translateY(-6px)}
+.plan.feat{background:linear-gradient(170deg,rgba(217,169,74,.16),var(--panel2));border:1.5px solid var(--gold);box-shadow:0 20px 50px rgba(217,169,74,.14)}
+
+.plan .pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,var(--gold-2),var(--gold-dk));color:#1a1407;font-family:'Oswald';font-weight:700;letter-spacing:1.5px;font-size:.7rem;padding:6px 16px;border-radius:50px;text-transform:uppercase}
+.plan h3{font-size:1.5rem;color:var(--gold)}
+.plan .sub{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:1.5px;font-family:'Oswald';margin-bottom:20px}
+.plan .lines{list-style:none;margin-bottom:22px;flex:1}
+.plan .lines li{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.95rem;color:#d7d4cc}
+.plan .lines li .v{font-family:'Oswald';color:var(--gold);font-weight:600;white-space:nowrap}
+.plan .one-price{font-family:'Anton';font-size:2.6rem;color:var(--white);line-height:1;margin:6px 0 4px}
+.plan .one-price small{font-family:'Inter';font-size:.9rem;color:var(--muted);font-weight:500}
+.plan .note{font-size:.78rem;color:var(--muted);margin-bottom:20px;line-height:1.4}
+.plan .btn{width:100%;justify-content:center}
+.plans-foot{text-align:center;color:var(--muted);margin-top:26px;font-size:.92rem}
+
+/* review */
+.review{max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px 34px;position:relative;box-shadow:var(--shadow)}
+.review .stars{color:var(--gold);font-size:1.3rem;letter-spacing:3px;margin-bottom:14px}
+.review p{font-size:1.14rem;color:#ecebe4;line-height:1.6;font-style:italic}
+
+.review .who{display:flex;align-items:center;gap:12px;margin-top:20px}
+.review .who .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--gold-2),var(--gold-dk));display:grid;place-items:center;font-family:'Anton';color:#1a1407;font-size:1.2rem}
+.review .who b{display:block;font-size:1rem;color:var(--white)}
+.review .who span{font-size:.82rem;color:var(--muted)}
+.review .ggl{position:absolute;top:28px;right:30px;font-family:'Oswald';font-size:.72rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+
+/* ratings + reviews */
+.ratings{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:42px}
+.rating-badge{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 36px;text-align:center;min-width:220px}
+.rating-badge .rb-score{font-family:'Anton';font-size:3rem;color:var(--gold);line-height:1}
+.rating-badge .rb-stars{color:var(--gold);letter-spacing:3px;font-size:1.1rem;margin:4px 0 10px}
+.rating-badge .rb-label{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:1rem;color:var(--white)}
+.rating-badge .rb-sub{color:var(--muted);font-size:.84rem;margin-top:3px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;transition:.3s}
+.rev-card:hover{transform:translateY(-4px);border-color:rgba(217,169,74,.4)}
+
+.rev-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rev-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--gold-2),var(--gold-dk));display:grid;place-items:center;font-family:'Anton';color:#1a1407;font-size:1.15rem;flex:none}
+.rev-top b{display:block;font-size:.96rem;color:var(--white);line-height:1.2}
+.rev-top span{font-size:.76rem;color:var(--gold);letter-spacing:.5px}
+.rev-card p{color:#d7d4cc;font-size:.94rem;line-height:1.55;font-style:italic}
+@media(max-width:860px){.reviews{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.reviews{grid-template-columns:1fr}.ratings{gap:14px}.rating-badge{min-width:150px;padding:20px 24px}}
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1040px;margin:0 auto}
+.team-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.3s}
+.team-card:hover{transform:translateY(-5px);border-color:rgba(217,169,74,.4)}
+.team-ph{height:340px;background:#000}
+.team-ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.team-bd{padding:26px 28px;display:flex;flex-direction:column;flex:1}
+.team-bd h3{font-size:1.5rem}
+
+.team-bd .role{font-family:'Oswald';letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;font-size:.82rem;margin:5px 0 14px;display:block}
+.team-bd p{color:#cfccc4;margin-bottom:20px;font-size:.98rem;flex:1}
+.team-bd .btn{align-self:flex-start}
+@media(max-width:860px){.team{grid-template-columns:1fr;max-width:440px}.team-ph{height:360px}}
+
+/* videos */
+.vid-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vid{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;border:1px solid var(--line)}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal a{position:relative;border-radius:12px;overflow:hidden;display:block;aspect-ratio:1;background:#000}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,14,.45),transparent 55%);opacity:0;transition:.4s}
+.gal a:hover img{transform:scale(1.08)}
+
+.gal a:hover::after{opacity:1}
+
+/* unidades */
+.units{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.unit .ph{height:200px;background:#000;position:relative}
+.unit .ph img{width:100%;height:100%;object-fit:cover}
+.unit .ph .tag{position:absolute;top:14px;left:14px;background:rgba(12,12,14,.85);color:var(--gold);font-family:'Oswald';letter-spacing:1.5px;font-size:.72rem;padding:6px 13px;border-radius:50px;text-transform:uppercase;border:1px solid rgba(217,169,74,.4)}
+.unit .ph.map-ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(217,169,74,.15),#111)}
+.unit .ph.map-ph .pin{font-size:3rem}
+.unit .bd{padding:26px 24px;flex:1;display:flex;flex-direction:column}
+.unit .bd h3{font-size:1.35rem;margin-bottom:10px}
+.unit .bd p{color:#cfccc4;font-size:.98rem;margin-bottom:5px}
+.unit .bd .btn{margin-top:auto;align-self:flex-start}
+
+/* info: horario */
+
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.card h3{font-size:1.4rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours li:last-child{border-bottom:none}
+.hours li span:first-child{font-family:'Oswald';letter-spacing:.5px}
+.hours li span:last-child{color:var(--gold);font-weight:600;font-family:'Oswald'}
+.hours li.off span:last-child{color:var(--muted)}
+/* contato */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ctile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 20px;text-align:center;transition:.3s}
+.ctile:hover{transform:translateY(-5px);border-color:rgba(217,169,74,.45);background:var(--panel2)}
+.ctile .ic{font-size:1.7rem;margin-bottom:11px}
+.ctile b{display:block;font-family:'Oswald';letter-spacing:1px;text-transform:uppercase;font-size:.95rem}
+
+.ctile span{color:var(--muted);font-size:.86rem;word-break:break-word}
+
+/* cta band */
+.cta-band{padding:76px 0;text-align:center;background:linear-gradient(rgba(12,12,14,.82),rgba(12,12,14,.9)),#000;position:relative}
+.cta-band h2{font-size:clamp(1.9rem,5vw,3.2rem);margin-bottom:12px}
+.cta-band p{color:#d8d5cd;margin-bottom:28px;font-size:1.08rem}
+
+/* footer */
+footer{background:#070709;padding:58px 0 0;border-top:1px solid var(--line)}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px;padding-bottom:44px}
+.foot-brand .brand{margin-bottom:16px}
+.foot-brand p{color:var(--muted);font-size:.94rem;max-width:330px}
+.foot-col h4{font-family:'Oswald';letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-size:.88rem;margin-bottom:17px}
+.foot-col a,.foot-col p{display:block;color:var(--muted);font-size:.93rem;margin-bottom:9px;transition:.2s}
+.foot-col a:hover{color:var(--gold)}
+.signature{background:#000;border-top:1px solid var(--line);padding:26px 0;text-align:center}
+
+.signature p{font-size:.95rem;color:#fff;line-height:1.7}
+.signature .cta-sign{color:var(--gold);font-weight:700}
+.copyright{text-align:center;padding:15px 0;color:#55524c;font-size:.78rem;background:#000}
+
+/* floating wa */
+.float-wa{position:fixed;bottom:22px;right:22px;z-index:200;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:pulse 2.4s infinite;transition:.3s}
+.float-wa:hover{transform:scale(1.08)}
+.float-wa svg{width:34px;height:34px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+.reveal{opacity:0;transform:translateY(32px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-txt{padding:110px 6vw 50px;order:2}
+
+  .hero-img{order:1;height:52vh;min-height:360px}
+  .hero-img::after{background:linear-gradient(to top,var(--bg),transparent 45%)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:42px}
+  .about-img{order:-1}
+  .gal{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .menu{position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;background:var(--bg2);flex-direction:column;justify-content:center;gap:28px;transition:.4s;box-shadow:-20px 0 50px rgba(0,0,0,.5);z-index:120}
+  .menu.open{right:0}
+  .menu a{font-size:1.2rem}
+  .hamb{display:flex;z-index:130}
+  .hamb.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hamb.open span:nth-child(2){opacity:0}
+  .hamb.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .header-wa{display:none}
+
+  .plans{grid-template-columns:1fr;gap:28px}
+  .plan.feat{order:-1}
+  .vid-row{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .units{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr;gap:28px}
+  .about-img .badge{left:50%;transform:translateX(-50%)}
+  .sec{padding:62px 0}
+  .review{padding:30px 24px}
+  .review .ggl{position:static;display:block;margin-bottom:10px}
+}
+@media(max-width:430px){
+  .svc-grid{grid-template-columns:1fr}
+  .vid-row{grid-template-columns:1fr}
+
+  .gal{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="pole"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="assets/foto-00-perfil.jpg" alt="Logo Barbearia Mister Duarte">
+      <div><b>MISTER DUARTE</b><span>Barbearia · Desde 2013</span></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#equipe">Equipe</a>
+
+      <a href="#planos">Planos</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-gold" href="https://linktr.ee/Mister.Duarte" target="_blank" rel="noopener">Agendar</a>
+    </nav>
+    <a class="btn btn-wa header-wa" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#07310f"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5c2.1.8 2.1.5 2.5.5s1.4-.6 1.6-1.1.2-1 .2-1.1-.3-.2-.5-.3z"/></svg>
+      WhatsApp
+    </a>
+    <div class="hamb" id="hamb"><span></span><span></span><span></span></div>
+  </div>
+</header>
+<!-- HERO -->
+<section class="hero" id="top">
+
+  <div class="hero-txt">
+    <div class="inner">
+      <div class="logo-badge">
+        <svg class="ring" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+          <defs><path id="ringPath" d="M125,125 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/></defs>
+          <text><textPath href="#ringPath" xlink:href="#ringPath" startOffset="0">MISTER DUARTE · ESTILO · TRADIÇÃO · CUIDADO EM CADA CORTE · </textPath></text>
+        </svg>
+        <img class="logo-center" src="assets/foto-00-perfil.jpg" alt="Logo Barbearia Mister Duarte">
+      </div>
+      <span class="eyebrow">Campo Grande - MS · Desde 2013</span>
+      <h1>Mister Duarte<span class="l2">Barbearia</span></h1>
+      <p class="tag">Mais que um corte, uma experiência. Estilo, tradição e cuidado em cada detalhe — agora também no clube de assinaturas, com seu visual sempre em dia.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#07310f"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5c2.1.8 2.1.5 2.5.5s1.4-.6 1.6-1.1.2-1 .2-1.1-.3-.2-.5-.3z"/></svg>
+          Chamar no WhatsApp
+
+        </a>
+        <a class="btn btn-ghost" href="#planos">Ver planos</a>
+      </div>
+      <div class="trust">
+        <div class="t"><b>2013</b><span>Desde</span></div>
+        <div class="t"><b>+13 mil</b><span>Seguidores</span></div>
+        <div class="t"><b>2</b><span>Unidades em CG</span></div>
+        <div class="t"><b>Navalha</b><span>Nossa marca</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img"><img src="assets/victor-DeDTZOKEbG_.jpg" alt="Corte masculino com barba de alto padrão na Barbearia Mister Duarte"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sec" id="sobre">
+
+  <div class="wrap about">
+    <div class="about-txt reveal">
+      <span class="kick">Nossa história</span>
+      <h2>Tradição que corta<br>há mais de uma década</h2>
+      <p>A <strong>Barbearia Mister Duarte</strong> nasceu em Campo Grande e, desde 2013, virou muito mais do que um lugar para cortar o cabelo: virou ponto de encontro, onde cada cliente é recebido como amigo e sai renovado.</p>
+      <p>Aqui a tesoura e a navalha são herança da <strong>família Duarte</strong>, passada adiante com orgulho e que também forma novos profissionais. Hoje somos uma equipe dedicada em <strong>duas unidades</strong> — Guanandi II e Aero Rancho.</p>
+      <p>O cuidado está em cada detalhe: do corte masculino bem acabado à barba e à sobrancelha feitas na navalha. E com o <strong>Clube de Assinaturas</strong>, seu visual fica sempre em dia, com mais praticidade e economia.</p>
+      <a class="btn btn-gold" href="#planos" style="margin-top:8px">Conhecer os planos</a>
+    </div>
+    <div class="about-img reveal">
+      <img src="assets/victor-De5WqCMkbEI.jpg" alt="Corte masculino finalizado na Barbearia Mister Duarte">
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+
+<section class="sec bg-alt" id="equipe">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Quem te atende</span>
+      <h2>Nossa equipe</h2>
+      <p>Barbeiros dedicados, formados na tradição da casa.</p>
+    </div>
+    <div class="team reveal">
+      <div class="team-card">
+        <div class="team-ph"><img src="assets/victor-DGOlfUqRStj.jpg" alt="Victor Duarte, barbeiro e educador da Barbearia Mister Duarte"></div>
+        <div class="team-bd">
+          <h3>Victor Duarte</h3>
+          <span class="role">Barbeiro & Educador</span>
+          <p>Filho do fundador, leva adiante a tradição da família Duarte: técnica apurada, carteira de clientes fiel e o papel de formar os novos barbeiros da casa.</p>
+          <a class="btn btn-gold" href="https://instagram.com/victorduarte067" target="_blank" rel="noopener">Ver no Instagram</a>
+        </div>
+
+      </div>
+      <div class="team-card">
+        <div class="team-ph"><img src="assets/fernando-DfFh2urHFyD.jpg" alt="Fernando Duarte, barbeiro da Barbearia Mister Duarte"></div>
+        <div class="team-bd">
+          <h3>Fernando Duarte</h3>
+          <span class="role">Barbeiro</span>
+          <p>Também da família Duarte, une estilo e técnica e está sempre se aperfeiçoando em cursos e imersões do ramo — para entregar sempre o padrão Mister Duarte.</p>
+          <a class="btn btn-gold" href="https://instagram.com/fernando.dduarte" target="_blank" rel="noopener">Ver no Instagram</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-ph"><img src="assets/nathan-DGGStHEurdn.jpg" alt="Nathan de Freitas, barbeiro da Barbearia Mister Duarte"></div>
+        <div class="team-bd">
+          <h3>Nathan de Freitas</h3>
+          <span class="role">Barbeiro</span>
+          <p>Especialista nos cortes em alta — mullet, mid fade e degradê — com acabamento preciso e sempre se atualizando em cursos e eventos do ramo.</p>
+
+          <a class="btn btn-gold" href="https://instagram.com/nathanfreitasbarbeiro" target="_blank" rel="noopener">Ver no Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SERVIÇOS -->
+<section class="sec bg-alt" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">O que fazemos</span>
+      <h2>Nossos serviços</h2>
+      <p>Técnica, capricho e acabamento de verdade. Agende seu horário e venha conferir o padrão Mister Duarte.</p>
+    </div>
+    <div class="grid svc-grid">
+
+      <div class="svc reveal"><span class="ic">✂️</span><h3>Corte de Cabelo</h3><p>Corte masculino personalizado, do clássico ao moderno, com acabamento impecável.</p></div>
+      <div class="svc reveal"><span class="ic">🪒</span><h3>Barba na Navalha</h3><p>Barba desenhada e finalizada na navalha, com toalha quente e produtos específicos.</p></div>
+      <div class="svc feat reveal"><span class="ic">💈</span><h3>Sobrancelha na Navalha <span class="tagf">DESTAQUE</span></h3><p>A especialidade que fez a fama da casa: design masculino na navalha, com precisão.</p></div>
+      <div class="svc reveal"><span class="ic">⭐</span><h3>Corte + Barba</h3><p>O combo completo para sair renovado: corte alinhado e barba na navalha no mesmo atendimento.</p></div>
+    </div>
+    <p class="plans-foot">Prefere assinar e economizar? <a href="#planos" style="color:var(--gold);font-weight:600">Veja nossos planos mensais →</a></p>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="sec" id="planos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Clube de Assinaturas</span>
+      <h2>Planos Mister Duarte</h2>
+      <p>Seu visual sempre em dia, com mais praticidade, liberdade e economia. Escolha o plano que combina com a sua rotina.</p>
+
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Elite</h3>
+        <div class="sub">Segunda a Quarta</div>
+        <ul class="lines">
+          <li>Cabelo <span class="v">R$ 64,90</span></li>
+          <li>Barba <span class="v">R$ 79,90</span></li>
+          <li>Cabelo + Barba <span class="v">R$ 134,90</span></li>
+        </ul>
+        <p class="note">Direito a 30% de desconto do valor avulso se precisar cortar fora do prazo do plano.</p>
+        <a class="btn btn-ghost" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20quero%20assinar%20o%20Plano%20Elite%20da%20Mister%20Duarte" target="_blank" rel="noopener">Assinar Elite</a>
+      </div>
+      <div class="plan feat reveal">
+        <div class="pop">Mais escolhido</div>
+        <h3>Gold</h3>
+
+        <div class="sub">Ilimitado</div>
+        <ul class="lines">
+          <li>Cabelo <span class="v">R$ 89,90</span></li>
+          <li>Barba <span class="v">R$ 94,90</span></li>
+          <li>Cabelo + Barba <span class="v">R$ 159,90</span></li>
+        </ul>
+        <p class="note">Cortes ilimitados no mês. Liberdade total para manter o visual sempre no ponto.</p>
+        <a class="btn btn-gold" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20quero%20assinar%20o%20Plano%20Gold%20(ilimitado)%20da%20Mister%20Duarte" target="_blank" rel="noopener">Assinar Gold</a>
+      </div>
+      <div class="plan reveal">
+        <h3>One</h3>
+        <div class="sub">1 corte a cada 30 dias</div>
+        <div class="one-price">R$ 34,90<small>/mês · cabelo</small></div>
+        <p class="note" style="margin-top:14px">Ideal para quem mantém a régua em dia uma vez por mês. Direito a 30% de desconto no valor avulso fora do prazo.</p>
+        <a class="btn btn-ghost" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20quero%20assinar%20o%20Plano%20One%20da%20Mister%20Duarte" target="_blank" rel="noopener" style="margin-top:auto">Assinar One</a>
+      </div>
+
+    </div>
+    <p class="plans-foot">Todos os planos são mensais. Fale com a gente e escolha o seu — <a href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20planos%20de%20assinatura" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">tirar dúvidas no WhatsApp →</a></p>
+  </div>
+</section>
+<!-- AVALIAÇÕES -->
+<section class="sec bg-alt" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Excelência comprovada</span>
+      <h2>Quem corta, aprova</h2>
+      <p>Avaliações reais de clientes no Google — das nossas duas unidades.</p>
+    </div>
+    <div class="ratings reveal">
+      <div class="rating-badge">
+        <div class="rb-score">5,0</div>
+
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-label">Unidade Aero Rancho</div>
+        <div class="rb-sub">120 avaliações no Google</div>
+      </div>
+      <div class="rating-badge">
+        <div class="rb-score">4,9</div>
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-label">Unidade Guanandi II</div>
+        <div class="rb-sub">205 avaliações no Google</div>
+      </div>
+    </div>
+    <div class="reviews reveal">
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">L</div><div><b>Luciana De Queiroz</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Ambiente sensacional e atendimento excelente. Os meninos são extremamente profissionais, detalhistas"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">E</div><div><b>Ewerton Abreu</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Plano dos caras é bem acessível, atendimento 5 estrelas, cafezinho sempre daquele jeito, profissionais de qualidade e parceiros, não é uma barbearia, é nossa segunda casa!!!"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">D</div><div><b>Denis Reis</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Já tem quase dois anos q corto cabelo e barba com eles, são muito profissionais e de uma agilidade enorme. Estão de parabéns pelo trabalho muito bem feito e pela humildade de cada um. E tem a cerveja e o refrigerante bem gelado ."</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">F</div><div><b>flavio lima</b><span>★★★★★ · Guanandi II</span></div></div><p>"Realmente o atendimento é de primeira qualidade, profissionais excelentes e gentios o ambiente e aconchegante e famíliar. Eu e meus filhos gostamos muito dos cortes e da facilidade de ter hora marcada. Indico com certeza, é a melhor barbearia de Campo Grande."</p></div>
+
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">C</div><div><b>Claudio Mattioni</b><span>★★★★★ · Guanandi II</span></div></div><p>"Atendimento excelente e planos mensais com preço justo. Já corto a mais de um ano com o Nathan e sempre fui muito bem atendido. Profissional demais! Vale o agendamento."</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">J</div><div><b>Jaqueline Da Silva Caetano</b><span>★★★★★ · Guanandi II</span></div></div><p>"Os melhores da região, pra mim q sou mãe de menino meu filho é uma benção e eles tem muita paciência e atenção!!"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">R</div><div><b>Reni Silva</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Melhor da região, faz anos que só venho aqui"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">L</div><div><b>Lucas Silva</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Gurizada top !! Parabéns aos barbeiros Fernando japa E João"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">K</div><div><b>Kauan Lucas</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Atendimento ótimo, ambiente de família, barbeiro Fernandinho manja muito."</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">A</div><div><b>Aécio de Paula</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Excelente atendimento ambiente aconchegante e toop, água gelada e várias opções de bebidas e snacs."</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">C</div><div><b>Carlos Andrei</b><span>★★★★★ · Aero Rancho</span></div></div><p>"Melhor barbeiro do mundo Fernandinho, atendimento excelente"</p></div>
+      <div class="rev-card"><div class="rev-top"><div class="rev-av">L</div><div><b>Leandro Fernandes</b><span>★★★★★ · Guanandi II</span></div></div><p>"Horários Flexíveis,atendimento Ótimo. Localização Privilegiada Para Quem Mora No Entorno. Valores e Planos Aceciveis Ao Público."</p></div>
+    </div>
+  </div>
+</section>
+<!-- VÍDEOS -->
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+
+      <span class="kick">Direto da cadeira</span>
+      <h2>Veja o movimento</h2>
+      <p>Um pouco do dia a dia, dos cortes e do clima da Mister Duarte.</p>
+    </div>
+    <div class="vid-row reveal">
+      <div class="vid"><video src="assets/video-01-Dg71XbbhESS.mp4" muted loop playsinline preload="none" controls></video></div>
+      <div class="vid"><video src="assets/video-02-Dg0C3MRhTzM.mp4" muted loop playsinline preload="none" controls></video></div>
+      <div class="vid"><video src="assets/video-DU3VktIgDrT.mp4" muted loop playsinline preload="none" controls></video></div>
+      <div class="vid"><video src="assets/video-DV1gv7XEcLE.mp4" muted loop playsinline preload="none" controls></video></div>
+      <div class="vid"><video src="assets/video-05-Dd9t5gghKmt.mp4" muted loop playsinline preload="none" controls></video></div>
+      <div class="vid"><video src="assets/video-DWxA3f2gR3h.mp4" muted loop playsinline preload="none" controls></video></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+
+<section class="sec bg-alt" id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Direto do nosso Instagram</span>
+      <h2>Galeria</h2>
+      <p>Cortes, equipe e o alto padrão que você encontra aqui. Siga <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener" style="color:var(--gold)">@misterduartebarbearia</a>.</p>
+    </div>
+    <div class="gal reveal">
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-B7YTq7fHgBl.jpg" alt="Corte com desenho e fade na Mister Duarte"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/foto-01-Dg_LrfvIwQP.jpg" alt="Corte platinado com fade"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/nathan-DQZJBlJjYxy.jpg" alt="Corte pompadour com taper fade"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-B81h_bvnhIV.jpg" alt="Corte e barba masculina"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/nathan-DQHcQYFjZqR.jpg" alt="Mullet com mid fade"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-B-xRxSQnuOj.jpg" alt="Corte com desenho na navalha"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-DeUiRL7EWRO.jpg" alt="Corte cacheado com barba"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/nathan-DGOj4IvveEC.jpg" alt="Corte com taper fade"></a>
+
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-DenKQ_GkW_T.jpg" alt="Corte estiloso com fade"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-CgmXLGDuykb.jpg" alt="Corte platinado"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-Cfr-y4_uQh3.jpg" alt="Corte infantil com desenho"></a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><img src="assets/victor-Cg6vhPbuxVT.jpg" alt="Corte infantil com desenho e cor"></a>
+    </div>
+  </div>
+</section>
+<!-- UNIDADES -->
+<section class="sec" id="unidades">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Onde estamos</span>
+      <h2>Nossas unidades</h2>
+      <p>Duas unidades em Campo Grande - MS para te atender pertinho de casa.</p>
+    </div>
+
+    <div class="units reveal">
+      <div class="unit">
+        <div class="ph map-ph"><span class="pin">📍</span><span class="tag">Guanandi II</span></div>
+        <div class="bd">
+          <h3>Unidade Guanandi II</h3>
+          <p>Rua Clevelândia, 832</p>
+          <p>Guanandi II · Campo Grande - MS · CEP 79082-120</p>
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Clevel%C3%A2ndia,+832,+Guanandi+II,+Campo+Grande+-+MS" target="_blank" rel="noopener">🧭 Como chegar</a>
+        </div>
+      </div>
+      <div class="unit">
+        <div class="ph"><img src="assets/foto-09-Dd7pMVYgAbL.jpg" alt="Fachada da unidade Aero Rancho da Mister Duarte"><span class="tag">Aero Rancho</span></div>
+        <div class="bd">
+          <h3>Unidade Aero Rancho</h3>
+          <p>Av. Rachel de Queiroz, 864</p>
+          <p>Aero Rancho · Campo Grande - MS · CEP 79084-070</p>
+
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Rachel+de+Queiroz,+864,+Aero+Rancho,+Campo+Grande+-+MS" target="_blank" rel="noopener">🧭 Como chegar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info reveal">
+      <div class="card">
+        <h3><span class="gold">🕐</span> Horário de funcionamento</h3>
+        <ul class="hours">
+          <li><span>Segunda a Sexta</span><span>09h às 20h</span></li>
+          <li><span>Sábado</span><span>09h às 18h</span></li>
+          <li class="off"><span>Domingo</span><span>Fechado</span></li>
+        </ul>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+        <h3><span class="gold">📅</span> Garanta seu horário</h3>
+
+        <p style="color:#cfccc4;margin-bottom:20px">Agende pelo WhatsApp ou pelo nosso app de agendamento online.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-wa" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-gold" href="https://linktr.ee/Mister.Duarte" target="_blank" rel="noopener">Agendar online</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Pronto para o padrão Mister Duarte?</h2>
+    <p>Agende agora e garanta seu horário na cadeira.</p>
+    <a class="btn btn-wa" style="padding:17px 34px;font-size:1.05rem" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener">
+
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#07310f"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5c2.1.8 2.1.5 2.5.5s1.4-.6 1.6-1.1.2-1 .2-1.1-.3-.2-.5-.3z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec" id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kick">Fale com a gente</span>
+      <h2>Contato & Redes</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <a class="ctile" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener"><div class="ic">💬</div><b>WhatsApp</b><span>(67) 99238-2665</span></a>
+      <a class="ctile" href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener"><div class="ic">📸</div><b>Instagram</b><span>@misterduartebarbearia</span></a>
+
+      <a class="ctile" href="https://linktr.ee/Mister.Duarte" target="_blank" rel="noopener"><div class="ic">📅</div><b>Agendar online</b><span>Linktree · App</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="#top" class="brand"><img src="assets/foto-00-perfil.jpg" alt="Logo Mister Duarte"><div><b>MISTER DUARTE</b><span>Barbearia · Desde 2013</span></div></a>
+      <p>Mais que um corte, uma experiência. Barbearia e clube de assinaturas em Campo Grande - MS, com unidades no Guanandi II e no Aero Rancho.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Navegação</h4>
+      <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#galeria">Galeria</a><a href="#unidades">Unidades</a>
+    </div>
+
+    <div class="foot-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5567992382665" target="_blank" rel="noopener">WhatsApp (67) 99238-2665</a>
+      <a href="https://instagram.com/misterduartebarbearia" target="_blank" rel="noopener">@misterduartebarbearia</a>
+      <p>Guanandi II · Aero Rancho</p>
+      <p>Campo Grande - MS</p>
+      <p>Seg a Sex 9h-20h · Sáb 9h-18h</p>
+    </div>
+  </div>
+  <div class="signature">
+    <div class="wrap">
+      <p><strong style="color:#fff">Site desenvolvido por Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a class="cta-sign" href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20vi%20o%20site%20da%20Barbearia%20Mister%20Duarte%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Fale comigo no WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Barbearia Mister Duarte · Campo Grande - MS · Todos os direitos reservados</div>
+</footer>
+
+
+<a class="float-wa" href="https://wa.me/5567992382665?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Mister%20Duarte" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.3c0 1.7 1.2 3.3 1.4 3.5s2.4 3.7 5.8 5c2.1.8 2.1.5 2.5.5s1.4-.6 1.6-1.1.2-1 .2-1.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Barbearia Mister Duarte","image":"assets/foto-01-Dg_LrfvIwQP.jpg","description":"Barbearia e clube de assinaturas em Campo Grande - MS, desde 2013. Corte, barba e sobrancelha na navalha.","foundingDate":"2013","telephone":"+5567992382665","priceRange":"$$","areaServed":"Campo Grande - MS","sameAs":["https://instagram.com/misterduartebarbearia","https://linktr.ee/Mister.Duarte"],"address":[{"@type":"PostalAddress","streetAddress":"Rua Clevelândia, 832","addressLocality":"Campo Grande","addressRegion":"MS","postalCode":"79082-120","addressCountry":"BR"},{"@type":"PostalAddress","streetAddress":"Av. Rachel de Queiroz, 864","addressLocality":"Campo Grande","addressRegion":"MS","postalCode":"79084-070","addressCountry":"BR"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"18:00"}]}
+</script>
+<script>
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
+const hamb=document.getElementById('hamb'),menu=document.getElementById('menu');
+hamb.addEventListener('click',()=>{hamb.classList.toggle('open');menu.classList.toggle('open')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamb.classList.remove('open');menu.classList.remove('open')}));
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const vio=new IntersectionObserver((es)=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load();}v.play().catch(()=>{});}else{v.pause();}})},{threshold:.5});
+document.querySelectorAll('.vid video').forEach(v=>vio.observe(v));
+</script>
+</body>
+</html>
