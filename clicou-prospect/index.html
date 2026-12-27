@@ -439,10 +439,9 @@ async function scan(){
     const added=addLeads(out);
     addHistory({niche,bairro,city,uf,qtd,found:out.length,added});
     lastQuery=[niche,bairro,city,uf].filter(Boolean).join(' ');
-    st.innerHTML='Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados. <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
-    toast(added+' leads adicionados');
-    try{window.open('https://www.google.com/maps/search/'+encodeURIComponent(lastQuery),'_blank');}catch(e){}
-    if(added)switchView('radar');
+    st.innerHTML=(added>0?'Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.':'Os '+out.length+' encontrados já estavam na sua base (0 novos).')+' <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
+    toast(added>0?added+' leads novos adicionados':'Nenhum novo — já estavam salvos');
+    clearRadarFilters();switchView('radar');
   }catch(err){st.textContent='Não consegui localizar a cidade agora (servidor de mapas instável). Aguarde alguns segundos e tente de novo.';}
   finally{btn.disabled=false;}
 }
