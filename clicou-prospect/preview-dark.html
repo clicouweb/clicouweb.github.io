@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Clicou Prospect — Caçador de clientes · Clicou Web</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prospect">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@media(max-width:860px){.side{padding-top:calc(16px + env(safe-area-inset-top)) !important}}
+@supports(padding:max(0px)){body{padding-bottom:env(safe-area-inset-bottom)}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--orange:#ff8a1e;--orange-d:#ffa64d;--navy:#0a0f1e;--navy2:#111a30;--bg:#0a0f1e;--panel:#111a30;--card:#141d35;--text:#e8edf8;--mut:#8a97b2;--line:#263150;--line2:#30406a;--hot:#ff4d5e;--warm:#ffb020;--cold:#5f6f8f;--green:#25d366;--neon:#36d6e7;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;background-image:radial-gradient(1100px 560px at 12% -12%,rgba(255,138,30,.10),transparent 60%),radial-gradient(900px 560px at 112% 8%,rgba(54,214,231,.08),transparent 55%);background-attachment:fixed}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.side{width:230px;background:linear-gradient(180deg,#0e1730,#0a1124);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;flex:0 0 auto;border-right:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-bottom:4px;letter-spacing:.2px}
+.logo .d{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--orange),#ff5e8a);display:grid;place-items:center;font-size:1rem;box-shadow:0 0 0 1px rgba(255,138,30,.4),0 6px 18px rgba(255,94,138,.35)}
+.logo small{display:block;font-size:.7rem;color:#8ba0c7;font-weight:600;margin-left:41px;margin-top:-4px}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:none;color:#aebbd6;text-align:left;padding:11px 13px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.18s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;box-shadow:0 6px 18px rgba(255,122,24,.35)}
+.side .foot{position:absolute;bottom:18px;left:16px;right:16px;font-size:.72rem;color:#73849f;line-height:1.4}
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:rgba(17,26,48,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.topbar h1{font-size:1.15rem;font-weight:800}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:.8rem;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:1.15rem;color:var(--text)}
+.content{padding:24px 26px;flex:1}
+.hide{display:none!important}
+/* cards/forms */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel h2{font-size:1.05rem;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:.88rem;margin-bottom:16px}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--text);margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#0e1730;color:var(--text)}
+input::placeholder,textarea::placeholder{color:#5e6d8a}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,138,30,.18)}
+select option{background:#0e1730;color:var(--text)}
+textarea{resize:vertical;min-height:120px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:10px;padding:12px 20px;font-size:.95rem;font-weight:700;font-family:inherit;transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-o{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;box-shadow:0 6px 18px rgba(255,122,24,.3)}
+.btn-o:hover{box-shadow:0 8px 24px rgba(255,122,24,.45)}
+.btn-n{background:#1b2746;color:#fff;border:1px solid var(--line)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#1aa34a);color:#04301a}
+.btn-gh{background:#16203b;color:var(--text);border:1px solid var(--line)}
+.btn-gh:hover{border-color:var(--orange);color:#fff}
+.btn-sm{padding:7px 12px;font-size:.82rem;border-radius:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mut);font-size:.85rem}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{background:#16203b;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;border-color:transparent}
+/* filters bar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+.filters .f{min-width:130px}
+.filters .f select,.filters .f input{padding:8px 10px;font-size:.85rem}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#16203b;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.chip.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;border-color:transparent}
+/* lead layout */
+.radar{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+#map{height:620px;border-radius:var(--radius);border:1px solid var(--line);position:sticky;top:84px;overflow:hidden}
+#map .leaflet-tile{filter:invert(1) hue-rotate(185deg) brightness(.85) contrast(.95) saturate(.75)}
+.leaflet-container{background:#0e1730!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141d35!important;color:var(--text)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.leaflet-control-attribution{background:rgba(10,15,30,.7)!important}
+.leaflet-control-attribution,.leaflet-control-attribution a{color:#8a97b2!important}
+.leaflet-bar a{background:#16203b!important;color:#e8edf8!important;border-color:#263150!important}
+.leadlist{display:flex;flex-direction:column;gap:12px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;transition:.18s;animation:up .35s ease both}
+.lead:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lead .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.lead h3{font-size:1.02rem;margin-bottom:2px}
+.lead .cat{color:var(--mut);font-size:.8rem}
+.score{flex:0 0 auto;text-align:center;border-radius:12px;padding:6px 10px;color:#fff;min-width:64px}
+.score b{font-size:1.35rem;display:block;line-height:1}
+.score span{font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.s-hot{background:linear-gradient(135deg,#ff4d5e,#ff2d7a);box-shadow:0 0 0 1px rgba(255,77,94,.4),0 6px 18px rgba(255,45,122,.4);animation:pulse 2.4s infinite}
+.s-warm{background:linear-gradient(135deg,#ffb020,#ff8a1e)}
+.s-cold{background:linear-gradient(135deg,#5f6f8f,#44506e)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 1px rgba(255,77,94,.4),0 6px 18px rgba(255,45,122,.35)}50%{box-shadow:0 0 0 1px rgba(255,77,94,.65),0 8px 26px rgba(255,45,122,.6)}}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:#16203b}
+.badge.no{color:#ff8a93;border-color:rgba(255,77,94,.35);background:rgba(255,77,94,.12)}
+.badge.yes{color:#58e08a;border-color:rgba(37,211,102,.35);background:rgba(37,211,102,.12)}
+.lead .meta{font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.lead .meta a{color:#cdd8ef;font-weight:600}
+.lead .why{background:linear-gradient(180deg,rgba(255,138,30,.07),rgba(54,214,231,.05));border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.why-head{font-size:.82rem;font-weight:800;color:#fff;margin-bottom:7px}
+.wps{display:flex;flex-wrap:wrap;gap:5px}
+.wp{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--mut);background:#101a31}
+.wp.win{color:#9affc2;border-color:rgba(37,211,102,.3);background:rgba(37,211,102,.1)}
+.wp.ctx{color:#9fb0d0;border-color:var(--line);background:#101a31}
+.lead .acts{display:flex;gap:7px;flex-wrap:wrap}
+.stage-sel{font-size:.78rem;padding:6px 8px;border-radius:8px;width:auto}
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
+.col h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--text)}
+.col h4 span{background:#16203b;border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--mut)}
+.fcard{background:#101a31;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:9px;font-size:.84rem;cursor:grab}
+.fcard b{display:block}
+.fcard .fsc{font-size:.72rem;font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(4,8,18,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;z-index:999;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.modal h2{margin-bottom:6px}
+.wa-prev{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0}
+.close{float:right;cursor:pointer;color:var(--mut);font-size:1.4rem;line-height:1}
+.empty{text-align:center;color:var(--mut);padding:50px 20px}
+.empty .big{font-size:2.4rem;margin-bottom:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16203b;border:1px solid var(--line);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;z-index:1000;opacity:0;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{opacity:1}
+@media(max-width:860px){.app{flex-direction:column}.side{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.side .foot{display:none}.nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.topbar{position:static}.radar{grid-template-columns:1fr}#map{height:360px;position:static}.g3,.g2,.g4,.funnel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="d">🎯</span> Clicou Prospect</div>
+    <small>por Clicou Web</small>
+    <nav class="nav">
+      <button data-view="buscar" class="on">🔍 Buscar leads</button>
+      <button data-view="radar">📡 Radar</button>
+      <button data-view="funil">📊 Funil</button>
+      <button data-view="config">⚙️ Configurar</button>
+      <button data-view="ajuda">❓ Como usar</button>
+    </nav>
+    <div class="foot">Renato Costa · Clicou Web<br>WhatsApp (67) 99243-1483</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="title">Buscar leads</h1>
+      <div class="kpis">
+        <div class="kpi">Total <b id="k-total">0</b></div>
+        <div class="kpi">🔥 Quentes <b id="k-hot">0</b></div>
+        <div class="kpi">Sem site <b id="k-nosite">0</b></div>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- BUSCAR -->
+      <section id="view-buscar">
+        <div class="tabs">
+          <div class="tab on" data-src="osm">🌍 Busca grátis (OpenStreetMap)</div>
+          <div class="tab" data-src="import">📥 Importar lista</div>
+        </div>
+
+        <div id="src-osm" class="panel">
+          <h2>Buscar negócios na cidade</h2>
+          <p class="sub">Grátis e sem cadastro. Busca nomes e dados públicos no mapa do OpenStreetMap. (A busca grátis não traz a nota do Google — pra isso, use importar.)</p>
+          <div class="grid g3">
+            <div><label>Nicho / tipo de negócio</label><input id="o-niche" placeholder="ex: pet shop, pizzaria, dentista"></div>
+            <div><label>Cidade</label><input id="o-city" placeholder="ex: Arujá"></div>
+            <div><label>Estado (UF)</label><input id="o-uf" placeholder="ex: SP" value="SP"></div>
+          </div>
+          <div class="grid g2" style="margin-top:14px">
+            <div><label>Bairro (opcional)</label><input id="o-bairro" placeholder="deixe vazio para a cidade toda"></div>
+            <div><label>Quantos leads (máx.)</label><input id="o-qtd" type="number" value="20" min="1" max="60"></div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn btn-o" id="btn-scan">🔍 Iniciar varredura</button>
+            <span class="muted" id="scan-status"></span>
+          </div>
+        </div>
+
+        <div class="panel" id="hist-panel" style="margin-top:16px">
+          <h2>🕘 Histórico de pesquisas</h2>
+          <p class="sub">Tudo que você já pesquisou fica salvo aqui neste navegador, junto com os leads. Fechar ou atualizar a página não apaga. Só some se você apagar aqui ou no "Limpar tudo" do Radar.</p>
+          <div id="hist-list"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-gh btn-sm" id="btn-hist-clear">🗑 Limpar histórico (mantém os leads)</button>
+          </div>
+        </div>
+
+        <div id="src-import" class="panel hide">
+          <h2>Importar lista de leads</h2>
+          <p class="sub">Cole um CSV (ou exporte do ProspectAI e cole aqui). Cabeçalho na 1ª linha. Colunas reconhecidas: nome, telefone, site, nota, avaliacoes, endereco, categoria, instagram, email.</p>
+          <textarea id="imp-text" placeholder="nome,telefone,site,nota,avaliacoes,endereco,categoria&#10;Pet Shop Lessy,11997799934,,4.6,120,Arujá SP,pet shop"></textarea>
+          <div class="row" style="margin-top:12px">
+            <input type="file" id="imp-file" accept=".csv,.txt" style="width:auto">
+            <button class="btn btn-n" id="btn-import">📥 Importar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RADAR -->
+      <section id="view-radar" class="hide">
+        <div class="filters">
+          <div class="f"><label>Site</label><select id="f-site"><option value="">Todos</option><option value="no">Sem site</option><option value="yes">Com site</option></select></div>
+          <div class="f"><label>WhatsApp/Tel</label><select id="f-wa"><option value="">Todos</option><option value="yes">Tem</option><option value="no">Não tem</option></select></div>
+          <div class="f"><label>Nota mínima</label><select id="f-rating"><option value="0">Qualquer</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select></div>
+          <div class="f"><label>Avaliações mín.</label><select id="f-rev"><option value="0">Qualquer</option><option value="10">10+</option><option value="50">50+</option><option value="100">100+</option></select></div>
+          <div class="f"><label>Horário</label><select id="f-hours"><option value="">Todos</option><option value="no">Sem horário</option><option value="yes">Com horário</option></select></div>
+          <div class="f" style="flex:1;min-width:160px"><label>Buscar</label><input id="f-text" placeholder="nome..." autocomplete="off" name="prospect-busca-texto" type="search"></div>
+          <div class="row" style="align-self:flex-end">
+            <span class="chip on" data-tier="all">Todos</span>
+            <span class="chip" data-tier="hot">🔥 Quente</span>
+            <span class="chip" data-tier="warm">Morno</span>
+            <span class="chip" data-tier="cold">Frio</span>
+          </div>
+          <button class="btn btn-gh btn-sm" id="btn-gmaps" style="align-self:flex-end">🗺️ Google Maps</button>
+          <button class="btn btn-gh btn-sm" id="btn-export" style="align-self:flex-end">⬇ Exportar CSV</button>
+          <button class="btn btn-gh btn-sm" id="btn-enrich-all" style="align-self:flex-end">✨ Enriquecer todos</button>
+          <button class="btn btn-o btn-sm" id="btn-add-lead" style="align-self:flex-end">➕ Adicionar lead</button>
+          <button class="btn btn-gh btn-sm" id="btn-clear" style="align-self:flex-end">🗑 Limpar tudo</button>
+        </div>
+        <div class="radar">
+          <div class="leadlist" id="leadlist"></div>
+          <div id="map"></div>
+        </div>
+      </section>
+
+      <!-- FUNIL -->
+      <section id="view-funil" class="hide">
+        <p class="sub" style="margin-bottom:14px;color:var(--mut)">Arraste os leads entre as etapas (ou use o seletor no card do Radar).</p>
+        <div class="funnel" id="funnel"></div>
+      </section>
+
+      <!-- CONFIG -->
+      <section id="view-config" class="hide">
+        <div class="panel">
+          <h2>Publicação automática no GitHub</h2>
+          <p class="sub">Cole aqui a sua chave do GitHub pra o botão "🚀 Publicar e gerar link" funcionar sozinho. Ela fica salva só neste navegador.</p>
+          <label>Chave do GitHub (token)</label>
+          <input id="gh-token" type="password" placeholder="github_pat_...">
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-o" id="btn-savetoken">Salvar chave</button>
+            <span class="muted" id="token-status"></span>
+          </div>
+          <div style="margin-top:20px;background:var(--bg);border-radius:12px;padding:16px;font-size:.88rem">
+            <b>Como criar a chave (1 vez, 1 minuto):</b>
+            <ol style="padding-left:20px;line-height:1.9;margin-top:6px">
+              <li>Logado na conta <b>clicouweb</b>, acesse <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--orange);font-weight:700">github.com/settings/personal-access-tokens/new</a></li>
+              <li>Em <b>Repository access</b> → "Only select repositories" → escolha <b>clicouweb.github.io</b></li>
+              <li>Em <b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → selecione <b>Read and write</b></li>
+              <li>Clique em <b>Generate token</b>, copie e cole aqui em cima</li>
+            </ol>
+            <p class="muted" style="margin-top:8px">A chave dá acesso só pra criar/editar arquivos nesse repositório. Guarde-a em local seguro.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- AJUDA -->
+      <section id="view-ajuda" class="hide">
+        <div class="panel">
+          <h2>Como usar o Clicou Prospect</h2>
+          <p class="sub">Seu caçador de clientes — achar, pontuar, gerar demo e oferecer.</p>
+          <ol style="padding-left:20px;line-height:1.9;font-size:.92rem">
+            <li><b>Buscar leads:</b> use a busca grátis (OpenStreetMap) por nicho + cidade, ou importe uma lista (ex.: export do ProspectAI).</li>
+            <li><b>Radar:</b> os leads aparecem pontuados de 0 a 100 (🔥 Quente / Morno / Frio). Quem <b>não tem site</b> e é um negócio ativo pontua mais alto — é o melhor cliente pra você.</li>
+            <li><b>Filtre</b> por "sem site", nota, avaliações, etc., e foque nos quentes.</li>
+            <li><b>Não achou um negócio que você conhece?</b> Ele pode não estar no mapa livre. No Radar, use <b>➕ Adicionar lead</b> e cadastre na mão (nome, WhatsApp, Instagram, endereço) — vira card normal, com score e botão 🌐 Gerar site se não tiver site.</li>
+            <li><b>Gerar demo:</b> em cada lead, crie um site de demonstração pronto. Baixe o HTML e publique no seu GitHub pra ter o link.</li>
+            <li><b>🌐 Gerar site (só em quem NÃO tem site):</b> abre um prompt completo, já preenchido com os dados do cliente, pra colar no Claude Duet. Ele pesquisa o cliente em toda a internet e cria o site profissional de verdade, no padrão dos sites da Clicou Web. É diferente da demo rápida.</li>
+            <li><b>Mandar no WhatsApp:</b> a mensagem já vem pronta (com "Olá, bom dia/boa tarde/boa noite") pra você revisar e enviar.</li>
+            <li><b>Enriquecer:</b> no card de quem tem site, o botão ✨ Enriquecer lê o site dele e completa Facebook, YouTube, TikTok, e-mail, se tem WhatsApp/iFood/Pix no site — e marca ⚠️ quando o site não responde à leitura (confira no navegador antes de usar isso com o cliente). "✨ Enriquecer todos" no Radar faz isso na lista inteira.</li>
+            <li><b>Funil:</b> acompanhe cada lead de "Mapa" até "Pronto".</li>
+          </ol>
+          <p class="muted" style="margin-top:14px">Seus leads e o histórico das suas pesquisas ficam salvos neste navegador (em "Buscar leads" → Histórico de pesquisas). A busca grátis do OpenStreetMap não tem a nota do Google (pra isso, importe uma lista que já tenha nota).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="modal" class="modal hide"><div class="box" id="modal-box"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ---------- estado ---------- */
+const LS='clicou_prospect_leads_v1';
+const LSH='clicou_prospect_history_v1';
+let leads=[];
+let history=[];
+let filterTier='all';
+let map,markers;
+try{leads=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){leads=[]}
+try{history=JSON.parse(localStorage.getItem(LSH)||'[]')}catch(e){history=[]}
+function save(){localStorage.setItem(LS,JSON.stringify(leads));renderKPIs()}
+function saveHistory(){try{localStorage.setItem(LSH,JSON.stringify(history.slice(0,100)))}catch(e){}}
+function addHistory(h){history.unshift(Object.assign({when:Date.now()},h));history=history.slice(0,100);saveHistory();renderHistory()}
+function renderHistory(){
+  const box=document.getElementById('hist-list');if(!box)return;
+  if(!history.length){box.innerHTML='<p class="muted">Nenhuma pesquisa ainda. Faça a primeira varredura acima que ela fica registrada aqui.</p>';return}
+  box.innerHTML=history.map((h,i)=>{
+    const d=new Date(h.when);const dt=d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const termo=h.tipo==='import'?'📥 Importação de lista':h.tipo==='manual'?'✍️ Cadastro manual: '+esc(h.name||''):esc(h.niche||'')+(h.bairro?' — '+esc(h.bairro):'')+' · '+esc(h.city||'')+(h.uf?'/'+esc(h.uf):'');
+    const res=(h.tipo==='import'||h.tipo==='manual')?esc(h.added||0)+' lead(s) adicionado(s)':esc(h.found||0)+' encontrado(s) · '+esc(h.added||0)+' novo(s)';
+    return '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line,#e5e5e5);padding:8px 0">'
+      +'<div><b>'+termo+'</b><br><span class="muted">'+dt+' · '+res+'</span></div>'
+      +'<div class="row">'
+      +((h.tipo==='import'||h.tipo==='manual')?'':'<button class="btn btn-gh btn-sm" data-hist-rerun="'+i+'">🔁 Buscar de novo</button>')
+      +'<button class="btn btn-gh btn-sm" data-hist-view="'+i+'">📡 Ver leads</button>'
+      +'<button class="btn btn-gh btn-sm" data-hist-del="'+i+'">✖</button>'
+      +'</div></div>'}).join('');
+  box.querySelectorAll('[data-hist-del]').forEach(b=>b.onclick=()=>{history.splice(parseInt(b.dataset.histDel),1);saveHistory();renderHistory();toast('Pesquisa removida do histórico (os leads continuam)')});
+  box.querySelectorAll('[data-hist-view]').forEach(b=>b.onclick=()=>{const h=history[parseInt(b.dataset.histView)];clearRadarFilters();const _ft=document.getElementById('f-text');if(_ft&&h&&h.city)_ft.value=h.city;switchView('radar')});
+  box.querySelectorAll('[data-hist-rerun]').forEach(b=>b.onclick=()=>{const h=history[parseInt(b.dataset.histRerun)];if(!h)return;document.getElementById('o-niche').value=h.niche||'';document.getElementById('o-city').value=h.city||'';document.getElementById('o-uf').value=h.uf||'SP';document.getElementById('o-bairro').value=h.bairro||'';if(h.qtd)document.getElementById('o-qtd').value=h.qtd;window.scrollTo({top:0,behavior:'smooth'});scan()});
+}
+function clearRadarFilters(){
+  const ft=document.getElementById('f-text');if(ft)ft.value='';
+  const fs=document.getElementById('f-site');if(fs)fs.value='';
+  const fw=document.getElementById('f-wa');if(fw)fw.value='';
+  const fr=document.getElementById('f-rating');if(fr)fr.value='0';
+  const fv=document.getElementById('f-rev');if(fv)fv.value='0';
+  const fh=document.getElementById('f-hours');if(fh)fh.value='';
+  filterTier='all';document.querySelectorAll('.chip[data-tier]').forEach(x=>x.classList.toggle('on',x.dataset.tier==='all'));
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- utils ---------- */
+function onlyDigits(s){return (s||'').replace(/\D/g,'')}
+function waNumber(phone){let d=onlyDigits(phone);if(!d)return '';if(d.length<=11&&!d.startsWith('55'))d='55'+d;return d}
+function hasSite(l){return !!(l.site&&l.site.trim())}
+function hasPhone(l){return !!onlyDigits(l.phone)}
+function num(v){const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n}
+function instaUrl(v){if(!v)return '';v=String(v).trim();if(/^https?:/i.test(v))return v;if(/instagram\.com|facebook\.com|fb\.com/i.test(v))return 'https://'+v.replace(/^\/+/,'');return 'https://instagram.com/'+v.replace(/^@/,'');}
+function findInstaUrl(l){return 'https://www.google.com/search?q='+encodeURIComponent((l.name||'')+' '+(l.address?l.address.split(',').slice(-1)[0].trim():'')+' instagram');}
+function leadMapUrl(l){if(l.lat&&l.lon)return 'https://www.google.com/maps/search/?api=1&query='+l.lat+','+l.lon;return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((l.name||'')+' '+(l.address||''));}
+var lastQuery='';
+
+/* ---------- pontuação ---------- */
+function scoreLead(l){
+  let s=0;const why=[];
+  const noSite=!hasSite(l),phone=hasPhone(l),insta=!!(l.instagram&&l.instagram.trim()),email=!!(l.email&&l.email.trim());
+  const reach=phone||insta||email;
+  if(noSite){s+=50;why.push({k:'win',t:'Não tem site · +50'})}else{why.push({k:'ctx',t:'Já tem site · +0'})}
+  if(phone){s+=18;why.push({k:'win',t:'Tem WhatsApp/telefone · +18'})}
+  if(insta){s+=8;why.push({k:'win',t:'Tem Instagram · +8'})}
+  if(noSite&&insta){s+=6;why.push({k:'win',t:'Ativo nas redes, sem site · +6'})}
+  if(!reach){s-=18;why.push({k:'ctx',t:'Sem forma de contato · −18'})}
+  const rev=l.reviews!=null?parseInt(l.reviews):null;
+  if(rev!=null){if(rev>=100){s+=12;why.push({k:'ctx',t:'100+ avaliações · +12'})}else if(rev>=50){s+=8;why.push({k:'ctx',t:'50+ avaliações · +8'})}else if(rev>=10){s+=5;why.push({k:'ctx',t:'10+ avaliações · +5'})}else{s+=2}}
+  const rt=l.rating!=null?num(l.rating):null;
+  if(rt!=null){if(rt>=4.5){s+=6;why.push({k:'ctx',t:'Nota '+rt+' · +6'})}else if(rt>=4){s+=4;why.push({k:'ctx',t:'Nota '+rt+' · +4'})}else{s+=2}}else{s+=3}
+  if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push({k:'win',t:'Site sem WhatsApp · +5'})}
+  s=Math.min(100,Math.max(0,Math.round(s)));
+  return {score:s,why}
+}
+function leadHeadline(l){
+  const t=tierOf(l.score),noSite=!hasSite(l),reach=hasPhone(l)||!!(l.instagram&&l.instagram.trim())||!!(l.email&&l.email.trim());
+  if(t==='hot')return noSite?(reach?'🔥 Oportunidade quente — sem site e dá pra abordar já':'🔥 Sem site — ache o contato e aborde'):'🔥 Negócio forte — já tem site; ofereça melhoria + atendente de IA';
+  if(t==='warm')return noSite?'⚡ Boa chance — sem site, vale abordar':'⚡ Já tem site — foque em melhoria/IA';
+  return reach?'• Menos prioritário por enquanto':'• Sem contato fácil — deixe pro fim';
+}
+function tierOf(s){return s>=70?'hot':s>=40?'warm':'cold'}
+function tierLabel(t){return t==='hot'?'Quente':t==='warm'?'Morno':'Frio'}
+
+/* ---------- adicionar leads ---------- */
+function addLeads(arr){
+  let added=0;
+  arr.forEach(x=>{
+    if(!x.name||!x.name.trim())return;
+    const dup=leads.find(l=>l.name.toLowerCase()===x.name.toLowerCase()&&(onlyDigits(l.phone)===onlyDigits(x.phone)||(l.lat&&x.lat&&Math.abs(l.lat-x.lat)<0.0005)));
+    if(dup){ /* já existe: completa os dados que faltavam (histórico nunca perde, só ganha) */
+      ['phone','site','instagram','email','facebook','hours','cuisine','postcode','rating','reviews'].forEach(k=>{if((dup[k]==null||dup[k]==='')&&x[k]!=null&&x[k]!=='')dup[k]=x[k]});
+      if(!dup.delivery&&x.delivery)dup.delivery=true;
+      if(x.address&&(!dup.address||x.address.length>dup.address.length))dup.address=x.address;
+      const sc2=scoreLead(dup);dup.score=sc2.score;dup.why=sc2.why;
+      return;
+    }
+    const sc=scoreLead(x);
+    leads.push({id:uid(),stage:'mapa',...x,score:sc.score,why:sc.why});added++;
+  });
+  leads.sort((a,b)=>b.score-a.score);save();return added;
+}
+
+/* ---------- BUSCA (Overpass por categoria + Nominatim por nome) ---------- */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function nicheTags(n){n=n.toLowerCase();const t=[];const add=(...a)=>a.forEach(x=>t.push(x));
+  if(/pet|veterin|animal|ra[çc][aã]o/.test(n))add('shop=pet','amenity=veterinary');
+  if(/pizza|restaur|comida|trattoria|cantina|churrasc/.test(n))add('amenity=restaurant');
+  if(/lanch|burg|hamb|fast|hot ?dog|p[aã]o ?de ?queijo|salgad/.test(n))add('amenity=fast_food');
+  if(/padaria|panific|bakery/.test(n))add('shop=bakery');
+  if(/farm[aá]c|drogaria/.test(n))add('amenity=pharmacy');
+  if(/sal[aã]o|cabele|beleza|est[eé]tic|manicure|unha|spa/.test(n))add('shop=hairdresser','shop=beauty');
+  if(/barbe/.test(n))add('shop=hairdresser');
+  if(/academia|fitness|cross|muscula|pilates/.test(n))add('leisure=fitness_centre');
+  if(/dent|odonto/.test(n))add('amenity=dentist');
+  if(/cl[ií]nic|sa[uú]de|m[eé]dic|fisio|laborat/.test(n))add('amenity=clinic','amenity=doctors');
+  if(/mercad|supermerc|hortifruti|emp[oó]rio|mercearia/.test(n))add('shop=supermarket','shop=convenience','shop=greengrocer');
+  if(/\bbar\b|pub|cervej|boteco|adega/.test(n))add('amenity=bar');
+  if(/caf[eé]|cafeteria/.test(n))add('amenity=cafe');
+  if(/a[çc]a[ií]|sorvete|gelato|doceria/.test(n))add('amenity=ice_cream','shop=confectionery');
+  if(/oficina|mec[aâ]nic|auto ?center|funilaria|borracharia/.test(n))add('shop=car_repair');
+  if(/[oó]tica/.test(n))add('shop=optician');
+  if(/roupa|moda|boutique|vestu[aá]rio|calçad/.test(n))add('shop=clothes','shop=shoes');
+  if(/m[oó]vel|m[oó]veis|decora/.test(n))add('shop=furniture');
+  if(/constru|material b/.test(n))add('shop=doityourself','shop=hardware');
+  return t;}
+function fetchT(url,opts,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||25000);return fetch(url,Object.assign({},opts||{},{signal:c.signal})).finally(()=>clearTimeout(id));}
+const OVERPASS_EPS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function overpassScan(bbox,niche,qtd){
+  const re=escRe(niche);const tags=nicheTags(niche);
+  let parts=tags.map(tg=>{const[k,v]=tg.split('=');return `nwr["${k}"="${v}"](${bbox});`}).join('');
+  parts+=`nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});`;
+  const oq=`[out:json][timeout:25];(${parts});out tags center ${Math.min(qtd*3,150)};`;
+  let reached=false;
+  for(const ep of OVERPASS_EPS){
+    try{const r=await fetchT(ep,{method:'POST',body:'data='+encodeURIComponent(oq)},28000);
+      const txt=await r.text();
+      if(r.ok&&/^\s*\{/.test(txt)){reached=true;const els=(JSON.parse(txt).elements||[]).filter(e=>e.tags&&e.tags.name);if(els.length)return els;}}catch(e){}
+  }
+  return reached?[]:null;
+}
+async function nominatimScan(niche,bairro,city,uf,qtd){
+  const term=[niche,bairro,city,uf].filter(Boolean).join(' ');
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&namedetails=1&countrycodes=br&limit='+Math.min(qtd*2,50)+'&q='+encodeURIComponent(term);
+  const j=await fetchT(url,{},12000).then(r=>r.json());
+  const BIZ=['amenity','shop','office','craft','tourism','leisure','healthcare'];const out=[];const seen=new Set();
+  for(const x of j){if(!BIZ.includes(x.class))continue;const name=(x.namedetails&&x.namedetails.name)||x.name||'';if(!name)continue;const k=name.toLowerCase();if(seen.has(k))continue;seen.add(k);
+    const t=x.extratags||{};const a=x.address||{};
+    out.push({name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||t.instagram||'',email:t['contact:email']||t.email||'',facebook:t['contact:facebook']||t.facebook||'',hours:t.opening_hours||'',cuisine:t.cuisine||'',delivery:t.delivery==='yes',postcode:a.postcode||'',category:x.type||niche,address:[a.road?a.road+(a.house_number?', '+a.house_number:''):'',a.suburb||a.neighbourhood,a.city||a.town||a.municipality||city,a.postcode?'CEP '+a.postcode:''].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:parseFloat(x.lat),lon:parseFloat(x.lon)});
+    if(out.length>=qtd)break;}
+  return out;
+}
+async function scan(){
+  const niche=document.getElementById('o-niche').value.trim();
+  const city=document.getElementById('o-city').value.trim();
+  const uf=document.getElementById('o-uf').value.trim();
+  const bairro=document.getElementById('o-bairro').value.trim();
+  const qtd=parseInt(document.getElementById('o-qtd').value)||20;
+  const st=document.getElementById('scan-status');const btn=document.getElementById('btn-scan');
+  if(!niche||!city){toast('Preencha nicho e cidade');return}
+  btn.disabled=true;st.textContent='Localizando a cidade...';
+  try{
+    const gq=encodeURIComponent((bairro?bairro+', ':'')+city+', '+uf+', Brasil');
+    const geo=await fetchT('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q='+gq,{},12000).then(r=>r.json());
+    if(!geo||!geo.length){st.textContent='Cidade não encontrada. Confira o nome (ex: Arujá).';return}
+    const bb=geo[0].boundingbox.map(parseFloat);const bbox=bb[0]+','+bb[2]+','+bb[1]+','+bb[3];
+    st.textContent='Varrendo os negócios... (pode levar uns 10-20s)';
+    let out=[];
+    const raw=await overpassScan(bbox,niche,qtd);
+    const serversDown=(raw===null);
+    if(raw&&raw.length){
+      const reI=new RegExp(escRe(niche),'i');raw.sort((a,b)=>(reI.test(b.tags.name)?1:0)-(reI.test(a.tags.name)?1:0));
+      const seen=new Set();
+      for(const e of raw){const t=e.tags;const k=t.name.toLowerCase();if(seen.has(k))continue;seen.add(k);
+        out.push({name:t.name,phone:t['contact:phone']||t.phone||t['contact:mobile']||'',site:t.website||t['contact:website']||'',instagram:t['contact:instagram']||t.instagram||'',email:t['contact:email']||t.email||'',facebook:t['contact:facebook']||t.facebook||'',hours:t.opening_hours||'',cuisine:t.cuisine||'',delivery:t.delivery==='yes',postcode:t['addr:postcode']||'',category:t.shop||t.amenity||t.craft||t.leisure||niche,address:[t['addr:street']?t['addr:street']+(t['addr:housenumber']?', '+t['addr:housenumber']:''):'',t['addr:suburb'],city,t['addr:postcode']?'CEP '+t['addr:postcode']:''].filter(Boolean).join(', ')||city,rating:null,reviews:null,lat:e.lat||(e.center&&e.center.lat),lon:e.lon||(e.center&&e.center.lon)});
+        if(out.length>=qtd)break;}
+    }
+    if(!out.length){st.textContent='Buscando por nome...';try{out=await nominatimScan(niche,bairro,city,uf,qtd);}catch(e){}}
+    if(!out.length){addHistory({niche,bairro,city,uf,qtd,found:0,added:0});st.textContent=serversDown?'Os servidores de busca grátis (OpenStreetMap) estão instáveis agora. Tente de novo em instantes ou use "Importar lista" (dados do Google).':'Nenhum negócio achado para "'+niche+'" em '+city+' no mapa livre. Tente outro termo (ex: "restaurante", "farmácia") ou use "Importar lista".';return}
+    const added=addLeads(out);
+    addHistory({niche,bairro,city,uf,qtd,found:out.length,added});
+    lastQuery=[niche,bairro,city,uf].filter(Boolean).join(' ');
+    st.innerHTML=(added>0?'Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.':'Os '+out.length+' encontrados já estavam na sua base (0 novos).')+' <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
+    toast(added>0?added+' leads novos adicionados':'Nenhum novo — já estavam salvos');
+    clearRadarFilters();const _ft=document.getElementById('f-text');if(_ft)_ft.value=city;switchView('radar');
+  }catch(err){st.textContent='Não consegui localizar a cidade agora (servidor de mapas instável). Aguarde alguns segundos e tente de novo.';}
+  finally{btn.disabled=false;}
+}
+
+/* ---------- IMPORTAR CSV ---------- */
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/);if(lines.length<2)return [];
+  const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
+  const head=splitLine(lines[0],delim).map(h=>h.trim().toLowerCase());
+  const map={nome:'name',name:'name',empresa:'name',telefone:'phone',tel:'phone',whatsapp:'phone',celular:'phone',fone:'phone',site:'site',website:'site',url:'site',nota:'rating',rating:'rating',avaliacoes:'reviews',avaliações:'reviews',reviews:'reviews','n_avaliacoes':'reviews',endereco:'address','endereço':'address',address:'address',categoria:'category',category:'category',tipo:'category',instagram:'instagram',insta:'instagram',email:'email','e-mail':'email',facebook:'facebook',horario:'hours','horário':'hours',hours:'hours',cep:'postcode',especialidade:'cuisine',cozinha:'cuisine',cuisine:'cuisine'};
+  const rows=[];
+  for(let i=1;i<lines.length;i++){
+    if(!lines[i].trim())continue;const cells=splitLine(lines[i],delim);const o={};
+    head.forEach((h,j)=>{const f=map[h];if(f)o[f]=(cells[j]||'').trim()});
+    if(o.name)rows.push(o);
+  }
+  return rows;
+}
+function splitLine(line,d){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){q=!q}else if(c===d&&!q){out.push(cur);cur=''}else cur+=c}out.push(cur);return out.map(s=>s.replace(/^"|"$/g,''))}
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  document.getElementById('k-total').textContent=leads.length;
+  document.getElementById('k-hot').textContent=leads.filter(l=>tierOf(l.score)==='hot').length;
+  document.getElementById('k-nosite').textContent=leads.filter(l=>!hasSite(l)).length;
+}
+function applyFilters(){
+  const fs=document.getElementById('f-site').value,fw=document.getElementById('f-wa').value,
+    fr=parseFloat(document.getElementById('f-rating').value),fv=parseInt(document.getElementById('f-rev').value);
+  let ft=document.getElementById('f-text').value.toLowerCase();
+  if(ft.indexOf('@')>-1)ft=''; /* e-mail de preenchimento automático do navegador não é busca de lead */
+  return leads.filter(l=>{
+    if(fs==='no'&&hasSite(l))return false;if(fs==='yes'&&!hasSite(l))return false;
+    if(fw==='yes'&&!hasPhone(l))return false;if(fw==='no'&&hasPhone(l))return false;
+    if(fr>0&&!(num(l.rating)>=fr))return false;
+    if(fv>0&&!(parseInt(l.reviews)>=fv))return false;
+    const fh=document.getElementById('f-hours').value;
+    if(fh==='no'&&l.hours)return false;if(fh==='yes'&&!l.hours)return false;
+    if(filterTier!=='all'&&tierOf(l.score)!==filterTier)return false;
+    if(ft&&!((l.name||'').toLowerCase().includes(ft)||(l.address||'').toLowerCase().includes(ft)))return false;
+    return true;
+  });
+}
+function renderRadar(){
+  const list=document.getElementById('leadlist');const data=applyFilters();
+  if(!leads.length){list.innerHTML='<div class="empty"><div class="big">📡</div>Nenhum lead ainda.<br>Vá em <b>Buscar leads</b> pra começar.</div>';}
+  else if(!data.length){list.innerHTML='<div class="empty"><div class="big">🔎</div>Nenhum lead com esses filtros.</div>';}
+  else{list.innerHTML=data.map(cardHTML).join('')}
+  drawMap(data);
+}
+function cardHTML(l){
+  const t=tierOf(l.score);
+  return `<div class="lead" data-id="${l.id}">
+    <div class="top"><div><h3>${esc(l.name)}</h3><div class="cat">${esc(l.category||'—')}${l.address?' · '+esc(l.address):''}</div></div>
+      <div class="score s-${t}"><b>${l.score}</b><span>${tierLabel(t)}</span></div></div>
+    <div class="badges">
+      ${hasSite(l)?'<span class="badge yes">Tem site</span>':'<span class="badge no">Sem site</span>'}
+      ${hasPhone(l)?'<span class="badge yes">WhatsApp/Tel</span>':'<span class="badge no">Sem telefone</span>'}
+      ${l.rating?'<span class="badge">⭐ '+l.rating+(l.reviews?' ('+l.reviews+')':'')+'</span>':''}
+      ${l.instagram?'<span class="badge">Instagram</span>':''}
+      ${l.facebook?'<span class="badge">Facebook</span>':''}
+      ${l.delivery?'<span class="badge">🛵 Delivery</span>':''}
+      ${l.enriched&&l.enriched.siteOk===false?'<span class="badge">🔍 Não consegui ler o site daqui</span>':''}
+      ${l.enriched&&l.enriched.wa?'<span class="badge yes">WhatsApp no site</span>':''}
+      ${l.enriched&&l.enriched.ifood?'<span class="badge">iFood</span>':''}
+      ${l.enriched&&l.enriched.pix?'<span class="badge">Pix no site</span>':''}</div>
+    <div class="meta">
+      ${hasPhone(l)?'<span>📞 '+esc(l.phone)+'</span>':''}
+      ${hasSite(l)?'<span>🌐 <a href="'+site(l.site)+'" target="_blank">'+esc(l.site)+'</a></span>':''}
+      ${(l.social||l.instagram)?'<span>📸 <a href="'+instaUrl(l.social||l.instagram)+'" target="_blank">'+esc((l.social||l.instagram)).replace(/^https?:\/\/(www\.)?/,'')+'</a></span>':''}
+      ${l.facebook?'<span>👍 <a href="'+esc(l.facebook)+'" target="_blank">Facebook</a></span>':''}
+      ${l.youtube?'<span>▶️ <a href="'+esc(l.youtube)+'" target="_blank">YouTube</a></span>':''}
+      ${l.tiktok?'<span>🎵 <a href="'+esc(l.tiktok)+'" target="_blank">TikTok</a></span>':''}
+      ${l.email?'<span>✉️ '+esc(l.email)+'</span>':''}
+      ${l.hours?'<span>🕘 '+esc(l.hours)+'</span>':''}
+      ${l.cuisine?'<span>🍽️ '+esc(l.cuisine)+'</span>':''}
+    </div>
+    <div class="why"><div class="why-head">${leadHeadline(l)}</div><div class="wps">${(l.why||[]).map(w=>`<span class="wp ${w.k}">${esc(w.t)}</span>`).join('')}</div></div>
+    <div class="acts">
+      ${hasSite(l)?'':`<button class="btn btn-o btn-sm" onclick="genSitePrompt('${l.id}')" title="Prompt pronto pro Claude Duet criar o site profissional deste cliente">🌐 Gerar site</button>`}
+      <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
+      ${hasSite(l)?`<button class="btn btn-gh btn-sm" onclick="enrichLead('${l.id}',this)">${l.enriched?'🔄 Re-enriquecer':'✨ Enriquecer'}</button>`:''}
+      <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
+      <a class="btn btn-gh btn-sm" href="${leadMapUrl(l)}" target="_blank" title="Ver no Google Maps">📍 Ver</a>
+      ${(l.social||l.instagram)?'':'<a class="btn btn-gh btn-sm" href="'+findInstaUrl(l)+'" target="_blank" title="Procurar o Instagram no Google">🔎 Achar Insta</a>'}
+      <select class="stage-sel" onchange="setStage('${l.id}',this.value)">
+        ${['mapa','avaliacoes','site','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
+      </select>
+      <button class="btn btn-gh btn-sm" onclick="delLead('${l.id}')">🗑</button>
+    </div></div>`;
+}
+function esc(s){return (s==null?'':String(s)).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
+function site(u){return /^https?:/.test(u)?u:'https://'+u}
+function stageName(s){return {mapa:'Mapa',avaliacoes:'Avaliações',site:'Site/Social',pronto:'Pronto'}[s]}
+
+function drawMap(data){
+  const pts=data.filter(l=>l.lat&&l.lon);
+  if(!map){map=L.map('map',{scrollWheelZoom:false}).setView([-23.4,-46.3],11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);}
+  if(markers)markers.remove();markers=L.layerGroup().addTo(map);
+  if(!pts.length)return;
+  const g=[];pts.forEach(l=>{const t=tierOf(l.score);const c=t==='hot'?'#ef4444':t==='warm'?'#f59e0b':'#64748b';
+    L.circleMarker([l.lat,l.lon],{radius:9,color:'#fff',weight:2,fillColor:c,fillOpacity:.9}).bindPopup('<b>'+esc(l.name)+'</b><br>Score '+l.score+' · '+tierLabel(t)).addTo(markers);g.push([l.lat,l.lon])});
+  try{map.fitBounds(g,{padding:[30,30],maxZoom:15})}catch(e){}
+  setTimeout(()=>map.invalidateSize(),100);
+}
+
+/* ---------- FUNIL ---------- */
+function renderFunnel(){
+  const stages=['mapa','avaliacoes','site','pronto'];const f=document.getElementById('funnel');
+  f.innerHTML=stages.map(s=>{const items=leads.filter(l=>l.stage===s);
+    return `<div class="col" data-stage="${s}" ondragover="event.preventDefault()" ondrop="dropCard(event,'${s}')">
+      <h4>${stageName(s)} <span>${items.length}</span></h4>
+      ${items.map(l=>`<div class="fcard" draggable="true" ondragstart="dragCard(event,'${l.id}')"><b>${esc(l.name)}</b><span class="fsc" style="color:${tierOf(l.score)==='hot'?'#ef4444':tierOf(l.score)==='warm'?'#f59e0b':'#64748b'}">${l.score} · ${tierLabel(tierOf(l.score))}</span></div>`).join('')}
+    </div>`}).join('');
+}
+let dragId=null;
+function dragCard(e,id){dragId=id}
+function dropCard(e,s){if(dragId){setStage(dragId,s);dragId=null}}
+function setStage(id,s){const l=leads.find(x=>x.id===id);if(l){l.stage=s;save();renderFunnel()}}
+function delLead(id){leads=leads.filter(l=>l.id!==id);save();renderRadar();renderFunnel()}
+
+/* ---------- ADICIONAR LEAD MANUAL ---------- */
+function openAddLead(){
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>➕ Adicionar lead</h2>
+    <p class="muted">Pra cliente que a varredura não achou (ex.: não está no mapa livre). Preencha o que você sabe — só o nome é obrigatório. Deixe o site vazio se ele não tiver site: assim o card ganha o botão 🌐 Gerar site.</p>
+    <div class="grid g2" style="margin-top:10px">
+      <div><label>Nome do negócio *</label><input id="m-name" placeholder="ex: Barbearia Mister Duarte"></div>
+      <div><label>Telefone / WhatsApp</label><input id="m-phone" placeholder="ex: 67 99238-2665"></div>
+      <div><label>Categoria / ramo</label><input id="m-category" placeholder="ex: barbearia, pet shop, pizzaria"></div>
+      <div><label>Instagram (@ ou link)</label><input id="m-instagram" placeholder="ex: misterduarteaerorancho"></div>
+      <div style="grid-column:1/-1"><label>Endereço</label><input id="m-address" placeholder="Rua, número, bairro, cidade, UF"></div>
+      <div><label>Site (se tiver)</label><input id="m-site" placeholder="deixe vazio se não tiver site"></div>
+      <div><label>Facebook (link)</label><input id="m-facebook" placeholder=""></div>
+      <div><label>E-mail</label><input id="m-email" placeholder=""></div>
+      <div><label>Horário de funcionamento</label><input id="m-hours" placeholder="ex: seg a sex 9h-20h, sáb 9h-18h"></div>
+      <div><label>Nota no Google</label><input id="m-rating" placeholder="ex: 4.8"></div>
+      <div><label>Nº de avaliações</label><input id="m-reviews" placeholder="ex: 57"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn btn-o" onclick="saveAddLead()">💾 Salvar lead</button>
+    <button class="btn btn-gh" onclick="closeModal()">Cancelar</button></div>`);
+  setTimeout(()=>{const i=document.getElementById('m-name');if(i)i.focus()},50);
+}
+function saveAddLead(){
+  const g=id=>document.getElementById(id).value.trim();
+  const name=g('m-name');
+  if(!name){toast('Preencha o nome do negócio');return}
+  const rating=g('m-rating')?num(g('m-rating')):null;
+  const reviews=g('m-reviews')?parseInt(g('m-reviews')):null;
+  const lead={name,phone:g('m-phone'),category:g('m-category'),instagram:g('m-instagram'),address:g('m-address'),site:g('m-site'),facebook:g('m-facebook'),email:g('m-email'),hours:g('m-hours'),rating,reviews,lat:null,lon:null,manual:true};
+  const added=addLeads([lead]);
+  addHistory({tipo:'manual',name,added});
+  closeModal();
+  if(added){clearRadarFilters();switchView('radar');toast('Lead adicionado ✅')}
+  else toast('Esse lead já estava na lista — completei os dados que faltavam');
+}
+
+/* ---------- ENRIQUECER (lê o site do lead, grátis) ---------- */
+async function fetchSiteText(u){
+  try{const r=await fetchT(u,{},8000);if(r.ok)return await r.text()}catch(e){}
+  try{const r=await fetchT('https://api.allorigins.win/raw?url='+encodeURIComponent(u),{},30000);if(r.ok)return await r.text()}catch(e){}
+  try{const r=await fetchT('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),{},20000);if(r.ok)return await r.text()}catch(e){}
+  return null;
+}
+async function enrichLead(id,btn,quiet){
+  const l=leads.find(x=>x.id===id);if(!l||!hasSite(l))return false;
+  if(btn){btn.disabled=true;btn.textContent='⏳ Lendo o site...'}
+  const html=await fetchSiteText(site(l.site));
+  const en={when:Date.now(),siteOk:!!html,wa:false,ifood:false,pix:false};
+  if(html){
+    const low=html.toLowerCase();
+    en.wa=/wa\.me\/|api\.whatsapp\.com/.test(low);
+    en.ifood=/ifood\.com\.br/.test(low);
+    en.pix=/\bpix\b/.test(low);
+    const grab=re=>{const m=html.match(re);return m?m[0].replace(/["'<>].*$/,''):''};
+    if(!l.facebook)l.facebook=grab(/https?:\/\/(www\.)?facebook\.com\/[^\s"'<>]+/i);
+    if(!l.youtube)l.youtube=grab(/https?:\/\/(www\.)?youtube\.com\/[^\s"'<>]+/i);
+    if(!l.tiktok)l.tiktok=grab(/https?:\/\/(www\.)?tiktok\.com\/[^\s"'<>]+/i);
+    if(!l.instagram){const ig=grab(/https?:\/\/(www\.)?instagram\.com\/[^\s"'<>]+/i);if(ig)l.instagram=ig}
+    if(!l.email){const em=html.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);if(em)l.email=em[0]}
+  }
+  l.enriched=en;const sc=scoreLead(l);l.score=sc.score;l.why=sc.why;save();
+  if(!quiet){renderRadar();toast(en.siteOk?'Lead enriquecido ✅':'Site não respondeu por nenhum caminho — confira no navegador antes de falar com o cliente ⚠️')}
+  return en.siteOk;
+}
+async function enrichAll(btn){
+  const targets=leads.filter(l=>hasSite(l));
+  if(!targets.length){toast('Nenhum lead com site pra enriquecer');return}
+  btn.disabled=true;let ok=0,done=0;
+  for(const l of targets){done++;btn.textContent='⏳ Enriquecendo '+done+'/'+targets.length+'...';if(await enrichLead(l.id,null,true))ok++}
+  btn.disabled=false;btn.textContent='✨ Enriquecer todos';renderRadar();
+  toast('Pronto: '+ok+' site(s) lidos, '+(targets.length-ok)+' não responderam à leitura');
+}
+
+/* ---------- GERAR SITE (prompt pro Claude Duet) ---------- */
+function genSitePrompt(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  const wa=waNumber(l.phone);
+  const dados=[
+    'Nome do negócio: '+l.name,
+    'Ramo/categoria: '+(l.category||'pesquisar'),
+    l.address?('Endereço: '+l.address):'Endereço: pesquisar',
+    l.phone?('Telefone/WhatsApp: '+l.phone+(wa?' (link direto: https://wa.me/'+wa+')':'')):'Telefone/WhatsApp: pesquisar',
+    (l.social||l.instagram)?('Instagram: '+instaUrl(l.social||l.instagram)):'Instagram: pesquisar',
+    l.facebook?('Facebook: '+l.facebook):'Facebook: pesquisar',
+    l.email?('E-mail: '+l.email):'',
+    l.hours?('Horário de funcionamento: '+l.hours):'Horário de funcionamento: pesquisar',
+    l.cuisine?('Especialidade: '+l.cuisine):'',
+    l.delivery?'Faz delivery (confirmar canais: iFood, WhatsApp etc.)':'',
+    (l.rating?('Nota no Google: '+l.rating+(l.reviews?' ('+l.reviews+' avaliações)':'')):'')
+  ].filter(Boolean).join('\n');
+  const prompt=`Você é o Claude Duet, criador de sites profissionais da Clicou Web. Crie um site COMPLETO, profissional e pronto para publicar para o cliente abaixo. Não é uma demo simples: é o site de verdade, no mesmo padrão de qualidade dos sites que você já criou para a Clicou Web (ex.: DUVYX, Sorrix, Pet Shop Lessy) — bonito, rápido, impecável no celular e feito para transformar visitante em cliente no WhatsApp.
+
+DADOS JÁ CONHECIDOS DO CLIENTE (coletados pelo Clicou Prospect):
+${dados}
+
+PASSO 1 — PESQUISE O CLIENTE EM TODA A INTERNET ANTES DE ESCREVER QUALQUER LINHA:
+- Busque o negócio no Google e no Google Maps: serviços oferecidos, fotos, nota, avaliações reais de clientes, horário, descrição.
+- Abra o Instagram e o Facebook do negócio: identidade visual (cores, logo, estilo das fotos), serviços mais divulgados, promoções, tom da comunicação.
+- Procure o negócio em sites de delivery, guias da cidade e redes sociais (YouTube, TikTok) se existirem.
+- Use SOMENTE informações reais que você encontrar. É proibido inventar preços, depoimentos, serviços ou dados. O que não for encontrado de jeito nenhum, deixe marcado como [A CONFIRMAR] num ponto visível só no final do código, nunca inventado no texto do site.
+
+PASSO 2 — CRIE O SITE NESTE PADRÃO:
+- Página única (HTML completo, pronto para publicar), 100% responsiva e mobile-first, carregamento rápido, em português brasileiro.
+- Estrutura: (1) topo com nome/logo e botão de WhatsApp; (2) capa (hero) com o nome, a frase mais forte do negócio e botão "Chamar no WhatsApp"; (3) Sobre o negócio; (4) Serviços/produtos encontrados na pesquisa, cada um com descrição curta; (5) Galeria com fotos reais do negócio (das redes sociais/ficha do Google, quando acessíveis); (6) Avaliações reais de clientes (só as encontradas, com nome); (7) Horário de funcionamento; (8) Endereço com botão de rota no Google Maps; (9) Contato com WhatsApp, Instagram e demais redes encontradas; (10) botão flutuante de WhatsApp visível o tempo todo.
+- Visual: cores e estilo seguindo a identidade do cliente (logo/Instagram dele); se não houver identidade definida, use uma paleta profissional do ramo dele. Tipografia limpa e moderna, espaçamento generoso, nada de aparência amadora ou de "site feito por IA".
+- SEO básico: título e descrição da página com o nome do negócio + o serviço + a cidade, e textos pensando em quem busca esse serviço na cidade dele.
+- Todos os botões de WhatsApp apontando para o número confirmado na pesquisa (preferindo o link direto informado acima, se houver).
+- Rodapé discreto: "Site criado por Clicou Web".
+
+ENTREGA: devolva o código completo do site, pronto para publicar, e no final uma listinha curta do que ficou [A CONFIRMAR], se houver. Não faça perguntas antes de entregar: pesquise, decida com bom gosto e entregue o site pronto.`;
+  /* O botão É o comando: copia o prompt e já abre o Claude com ele preenchido, pronto pra enviar.
+     O Claude Duet recebe, pesquisa o cliente em toda a internet e monta o site sozinho. */
+  try{navigator.clipboard.writeText(prompt)}catch(e){}
+  const claudeUrl='https://claude.ai/new?q='+encodeURIComponent(prompt);
+  window.open(claudeUrl,'_blank');
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>🌐 Gerar site — ${esc(l.name)}</h2>
+    <p class="muted"><b>Comando enviado!</b> Abri o Claude numa aba nova já com o prompt deste cliente preenchido e também copiei o prompt. É só <b>enviar no Claude</b> que o Claude Duet pesquisa o cliente em toda a internet e monta o site profissional sozinho. Se a aba não abriu, use os botões abaixo.</p>
+    <div class="wa-prev" id="site-prompt" style="background:#eef6ff;border-color:#bfdbfe;max-height:46vh;overflow:auto">${esc(prompt)}</div>
+    <div class="row"><button class="btn btn-o" onclick="copyText(document.getElementById('site-prompt').innerText)">📋 Copiar prompt</button>
+    <a class="btn btn-gh" href="${claudeUrl}" target="_blank">Abrir o Claude com o comando →</a></div>`);
+}
+
+/* ---------- DEMO + WHATSAPP ---------- */
+function greet(){const h=parseInt(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour:'2-digit',hour12:false}));return h<12?'bom dia':h<18?'boa tarde':'boa noite'}
+function waMsg(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const link=l.demoUrl||'[cole aqui o link da demo]';
+  const msg=`Olá, ${greet()}! Aqui é o Renato, da Clicou Web (criação de sites). Vi a ${l.name}${l.address?' em '+l.address.split(',').slice(-1)[0].trim():''} e montei uma prévia de site gratuita pra vocês verem:\n\n${link}\n\nÉ um site pronto, bonito no celular, com WhatsApp e tudo. Fiz sem custo, só queria a opinião de vocês — o que acharam? 🙂\n\nRenato – Clicou Web`;
+  const num=waNumber(l.phone);
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>Mensagem de WhatsApp</h2><p class="muted">Para ${esc(l.name)} · ${esc(l.phone)}. Revise, cole o link da demo e envie.</p>
+    <div class="wa-prev" id="wa-text">${esc(msg)}</div>
+    <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText(document.getElementById('wa-text').innerText)">📋 Copiar</button>
+    ${num?`<a class="btn btn-wa" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank">💬 Abrir no WhatsApp</a>`:'<span class="muted">Sem número válido</span>'}</div>`);
+}
+function nicheColors(l){const cat=((l.category||'')+' '+l.name).toLowerCase();
+  if(/pet|animal|veterin|ra[çc][aã]o/.test(cat))return['#ff7a18','#1f4234'];
+  if(/restaur|pizza|lanch|burg|food|comida|a[çc]a[ií]|padaria|churrasc|\bbar\b|cafe|hamb|salgad/.test(cat))return['#e11d48','#1a1012'];
+  if(/sal[aã]o|cabele|beleza|barbe|hair|est[eé]tic|unha|manicure|spa/.test(cat))return['#9333ea','#1b1033'];
+  if(/dent|clinic|sa[uú]de|odonto|fisio|m[eé]dic|laborat/.test(cat))return['#0ea5e9','#0b2234'];
+  return['#ff7a18','#13233d'];}
+function applyColors(id){const l=leads.find(x=>x.id===id);if(!l)return null;const a=document.getElementById('dc1'),b=document.getElementById('dc2'),s=document.getElementById('dsocial');if(a)l.c1=a.value;if(b)l.c2=b.value;if(s)l.social=s.value.trim();save();return l;}
+function previewDemo(id){const l=applyColors(id);if(l)previewHTML(demoHTML(l));}
+function downloadDemo(id){const l=applyColors(id);if(l)downloadHTML(slug(l.name)+'.html',demoHTML(l));}
+function genDemo(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const dc=nicheColors(l);const c1=l.c1||dc[0];const c2=l.c2||dc[1];const soc=l.social||instaUrl(l.instagram)||'';
+  const already=l.demoUrl?`<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe">✅ Já publicado: <a href="${l.demoUrl}" target="_blank" style="font-weight:700">${l.demoUrl}</a></div>`:'';
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>Demo de site — ${esc(l.name)}</h2>
+    <p class="muted">Escolha as cores da marca do comércio (olhe o Instagram/fachada deles) e clique em publicar — o site sobe no seu GitHub e devolve o link pronto.</p>
+    <div style="display:flex;gap:20px;align-items:center;margin:14px 0;flex-wrap:wrap;background:var(--bg);padding:12px 14px;border-radius:12px">
+      <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700">Cor principal <input type="color" id="dc1" value="${c1}" style="width:48px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;cursor:pointer"></label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700">Cor escura <input type="color" id="dc2" value="${c2}" style="width:48px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;cursor:pointer"></label>
+      <span class="muted">clique em 👁 Prévia pra ver</span>
+    </div>
+    <label style="font-size:.85rem;font-weight:700">Instagram ou Facebook do cliente (opcional)</label>
+    <input id="dsocial" value="${esc(soc)}" placeholder="https://instagram.com/cliente">
+    <p class="muted" style="margin:6px 0 2px">Vira um botão de redes no site. 💡 Pra eu criar o site com as <b>cores, fotos e serviços reais</b> do Instagram deles, cole o link aqui no chat que eu analiso e monto sob medida.</p>
+    ${already}
+    <div class="row" style="margin:14px 0">
+      <button class="btn btn-o" id="btn-pub" onclick='publishDemo("${id}")'>🚀 Publicar e gerar link</button>
+      <button class="btn btn-n btn-sm" onclick='previewDemo("${id}")'>👁 Prévia</button>
+      <button class="btn btn-gh btn-sm" onclick='downloadDemo("${id}")'>⬇ Baixar</button>
+    </div>
+    <div id="pub-status" class="muted"></div>`);
+}
+async function ghPublish(path,html,token){
+  const api='https://api.github.com/repos/clicouweb/clicouweb.github.io/contents/'+path;
+  const H={Authorization:'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  let sha;try{const g=await fetch(api,{headers:H});if(g.ok)sha=(await g.json()).sha;}catch(e){}
+  const body={message:'Demo Clicou Web: '+path,content:btoa(unescape(encodeURIComponent(html)))};if(sha)body.sha=sha;
+  const r=await fetch(api,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  if(!r.ok){let m='HTTP '+r.status;try{m=(await r.json()).message||m}catch(e){}throw new Error(m);}
+  return true;
+}
+async function publishDemo(id){
+  const l=applyColors(id)||leads.find(x=>x.id===id);if(!l)return;
+  const token=localStorage.getItem('clicou_gh_token');
+  const stt=document.getElementById('pub-status');const btn=document.getElementById('btn-pub');
+  if(!token){stt.innerHTML='⚠️ Você ainda não cadastrou sua chave do GitHub. Vá em <b>⚙️ Configurar</b>, cole a chave e volte aqui.';return;}
+  btn.disabled=true;stt.textContent='Publicando no GitHub...';
+  try{
+    const s=slug(l.name);const path='demos/'+s+'/index.html';
+    await ghPublish(path,demoHTML(l),token);
+    const url='https://clicouweb.github.io/demos/'+s+'/';
+    l.demoUrl=url;save();
+    stt.innerHTML=`✅ <b>Publicado!</b> O link fica no ar em ~1 min:<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe"><a href="${url}" target="_blank" style="font-weight:700">${url}</a></div>
+      <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText('${url}')">📋 Copiar link</button>
+      <button class="btn btn-wa btn-sm" onclick="closeModal();waMsg('${id}')">💬 Mandar no WhatsApp (com o link)</button></div>`;
+    toast('Demo publicada!');
+  }catch(err){stt.innerHTML='❌ Não consegui publicar: '+esc(err.message)+'<br><span class="muted">Confira se a chave do GitHub está certa (⚙️ Configurar) e tem permissão de Contents (Read and write).</span>';}
+  finally{btn.disabled=false;}
+}
+function slug(s){return (s||'site').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
+function downloadHTML(fn,html){const b=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();toast('Baixado: '+fn)}
+function previewHTML(html){const w=window.open();w.document.write(html);w.document.close()}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>toast('Copiado!'))}
+
+/* template da demo (adapta por nicho) */
+function demoHTML(l){
+  const n=esc(l.name);const cat=((l.category||'')+' '+l.name).toLowerCase();
+  const wa=waNumber(l.phone);const walink=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent('Olá! Vim pelo site e quero saber mais / agendar.'):'#';
+  const cidade=l.address?esc(l.address.split(',').slice(-1)[0].trim()):'sua região';
+  const ini=esc((l.name||'?').trim().charAt(0).toUpperCase());
+  const socRaw=l.social||instaUrl(l.instagram)||'';const social=socRaw?esc(socRaw):'';
+  let socialHandle='Redes sociais',socialIco='🌐';if(socRaw){const mi=socRaw.match(/instagram\.com\/([^\/?#]+)/i);const mf=socRaw.match(/facebook\.com\/([^\/?#]+)/i);if(mi){socialHandle='@'+mi[1];socialIco='📸';}else if(mf){socialHandle=mf[1].replace(/\+/g,' ');socialIco='👍';}}
+  let T={c1:'#ff7a18',c2:'#13233d',emoji:'🏪',eyebrow:'Atendimento de qualidade perto de você',
+    h1:['Qualidade e cuidado','pra você'],
+    lead:'Atendimento próximo e de confiança, do jeito que você merece — pertinho de você.',
+    svc:[['⭐','Atendimento nota 10','Você bem atendido do começo ao fim.'],['✅','Qualidade de verdade','Produtos e serviços selecionados.'],['💬','Fácil pelo WhatsApp','Fale com a gente e resolva rapidinho.']],
+    why:[['Atendimento próximo','A gente trata você pelo nome.'],['Qualidade','Capricho em cada detalhe.'],['Praticidade','Resolva tudo pelo WhatsApp.']]};
+  if(/pet|animal|veterin|ra[çc][aã]o/.test(cat))T={c1:'#ff7a18',c2:'#1f4234',emoji:'🐾',eyebrow:'Banho, tosa e cuidado em '+cidade,
+    h1:['Cuidado de verdade pro','seu melhor amigo'],
+    lead:'Banho, tosa, ração e muito carinho — seu pet tratado como família, com atendimento pessoal.',
+    svc:[['🛁','Banho e tosa','Higiene e tosa com todo o carinho.'],['🦴','Ração e acessórios','As melhores marcas pro seu pet.'],['🏨','Hotel e creche','Seu pet bem cuidado quando você precisa.'],['🚐','Táxi pet','A gente busca e leva com segurança.'],['🎓','Adestramento','Educação com paciência e carinho.'],['❤️','Muito carinho','Atenção de quem ama animais.']],
+    why:[['Seu pet pelo nome','Conhecemos e respeitamos cada bichinho.'],['Tudo num lugar só','Banho, ração, hotel e muito mais.'],['Agende fácil','Marque pelo WhatsApp, sem fila.']]};
+  else if(/restaur|pizza|lanch|burg|food|comida|a[çc]a[ií]|padaria|churrasc|\bbar\b|cafe|hamb|salgad/.test(cat))T={c1:'#e11d48',c2:'#1a1012',emoji:'🍔',eyebrow:'Peça já pelo WhatsApp em '+cidade,
+    h1:['Sabor de verdade,','feito pra você'],
+    lead:'Comida fresquinha e caprichada, do jeito que você gosta — é só chamar no WhatsApp e pedir.',
+    svc:[['📱','Peça no WhatsApp','Rápido e sem complicação.'],['🛵','Entrega rápida','Quentinho na sua porta.'],['🍽️','Cardápio variado','Opções pra todos os gostos.'],['⭐','Ingredientes top','Qualidade em cada prato.'],['🎉','Promoções','Novidades toda semana.'],['❤️','Feito com amor','Capricho em cada pedido.']],
+    why:[['Rapidez','Seu pedido sai voando.'],['Sabor','Receitas que conquistam.'],['Facilidade','Tudo pelo WhatsApp.']]};
+  else if(/sal[aã]o|cabele|beleza|barbe|hair|est[eé]tic|unha|manicure|spa/.test(cat))T={c1:'#9333ea',c2:'#1b1033',emoji:'💇',eyebrow:'Beleza e autoestima em '+cidade,
+    h1:['Beleza e cuidado','do seu jeito'],
+    lead:'Realce o seu melhor com quem entende do assunto — agende seu horário pelo WhatsApp.',
+    svc:[['✂️','Corte & escova','Do clássico ao moderno.'],['🎨','Coloração','Cores que combinam com você.'],['💅','Manicure & pedicure','Mãos e pés impecáveis.'],['💆','Tratamentos','Cuidado pra cabelo e pele.'],['👰','Dia da noiva','Seu grande dia perfeito.'],['💬','Agende fácil','Marque pelo WhatsApp.']],
+    why:[['Profissionais top','Mãos experientes e carinhosas.'],['Ambiente aconchegante','Você relaxa enquanto se cuida.'],['Agende fácil','Sem fila, pelo WhatsApp.']]};
+  else if(/dent|clinic|sa[uú]de|odonto|fisio|m[eé]dic|laborat/.test(cat))T={c1:'#0ea5e9',c2:'#0b2234',emoji:'🦷',eyebrow:'Saúde e bem-estar em '+cidade,
+    h1:['Cuidando de você','com atenção'],
+    lead:'Atendimento humano e profissional, pensado no seu conforto — agende pelo WhatsApp.',
+    svc:[['🩺','Consultas','Avaliação completa e cuidadosa.'],['😁','Tratamentos','Tecnologia e conforto.'],['🛡️','Prevenção','Cuidado que evita problemas.'],['📅','Agende fácil','Horários pelo WhatsApp.'],['👩‍⚕️','Equipe qualificada','Profissionais de confiança.'],['❤️','Atendimento humano','Você no centro de tudo.']],
+    why:[['Equipe qualificada','Profissionais de confiança.'],['Conforto','Ambiente pensado pra você.'],['Agende fácil','Marque pelo WhatsApp.']]};
+  if(l.c1)T.c1=l.c1;if(l.c2)T.c2=l.c2;
+  const svcCards=T.svc.map(s=>`<div class="svc rv"><div class="ico">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  const whyList=T.why.map(w=>`<li class="rv"><span class="ck">✓</span><div><h4>${w[0]}</h4><p>${w[1]}</p></div></li>`).join('');
+  const hasMap=l.lat&&l.lon;
+  const mapInit=hasMap?`var m=L.map('map',{scrollWheelZoom:false}).setView([${l.lat},${l.lon}],16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);L.marker([${l.lat},${l.lon}]).addTo(m).bindPopup(${JSON.stringify(n)}).openPopup();`:'';
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n} — ${esc(T.eyebrow)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<style>:root{--c1:${T.c1};--c2:${T.c2};--wa:#25d366;--cream:#fdf7ef}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:#22303a;line-height:1.6;background:var(--cream);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.1}a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:0 auto}
+.topbar{background:var(--c2);color:#fff;text-align:center;padding:9px;font-size:.88rem;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:rgba(253,247,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:var(--c2)}
+.brand .m{width:42px;height:42px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:999px;padding:12px 22px;font-size:.95rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn-wa{background:var(--wa);color:#063d1c}.btn-c{background:var(--c1);color:#fff}.btn-g{background:#fff;color:var(--c2);border:2px solid rgba(0,0,0,.1)}
+.hero{padding:60px 0 80px;position:relative;overflow:hidden}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:#fff;border:1px solid rgba(0,0,0,.08);color:var(--c2);font-weight:800;padding:7px 15px;border-radius:999px;font-size:.85rem}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);color:var(--c2);margin:18px 0 14px}.hero h1 span{color:var(--c1)}
+.hero .lead{font-size:1.12rem;color:#5c6b74;max-width:30em;margin-bottom:26px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.visual{position:relative;display:grid;place-items:center;min-height:380px}
+.blob{position:absolute;width:380px;height:380px;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));border-radius:46% 54% 56% 44%/52% 46% 54% 48%;animation:morph 9s ease-in-out infinite;box-shadow:0 30px 60px -25px rgba(0,0,0,.4)}
+@keyframes morph{50%{border-radius:56% 44% 48% 52%/44% 56% 44% 56%}}
+.ring{position:absolute;width:300px;height:300px;animation:spin 24s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.disc{position:relative;z-index:2;width:180px;height:180px;border-radius:50%;background:var(--cream);display:grid;place-items:center;border:7px solid #fff;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);animation:floaty 4s ease-in-out infinite}
+.disc .e{font-size:4rem}@keyframes floaty{50%{transform:translateY(-12px)}}
+.trust{background:var(--c2);color:#fff}.trust .container{display:flex;flex-wrap:wrap;justify-content:space-around;gap:16px;padding:22px 0;font-weight:700}
+.sec{padding:76px 0}.sec-head{text-align:center;max-width:40em;margin:0 auto 46px}
+.sec-head .tag{color:var(--c1);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.7rem);color:var(--c2);margin:8px 0}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5);transition:transform .25s}
+.svc:hover{transform:translateY(-6px)}.svc .ico{width:58px;height:58px;border-radius:16px;background:rgba(0,0,0,.04);display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px}
+.svc h3{color:var(--c2);font-size:1.2rem;margin-bottom:6px}.svc p{color:#5c6b74;font-size:.95rem}
+.why{background:#fff}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why-card{background:var(--c2);color:#fff;border-radius:20px;padding:40px}.why-card h2{color:#fff;font-size:2rem;margin-bottom:10px}.why-card p{opacity:.9}
+.why ul{list-style:none;display:grid;gap:14px}.why li{display:flex;gap:12px;background:var(--cream);border-radius:14px;padding:16px 18px}
+.why .ck{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--c1);color:#fff;display:grid;place-items:center;font-weight:800}
+.why h4{color:var(--c2);font-size:1.05rem}.why li p{color:#5c6b74;font-size:.92rem}
+.cta{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;text-align:center;border-radius:26px;padding:52px 24px}.cta h2{color:#fff;font-size:clamp(1.7rem,3.5vw,2.5rem);margin-bottom:10px}.cta p{opacity:.95;margin-bottom:22px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.info{background:#fff;border-radius:18px;padding:30px;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
+.info .r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.1)}.info .r:last-child{border:0}
+.info .r .i{width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.04);display:grid;place-items:center;font-size:1.2rem}.info b{color:var(--c2)}.info span{color:#5c6b74;font-size:.9rem}
+#map{border-radius:18px;min-height:320px;border:6px solid #fff;box-shadow:0 18px 40px -30px rgba(0,0,0,.5)}
+footer{background:var(--c2);color:#cdd7e0;text-align:center;padding:46px 0 26px}.f-b{font-family:'Fraunces',serif;font-size:1.5rem;color:#fff}
+.credit{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:.82rem;opacity:.8}.credit a{color:var(--c1);font-weight:700}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;font-size:1.7rem;box-shadow:0 12px 26px -8px rgba(37,211,102,.8);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 12px 26px -8px rgba(37,211,102,.8),0 0 0 15px rgba(37,211,102,0)}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .container,.why-grid,.contact-grid{grid-template-columns:1fr}.visual{order:-1;min-height:320px}.svc-grid{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="topbar">${T.emoji} ${esc(T.eyebrow)} — chame no WhatsApp</div>
+<header><div class="container nav"><a href="#top" class="brand"><span class="m">${ini}</span> ${n}</a><a class="btn btn-c" href="${walink}" target="_blank">💬 Falar agora</a></div></header>
+<section class="hero" id="top"><div class="container">
+  <div class="rv in"><span class="eyebrow">${T.emoji} ${esc(T.eyebrow)}</span>
+    <h1>${T.h1[0]} <span>${T.h1[1]}</span>.</h1>
+    <p class="lead">${T.lead}</p>
+    <div class="hero-cta"><a class="btn btn-wa" href="${walink}" target="_blank">💬 Chamar no WhatsApp</a><a class="btn btn-g" href="#servicos">Ver serviços</a></div></div>
+  <div class="visual rv in"><div class="blob"></div>
+    <svg class="ring" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="95" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity=".85"/></svg>
+    <div class="disc"><span class="e">${T.emoji}</span></div></div>
+</div></section>
+<section class="trust"><div class="container"><div>⭐ Atendimento de qualidade</div><div>📍 Em ${cidade}</div><div>💬 Fácil pelo WhatsApp</div><div>❤️ Feito com cuidado</div></div></section>
+<section class="sec" id="servicos"><div class="container"><div class="sec-head rv"><span class="tag">Nossos serviços</span><h2>O que a gente faz por você</h2></div><div class="svc-grid">${svcCards}</div></div></section>
+<section class="sec why"><div class="container why-grid"><div class="why-card rv"><h2>Por que escolher a ${n}? ${T.emoji}</h2><p>${T.lead}</p><div style="margin-top:22px"><a class="btn btn-wa" href="${walink}" target="_blank">💬 Falar com a gente</a></div></div><ul>${whyList}</ul></div></section>
+<section class="sec" style="padding-top:0"><div class="container"><div class="cta rv"><h2>Bora resolver pelo WhatsApp?</h2><p>Rapidinho e sem compromisso.</p><a class="btn btn-g" style="background:#fff" href="${walink}" target="_blank">💬 Chamar agora</a></div></div></section>
+<section class="sec" id="contato" style="padding-top:0"><div class="container"><div class="sec-head rv"><span class="tag">Contato</span><h2>Venha com a gente</h2></div><div class="contact-grid">
+  <div class="info rv">${hasPhone(l)?'<div class="r"><div class="i">💬</div><div><b>WhatsApp</b><br><span>'+esc(l.phone)+'</span></div></div>':''}
+    <div class="r"><div class="i">📍</div><div><b>Onde estamos</b><br><span>${l.address?esc(l.address):cidade}</span></div></div>
+    <div class="r"><div class="i">🕗</div><div><b>Horário</b><br><span>Seg a Sáb — horário comercial</span></div></div>
+    ${social?'<div class="r"><div class="i">'+socialIco+'</div><div><b>Redes sociais</b><br><span><a href="'+social+'" target="_blank" style="color:var(--c1);font-weight:700">'+socialHandle+'</a></span></div></div>':''}
+    <div style="margin-top:18px"><a class="btn btn-wa" style="width:100%;justify-content:center" href="${walink}" target="_blank">💬 Chamar no WhatsApp</a></div></div>
+  ${hasMap?'<div id="map" class="rv"></div>':'<div class="info rv" style="display:grid;place-items:center;text-align:center"><div><div style="font-size:2.5rem">📍</div><b>'+cidade+'</b><br><span class="muted">Chame no WhatsApp pra combinar</span></div></div>'}
+</div></div></section>
+<footer><div class="container"><div class="f-b">${T.emoji} ${n}</div><p style="opacity:.8;margin-top:6px">${esc(T.eyebrow)}</p><div class="credit">Site feito por <b>Renato Costa</b> · <a href="https://wa.me/5567992431483" target="_blank">Clicou Web</a> — criação de sites</div></div></footer>
+<a class="fab" href="${walink}" target="_blank">💬</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\/script>
+<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});try{${mapInit}}catch(e){}<\/script>
+</body></html>`;
+}
+
+/* ---------- EXPORT ---------- */
+function exportCSV(){
+  if(!leads.length){toast('Nada pra exportar');return}
+  const h=['nome','categoria','telefone','site','nota','avaliacoes','instagram','facebook','email','horario','cep','especialidade','endereco','score','tier','etapa'];
+  const rows=[h.join(',')].concat(applyFilters().map(l=>[l.name,l.category,l.phone,l.site,l.rating,l.reviews,l.instagram,l.facebook,l.email,l.hours,l.postcode,l.cuisine,l.address,l.score,tierLabel(tierOf(l.score)),stageName(l.stage)].map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')));
+  const b=new Blob(["﻿"+rows.join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='leads-clicou-prospect.csv';a.click();toast('CSV exportado')
+}
+
+/* ---------- navegação / eventos ---------- */
+function switchView(v){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  ['buscar','radar','funil','config','ajuda'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hide',x!==v));
+  document.getElementById('title').textContent={buscar:'Buscar leads',radar:'Radar de leads',funil:'Funil',config:'Configurar',ajuda:'Como usar'}[v];
+  if(v==='radar')renderRadar();if(v==='funil')renderFunnel();
+  if(v==='config'){document.getElementById('gh-token').value=localStorage.getItem('clicou_gh_token')||'';}
+}
+function openModal(h){document.getElementById('modal-box').innerHTML=h;document.getElementById('modal').classList.remove('hide')}
+function closeModal(){document.getElementById('modal').classList.add('hide')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');document.getElementById('src-osm').classList.toggle('hide',t.dataset.src!=='osm');document.getElementById('src-import').classList.toggle('hide',t.dataset.src!=='import')});
+document.querySelectorAll('.chip[data-tier]').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip[data-tier]').forEach(x=>x.classList.remove('on'));c.classList.add('on');filterTier=c.dataset.tier;renderRadar()});
+['f-site','f-wa','f-rating','f-rev','f-text','f-hours'].forEach(id=>document.getElementById(id).addEventListener('input',renderRadar));
+document.getElementById('btn-scan').onclick=scan;
+document.getElementById('btn-import').onclick=()=>{const added=addLeads(parseCSV(document.getElementById('imp-text').value));addHistory({tipo:'import',added});toast(added+' leads importados');if(added){clearRadarFilters();switchView('radar')}};
+document.getElementById('imp-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('imp-text').value=r.result};r.readAsText(f,'utf-8')};
+document.getElementById('btn-export').onclick=exportCSV;
+document.getElementById('btn-enrich-all').onclick=e=>enrichAll(e.target);
+document.getElementById('btn-add-lead').onclick=openAddLead;
+document.getElementById('btn-gmaps').onclick=()=>{const q=lastQuery||(applyFilters()[0]&&applyFilters()[0].name);if(!q){toast('Faça uma busca primeiro');return}window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank')};
+document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos E o histórico de pesquisas?')){leads=[];history=[];save();saveHistory();renderHistory();renderRadar();renderFunnel()}};
+document.getElementById('btn-hist-clear').onclick=()=>{if(confirm('Limpar só o histórico de pesquisas? Os leads ficam salvos.')){history=[];saveHistory();renderHistory();toast('Histórico limpo — leads mantidos')}};
+document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
+clearRadarFilters();
+/* recalcula o score de todos com as regras atuais (corrige pontuações de regras antigas) */
+leads.forEach(l=>{const sc=scoreLead(l);l.score=sc.score;l.why=sc.why});save();
+renderHistory();
+renderKPIs();
+/* o navegador pode preencher o campo Buscar com e-mail DEPOIS da página abrir; limpa de novo se for e-mail */
+window.addEventListener('load',()=>{setTimeout(()=>{const ft=document.getElementById('f-text');if(ft&&ft.value.indexOf('@')>-1){ft.value='';renderRadar()}},600);setTimeout(()=>{const ft=document.getElementById('f-text');if(ft&&ft.value.indexOf('@')>-1){ft.value='';renderRadar()}},2000)});
+</script>
+<script data-goatcounter="https://clicouweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div style="background:#0f0f0f;color:#cfcfcf;font-family:system-ui,-apple-system,Arial,sans-serif;font-size:14px;line-height:1.6;text-align:center;padding:14px 16px;">Site desenvolvido por <strong style="color:#fff">Renato Costa</strong> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20quero%20um%20site%20profissional%20e%20seguro%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" style="color:#e0a93b;font-weight:600;text-decoration:none;white-space:nowrap">Fale comigo no WhatsApp →</a></div>
+</body>
+</html>
