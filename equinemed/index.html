@@ -30,7 +30,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 17px/1.6 Archivo,system-ui,sans-serif;color:var(--texto);background:var(--branco);overflow-x:clip}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
 ul{list-style:none}
@@ -225,8 +225,8 @@ footer .aviso{flex:0 0 100%;padding-top:20px;border-top:1px solid rgba(255,255,2
 @keyframes sobe{from{transform:translateY(40px);opacity:0}}
 @keyframes entra{from{transform:translateX(-60px);opacity:0}}
 @keyframes reflexo{0%,45%{left:-40%}85%,100%{left:130%}}
-@keyframes traca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.corte .fio{stroke-dasharray:1;animation:traca 2.6s .3s ease-out both}
+@keyframes traca{from{opacity:0}}
+.corte .fio{animation:traca 1.8s .5s ease-out both}
 .capa h1 span{animation:entra .9s cubic-bezier(.15,.8,.2,1) both}
 .capa h1 span:nth-child(2){animation-delay:.14s}.capa h1 span:nth-child(3){animation-delay:.3s}
 .capa .sub,.capa .acoes,.agora{animation:sobe .8s .45s cubic-bezier(.2,.7,.2,1) both}
@@ -295,8 +295,8 @@ footer .aviso{flex:0 0 100%;padding-top:20px;border-top:1px solid rgba(255,255,2
 <section class="capa" id="inicio">
   <div class="vista">
     <img src="img/drone.webp" width="816" height="1449" alt="Hospital EquineMed visto do alto ao entardecer, com a logo no céu" fetchpriority="high">
-    <svg class="corte deitado" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A2E48" d="M0 70C28 4 66 6 100 52V100H0Z"/><path class="fio" fill="none" stroke="#F5B85B" pathLength="1" d="M0 70C28 4 66 6 100 52"/></svg>
-    <svg class="corte empe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A2E48" d="M0 0H92C22 26 8 66 58 100H0Z"/><path class="fio" fill="none" stroke="#F5B85B" pathLength="1" d="M92 0C22 26 8 66 58 100"/></svg>
+    <svg class="corte deitado" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A2E48" d="M0 70C28 4 66 6 100 52V100H0Z"/><path class="fio" fill="none" stroke="#F5B85B" d="M0 70C28 4 66 6 100 52"/></svg>
+    <svg class="corte empe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#0A2E48" d="M0 0H92C22 26 8 66 58 100H0Z"/><path class="fio" fill="none" stroke="#F5B85B" d="M92 0C22 26 8 66 58 100"/></svg>
   </div>
   <div class="larg">
     <div class="capa-texto">
