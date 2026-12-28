@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Clicou Prospect — Caçador de clientes · Clicou Web</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#13233d">
+<meta name="theme-color" content="#0a0f1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,97 +19,118 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
-:root{--orange:#ff7a18;--orange-d:#e8650a;--navy:#13233d;--navy2:#1d3356;--bg:#f4f6fb;--card:#fff;--mut:#64748b;--line:#e6ebf3;--hot:#ef4444;--warm:#f59e0b;--cold:#64748b;--green:#25d366;--radius:16px}
+:root{--orange:#ff8a1e;--orange-d:#ffa64d;--navy:#0a0f1e;--navy2:#111a30;--bg:#0a0f1e;--panel:#111a30;--card:#141d35;--text:#e8edf8;--mut:#8a97b2;--line:#263150;--line2:#30406a;--hot:#ff4d5e;--warm:#ffb020;--cold:#5f6f8f;--green:#25d366;--neon:#36d6e7;--radius:16px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--navy);line-height:1.5}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;background-image:radial-gradient(1100px 560px at 12% -12%,rgba(255,138,30,.10),transparent 60%),radial-gradient(900px 560px at 112% 8%,rgba(54,214,231,.08),transparent 55%);background-attachment:fixed}
 a{color:inherit}
 .app{display:flex;min-height:100vh}
 /* sidebar */
-.side{width:230px;background:var(--navy);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;flex:0 0 auto}
-.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.logo .d{width:30px;height:30px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-size:1rem}
-.logo small{display:block;font-size:.7rem;color:#9fb3d1;font-weight:600;margin-left:39px;margin-top:-4px}
+.side{width:230px;background:linear-gradient(180deg,#0e1730,#0a1124);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;flex:0 0 auto;border-right:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-bottom:4px;letter-spacing:.2px}
+.logo .d{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--orange),#ff5e8a);display:grid;place-items:center;font-size:1rem;box-shadow:0 0 0 1px rgba(255,138,30,.4),0 6px 18px rgba(255,94,138,.35)}
+.logo small{display:block;font-size:.7rem;color:#8ba0c7;font-weight:600;margin-left:41px;margin-top:-4px}
 .nav{margin-top:26px;display:flex;flex-direction:column;gap:4px}
-.nav button{background:none;border:none;color:#c7d6ea;text-align:left;padding:11px 13px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s}
-.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
-.nav button.on{background:var(--orange);color:#fff}
-.side .foot{position:absolute;bottom:18px;left:16px;right:16px;font-size:.72rem;color:#8ba3c4;line-height:1.4}
+.nav button{background:none;border:none;color:#aebbd6;text-align:left;padding:11px 13px;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.18s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;box-shadow:0 6px 18px rgba(255,122,24,.35)}
+.side .foot{position:absolute;bottom:18px;left:16px;right:16px;font-size:.72rem;color:#73849f;line-height:1.4}
 /* main */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{background:var(--card);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbar h1{font-size:1.15rem}
+.topbar{background:rgba(17,26,48,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.topbar h1{font-size:1.15rem;font-weight:800}
 .kpis{display:flex;gap:10px;flex-wrap:wrap}
-.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:.8rem;color:var(--mut);font-weight:600}
-.kpi b{display:block;font-size:1.15rem;color:var(--navy)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:.8rem;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:1.15rem;color:var(--text)}
 .content{padding:24px 26px;flex:1}
 .hide{display:none!important}
 /* cards/forms */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .panel h2{font-size:1.05rem;margin-bottom:4px}
 .panel .sub{color:var(--mut);font-size:.88rem;margin-bottom:16px}
-label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin:0 0 5px}
-input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--navy)}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--text);margin:0 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit;background:#0e1730;color:var(--text)}
+input::placeholder,textarea::placeholder{color:#5e6d8a}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,138,30,.18)}
+select option{background:#0e1730;color:var(--text)}
 textarea{resize:vertical;min-height:120px}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:10px;padding:12px 20px;font-size:.95rem;font-weight:700;font-family:inherit;transition:.15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;border-radius:10px;padding:12px 20px;font-size:.95rem;font-weight:700;font-family:inherit;transition:.18s}
 .btn:hover{transform:translateY(-1px)}
-.btn-o{background:var(--orange);color:#fff}
-.btn-n{background:var(--navy);color:#fff}
-.btn-wa{background:var(--green);color:#063d1c}
-.btn-gh{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-o{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;box-shadow:0 6px 18px rgba(255,122,24,.3)}
+.btn-o:hover{box-shadow:0 8px 24px rgba(255,122,24,.45)}
+.btn-n{background:#1b2746;color:#fff;border:1px solid var(--line)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#1aa34a);color:#04301a}
+.btn-gh{background:#16203b;color:var(--text);border:1px solid var(--line)}
+.btn-gh:hover{border-color:var(--orange);color:#fff}
 .btn-sm{padding:7px 12px;font-size:.82rem;border-radius:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .muted{color:var(--mut);font-size:.85rem}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--mut)}
-.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab{background:#16203b;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;border-color:transparent}
 /* filters bar */
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
 .filters .f{min-width:130px}
 .filters .f select,.filters .f input{padding:8px 10px;font-size:.85rem}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--mut)}
-.chip.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#16203b;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--mut)}
+.chip.on{background:linear-gradient(135deg,var(--orange),#ff6a2c);color:#fff;border-color:transparent}
 /* lead layout */
 .radar{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
-#map{height:620px;border-radius:var(--radius);border:1px solid var(--line);position:sticky;top:20px}
+#map{height:620px;border-radius:var(--radius);border:1px solid var(--line);position:sticky;top:84px;overflow:hidden}
+#map .leaflet-tile{filter:invert(1) hue-rotate(185deg) brightness(.85) contrast(.95) saturate(.75)}
+.leaflet-container{background:#0e1730!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141d35!important;color:var(--text)!important;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.leaflet-control-attribution{background:rgba(10,15,30,.7)!important}
+.leaflet-control-attribution,.leaflet-control-attribution a{color:#8a97b2!important}
+.leaflet-bar a{background:#16203b!important;color:#e8edf8!important;border-color:#263150!important}
 .leadlist{display:flex;flex-direction:column;gap:12px}
-.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;transition:.18s;animation:up .35s ease both}
+.lead:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lead .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .lead h3{font-size:1.02rem;margin-bottom:2px}
 .lead .cat{color:var(--mut);font-size:.8rem}
-.score{flex:0 0 auto;text-align:center;border-radius:12px;padding:6px 10px;color:#fff;min-width:62px}
-.score b{font-size:1.3rem;display:block;line-height:1}
+.score{flex:0 0 auto;text-align:center;border-radius:12px;padding:6px 10px;color:#fff;min-width:64px}
+.score b{font-size:1.35rem;display:block;line-height:1}
 .score span{font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.s-hot{background:var(--hot)}.s-warm{background:var(--warm)}.s-cold{background:var(--cold)}
+.s-hot{background:linear-gradient(135deg,#ff4d5e,#ff2d7a);box-shadow:0 0 0 1px rgba(255,77,94,.4),0 6px 18px rgba(255,45,122,.4);animation:pulse 2.4s infinite}
+.s-warm{background:linear-gradient(135deg,#ffb020,#ff8a1e)}
+.s-cold{background:linear-gradient(135deg,#5f6f8f,#44506e)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 1px rgba(255,77,94,.4),0 6px 18px rgba(255,45,122,.35)}50%{box-shadow:0 0 0 1px rgba(255,77,94,.65),0 8px 26px rgba(255,45,122,.6)}}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:#fff}
-.badge.no{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
-.badge.yes{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+.badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:#16203b}
+.badge.no{color:#ff8a93;border-color:rgba(255,77,94,.35);background:rgba(255,77,94,.12)}
+.badge.yes{color:#58e08a;border-color:rgba(37,211,102,.35);background:rgba(37,211,102,.12)}
 .lead .meta{font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
-.lead .meta a{color:var(--navy);font-weight:600}
-.lead .why{font-size:.76rem;color:var(--mut);background:var(--bg);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.lead .meta a{color:#cdd8ef;font-weight:600}
+.lead .why{background:linear-gradient(180deg,rgba(255,138,30,.07),rgba(54,214,231,.05));border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.why-head{font-size:.82rem;font-weight:800;color:#fff;margin-bottom:7px}
+.wps{display:flex;flex-wrap:wrap;gap:5px}
+.wp{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--mut);background:#101a31}
+.wp.win{color:#9affc2;border-color:rgba(37,211,102,.3);background:rgba(37,211,102,.1)}
+.wp.ctx{color:#9fb0d0;border-color:var(--line);background:#101a31}
 .lead .acts{display:flex;gap:7px;flex-wrap:wrap}
 .stage-sel{font-size:.78rem;padding:6px 8px;border-radius:8px;width:auto}
 /* funnel */
 .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
-.col h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--navy)}
-.col h4 span{background:var(--bg);border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--mut)}
-.fcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:9px;font-size:.84rem;cursor:grab}
+.col h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--text)}
+.col h4 span{background:#16203b;border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--mut)}
+.fcard{background:#101a31;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:9px;font-size:.84rem;cursor:grab}
 .fcard b{display:block}
 .fcard .fsc{font-size:.72rem;font-weight:700}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:grid;place-items:center;z-index:999;padding:18px}
-.modal .box{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px}
+.modal{position:fixed;inset:0;background:rgba(4,8,18,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;z-index:999;padding:18px}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .modal h2{margin-bottom:6px}
-.wa-prev{background:#e5ffe0;border:1px solid #bbf7d0;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0}
+.wa-prev{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.9rem;margin:12px 0}
 .close{float:right;cursor:pointer;color:var(--mut);font-size:1.4rem;line-height:1}
 .empty{text-align:center;color:var(--mut);padding:50px 20px}
 .empty .big{font-size:2.4rem;margin-bottom:10px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;z-index:1000;opacity:0;transition:.3s}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16203b;border:1px solid var(--line);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;z-index:1000;opacity:0;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1}
-@media(max-width:860px){.app{flex-direction:column}.side{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.side .foot{display:none}.nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.radar{grid-template-columns:1fr}#map{height:360px;position:static}.g3,.g2,.g4,.funnel{grid-template-columns:1fr}}
+@media(max-width:860px){.app{flex-direction:column}.side{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.side .foot{display:none}.nav{flex-direction:row;flex-wrap:wrap;margin-top:0}.topbar{position:static}.radar{grid-template-columns:1fr}#map{height:360px;position:static}.g3,.g2,.g4,.funnel{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -202,6 +223,7 @@ textarea{resize:vertical;min-height:120px}
           <button class="btn btn-gh btn-sm" id="btn-gmaps" style="align-self:flex-end">🗺️ Google Maps</button>
           <button class="btn btn-gh btn-sm" id="btn-export" style="align-self:flex-end">⬇ Exportar CSV</button>
           <button class="btn btn-gh btn-sm" id="btn-enrich-all" style="align-self:flex-end">✨ Enriquecer todos</button>
+          <button class="btn btn-sm" id="btn-ai-resumo" style="align-self:flex-end;background:linear-gradient(135deg,#8b5cff,#36d6e7);color:#fff" title="A IA prioriza seus melhores leads">🤖 Resumo IA</button>
           <button class="btn btn-o btn-sm" id="btn-add-lead" style="align-self:flex-end">➕ Adicionar lead</button>
           <button class="btn btn-gh btn-sm" id="btn-clear" style="align-self:flex-end">🗑 Limpar tudo</button>
         </div>
@@ -296,7 +318,7 @@ function renderHistory(){
       +'<button class="btn btn-gh btn-sm" data-hist-del="'+i+'">✖</button>'
       +'</div></div>'}).join('');
   box.querySelectorAll('[data-hist-del]').forEach(b=>b.onclick=()=>{history.splice(parseInt(b.dataset.histDel),1);saveHistory();renderHistory();toast('Pesquisa removida do histórico (os leads continuam)')});
-  box.querySelectorAll('[data-hist-view]').forEach(b=>b.onclick=()=>{clearRadarFilters();switchView('radar')});
+  box.querySelectorAll('[data-hist-view]').forEach(b=>b.onclick=()=>{const h=history[parseInt(b.dataset.histView)];clearRadarFilters();const _ft=document.getElementById('f-text');if(_ft&&h&&h.city)_ft.value=h.city;switchView('radar')});
   box.querySelectorAll('[data-hist-rerun]').forEach(b=>b.onclick=()=>{const h=history[parseInt(b.dataset.histRerun)];if(!h)return;document.getElementById('o-niche').value=h.niche||'';document.getElementById('o-city').value=h.city||'';document.getElementById('o-uf').value=h.uf||'SP';document.getElementById('o-bairro').value=h.bairro||'';if(h.qtd)document.getElementById('o-qtd').value=h.qtd;window.scrollTo({top:0,behavior:'smooth'});scan()});
 }
 function clearRadarFilters(){
@@ -325,18 +347,26 @@ var lastQuery='';
 /* ---------- pontuação ---------- */
 function scoreLead(l){
   let s=0;const why=[];
-  if(!hasSite(l)){s+=45;why.push('Sem site (+45): grande oportunidade')}else{why.push('Já tem site (+0)')}
-  if(hasPhone(l)){s+=20;why.push('Tem telefone/WhatsApp (+20)')}
+  const noSite=!hasSite(l),phone=hasPhone(l),insta=!!(l.instagram&&l.instagram.trim()),email=!!(l.email&&l.email.trim());
+  const reach=phone||insta||email;
+  if(noSite){s+=50;why.push({k:'win',t:'Não tem site · +50'})}else{why.push({k:'ctx',t:'Já tem site · +0'})}
+  if(phone){s+=18;why.push({k:'win',t:'Tem WhatsApp/telefone · +18'})}
+  if(insta){s+=8;why.push({k:'win',t:'Tem Instagram · +8'})}
+  if(noSite&&insta){s+=6;why.push({k:'win',t:'Ativo nas redes, sem site · +6'})}
+  if(!reach){s-=18;why.push({k:'ctx',t:'Sem forma de contato · −18'})}
   const rev=l.reviews!=null?parseInt(l.reviews):null;
-  if(rev!=null){if(rev>=100){s+=20;why.push('100+ avaliações (+20)')}else if(rev>=50){s+=15;why.push('50+ avaliações (+15)')}else if(rev>=10){s+=10;why.push('10+ avaliações (+10)')}else{s+=5;why.push('Poucas avaliações (+5)')}}
+  if(rev!=null){if(rev>=100){s+=12;why.push({k:'ctx',t:'100+ avaliações · +12'})}else if(rev>=50){s+=8;why.push({k:'ctx',t:'50+ avaliações · +8'})}else if(rev>=10){s+=5;why.push({k:'ctx',t:'10+ avaliações · +5'})}else{s+=2}}
   const rt=l.rating!=null?num(l.rating):null;
-  if(rt!=null){if(rt>=4.5){s+=10;why.push('Nota 4.5+ (+10)')}else if(rt>=4){s+=8;why.push('Nota 4.0+ (+8)')}else{s+=4;why.push('Nota baixa (+4)')}}
-  else{s+=5}
-  if(l.instagram&&l.instagram.trim()){s+=5;why.push('Tem Instagram (+5)')}
-  if(!l.hours){s+=5;why.push('Sem horário no mapa (+5)')}
-  if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push('Site sem botão de WhatsApp (+5)')}
+  if(rt!=null){if(rt>=4.5){s+=6;why.push({k:'ctx',t:'Nota '+rt+' · +6'})}else if(rt>=4){s+=4;why.push({k:'ctx',t:'Nota '+rt+' · +4'})}else{s+=2}}else{s+=3}
+  if(l.enriched&&l.enriched.siteOk&&!l.enriched.wa){s+=5;why.push({k:'win',t:'Site sem WhatsApp · +5'})}
   s=Math.min(100,Math.max(0,Math.round(s)));
   return {score:s,why}
+}
+function leadHeadline(l){
+  const t=tierOf(l.score),noSite=!hasSite(l),reach=hasPhone(l)||!!(l.instagram&&l.instagram.trim())||!!(l.email&&l.email.trim());
+  if(t==='hot')return noSite?(reach?'🔥 Oportunidade quente — sem site e dá pra abordar já':'🔥 Sem site — ache o contato e aborde'):'🔥 Negócio forte — já tem site; ofereça melhoria + atendente de IA';
+  if(t==='warm')return noSite?'⚡ Boa chance — sem site, vale abordar':'⚡ Já tem site — foque em melhoria/IA';
+  return reach?'• Menos prioritário por enquanto':'• Sem contato fácil — deixe pro fim';
 }
 function tierOf(s){return s>=70?'hot':s>=40?'warm':'cold'}
 function tierLabel(t){return t==='hot'?'Quente':t==='warm'?'Morno':'Frio'}
@@ -382,13 +412,33 @@ function nicheTags(n){n=n.toLowerCase();const t=[];const add=(...a)=>a.forEach(x
   if(/roupa|moda|boutique|vestu[aá]rio|calçad/.test(n))add('shop=clothes','shop=shoes');
   if(/m[oó]vel|m[oó]veis|decora/.test(n))add('shop=furniture');
   if(/constru|material b/.test(n))add('shop=doityourself','shop=hardware');
+  if(/advoc|advog|jur[ií]dic/.test(n))add('office=lawyer');
+  if(/contab|contador|cont[aá]bil/.test(n))add('office=accountant');
+  if(/imobili|im[oó]ve|corretor/.test(n))add('office=estate_agent');
+  if(/hotel|pousada|hostel|motel|hospeda/.test(n))add('tourism=hotel','tourism=guest_house','tourism=motel');
+  if(/escola|col[eé]gio|creche|educa|ensino/.test(n))add('amenity=school','amenity=kindergarten');
+  if(/curso|idioma|faculdade|universidade/.test(n))add('amenity=language_school','amenity=college','amenity=university');
+  if(/posto|combust|gasolina/.test(n))add('amenity=fuel');
+  if(/lavanderia|lava ?r[oó]up/.test(n))add('shop=laundry','shop=dry_cleaning');
+  if(/concession|ve[ií]culo|automóve|revenda de carro/.test(n))add('shop=car');
+  if(/pneu/.test(n))add('shop=tyres');
+  if(/joalher|j[oó]ias|relojoar|semijoia/.test(n))add('shop=jewelry');
+  if(/floric|floricultura/.test(n))add('shop=florist');
+  if(/livraria/.test(n))add('shop=books');
+  if(/papelaria/.test(n))add('shop=stationery');
+  if(/gr[aá]fica/.test(n))add('shop=copyshop');
+  if(/igreja|templo|par[oó]quia/.test(n))add('amenity=place_of_worship');
+  if(/hospital/.test(n))add('amenity=hospital');
+  if(/lava ?jato|lavagem|est[eé]tica automot/.test(n))add('shop=car_repair');
+  if(/sorveteria/.test(n))add('amenity=ice_cream');
+  if(/tabacaria|conveni[eê]ncia/.test(n))add('shop=convenience','shop=tobacco');
   return t;}
 function fetchT(url,opts,ms){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms||25000);return fetch(url,Object.assign({},opts||{},{signal:c.signal})).finally(()=>clearTimeout(id));}
 const OVERPASS_EPS=['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function overpassScan(bbox,niche,qtd){
   const re=escRe(niche);const tags=nicheTags(niche);
   let parts=tags.map(tg=>{const[k,v]=tg.split('=');return `nwr["${k}"="${v}"](${bbox});`}).join('');
-  parts+=`nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});`;
+  parts+=`nwr["name"~"${re}",i]["shop"](${bbox});nwr["name"~"${re}",i]["amenity"](${bbox});nwr["name"~"${re}",i]["craft"](${bbox});nwr["name"~"${re}",i]["office"](${bbox});nwr["name"~"${re}",i]["leisure"](${bbox});nwr["name"~"${re}",i]["tourism"](${bbox});`;
   const oq=`[out:json][timeout:25];(${parts});out tags center ${Math.min(qtd*3,150)};`;
   let reached=false;
   for(const ep of OVERPASS_EPS){
@@ -435,13 +485,13 @@ async function scan(){
         if(out.length>=qtd)break;}
     }
     if(!out.length){st.textContent='Buscando por nome...';try{out=await nominatimScan(niche,bairro,city,uf,qtd);}catch(e){}}
-    if(!out.length){addHistory({niche,bairro,city,uf,qtd,found:0,added:0});st.textContent=serversDown?'Os servidores de busca grátis (OpenStreetMap) estão instáveis agora. Tente de novo em instantes ou use "Importar lista" (dados do Google).':'Nenhum negócio achado para "'+niche+'" em '+city+' no mapa livre. Tente outro termo (ex: "restaurante", "farmácia") ou use "Importar lista".';return}
+    if(!out.length){addHistory({niche,bairro,city,uf,qtd,found:0,added:0});const semMsg='Nenhuma "'+niche+'" encontrada em '+city+' no mapa livre gratuito. Pode não existir cadastrado por aqui — tente um termo parecido (ex: "'+niche+' '+city+'") ou use "Importar lista" (dados do Google).';st.textContent=serversDown?'Os servidores de busca grátis (OpenStreetMap) estão instáveis agora. Tente de novo em instantes ou use "Importar lista" (dados do Google).':semMsg;toast(serversDown?'Servidores instáveis — tente de novo em instantes':'Nada encontrado para "'+niche+'" em '+city);return}
     const added=addLeads(out);
     addHistory({niche,bairro,city,uf,qtd,found:out.length,added});
     lastQuery=[niche,bairro,city,uf].filter(Boolean).join(' ');
     st.innerHTML=(added>0?'Pronto! '+added+' lead(s) novo(s) de '+out.length+' encontrados.':'Os '+out.length+' encontrados já estavam na sua base (0 novos).')+' <a href="https://www.google.com/maps/search/'+encodeURIComponent(lastQuery)+'" target="_blank" style="color:var(--orange);font-weight:700">🗺️ ver no Google Maps</a>';
     toast(added>0?added+' leads novos adicionados':'Nenhum novo — já estavam salvos');
-    clearRadarFilters();switchView('radar');
+    clearRadarFilters();const _ft=document.getElementById('f-text');if(_ft)_ft.value=city;switchView('radar');
   }catch(err){st.textContent='Não consegui localizar a cidade agora (servidor de mapas instável). Aguarde alguns segundos e tente de novo.';}
   finally{btn.disabled=false;}
 }
@@ -481,7 +531,7 @@ function applyFilters(){
     const fh=document.getElementById('f-hours').value;
     if(fh==='no'&&l.hours)return false;if(fh==='yes'&&!l.hours)return false;
     if(filterTier!=='all'&&tierOf(l.score)!==filterTier)return false;
-    if(ft&&!l.name.toLowerCase().includes(ft))return false;
+    if(ft&&!((l.name||'').toLowerCase().includes(ft)||(l.address||'').toLowerCase().includes(ft)))return false;
     return true;
   });
 }
@@ -519,10 +569,11 @@ function cardHTML(l){
       ${l.hours?'<span>🕘 '+esc(l.hours)+'</span>':''}
       ${l.cuisine?'<span>🍽️ '+esc(l.cuisine)+'</span>':''}
     </div>
-    <div class="why">${l.why.join(' · ')}</div>
+    <div class="why"><div class="why-head">${leadHeadline(l)}</div><div class="wps">${(l.why||[]).map(w=>`<span class="wp ${w.k}">${esc(w.t)}</span>`).join('')}</div></div>
     <div class="acts">
       ${hasSite(l)?'':`<button class="btn btn-o btn-sm" onclick="genSitePrompt('${l.id}')" title="Prompt pronto pro Claude Duet criar o site profissional deste cliente">🌐 Gerar site</button>`}
       <button class="btn btn-o btn-sm" onclick="genDemo('${l.id}')">🎨 Gerar demo</button>
+      <button class="btn btn-sm" style="background:linear-gradient(135deg,#8b5cff,#36d6e7);color:#fff" onclick="aiMenu('${l.id}')" title="Ferramentas de IA para este lead">🤖 IA</button>
       ${hasSite(l)?`<button class="btn btn-gh btn-sm" onclick="enrichLead('${l.id}',this)">${l.enriched?'🔄 Re-enriquecer':'✨ Enriquecer'}</button>`:''}
       <button class="btn btn-wa btn-sm" onclick="waMsg('${l.id}')" ${hasPhone(l)?'':'disabled style="opacity:.5"'}>💬 WhatsApp</button>
       <a class="btn btn-gh btn-sm" href="${leadMapUrl(l)}" target="_blank" title="Ver no Google Maps">📍 Ver</a>
@@ -634,6 +685,95 @@ async function enrichAll(btn){
   for(const l of targets){done++;btn.textContent='⏳ Enriquecendo '+done+'/'+targets.length+'...';if(await enrichLead(l.id,null,true))ok++}
   btn.disabled=false;btn.textContent='✨ Enriquecer todos';renderRadar();
   toast('Pronto: '+ok+' site(s) lidos, '+(targets.length-ok)+' não responderam à leitura');
+}
+
+/* ---------- IA (prompts grátis -> Claude) ---------- */
+function leadDados(l){
+  const wa=waNumber(l.phone);
+  return [
+    'Nome do negócio: '+l.name,
+    'Ramo/categoria: '+(l.category||'pesquisar'),
+    l.address?('Endereço/cidade: '+l.address):'',
+    l.phone?('Telefone/WhatsApp: '+l.phone+(wa?' (link: https://wa.me/'+wa+')':'')):'Telefone/WhatsApp: não achei',
+    (l.social||l.instagram)?('Instagram: '+instaUrl(l.social||l.instagram)):'Instagram: não achei',
+    l.facebook?('Facebook: '+l.facebook):'',
+    l.email?('E-mail: '+l.email):'',
+    l.hours?('Horário: '+l.hours):'',
+    (l.rating?('Nota no Google: '+l.rating+(l.reviews?' ('+l.reviews+' avaliações)':'')):''),
+    hasSite(l)?('Já tem site: '+l.site):'IMPORTANTE: este negócio NÃO tem site.'
+  ].filter(Boolean).join('\n');
+}
+function aiOpen(title,prompt){
+  try{navigator.clipboard.writeText(prompt)}catch(e){}
+  const url='https://claude.ai/new?q='+encodeURIComponent(prompt);
+  try{window.open(url,'_blank')}catch(e){}
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>🤖 ${esc(title)}</h2>
+    <p class="muted"><b>Pronto!</b> Abri o Claude numa aba nova já com o comando preenchido e copiei pra você. É só <b>enviar no Claude</b>. Se a aba não abriu, use os botões abaixo.</p>
+    <div class="wa-prev" id="ai-prompt" style="background:#0e1730;border:1px solid var(--line);color:var(--text);max-height:46vh;overflow:auto">${esc(prompt)}</div>
+    <div class="row"><button class="btn btn-o" onclick="copyText(document.getElementById('ai-prompt').innerText)">📋 Copiar comando</button>
+    <a class="btn btn-gh" href="${url}" target="_blank">Abrir o Claude →</a></div>`);
+}
+function aiMenu(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  openModal(`<span class="close" onclick="closeModal()">×</span><h2>🤖 IA para ${esc(l.name)}</h2>
+    <p class="muted">Escolha o que a IA deve preparar pra este lead. Cada opção abre o Claude com o comando pronto, de graça.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <button class="btn btn-o" onclick="closeModal();aiAbordagem('${id}')">💬 Mensagem de abordagem</button>
+      <button class="btn btn-o" onclick="closeModal();aiDiagnostico('${id}')">🔎 Diagnóstico do negócio</button>
+      <button class="btn btn-o" onclick="closeModal();aiScript('${id}')">📞 Script de ligação</button>
+      <button class="btn btn-o" onclick="closeModal();aiProposta('${id}')">📄 Proposta comercial</button>
+    </div>`);
+}
+function aiAbordagem(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const p=`Você é o Renato, da Clicou Web (criação de sites profissionais e atendente de IA para WhatsApp). Escreva UMA mensagem curta de primeiro contato no WhatsApp para o dono do negócio abaixo, como se fosse eu.
+REGRAS: comece com "Olá, bom dia/boa tarde/boa noite" (escolha um horário comercial). Sem emojis. Tom natural e humano, nada de robô. ${hasSite(l)?'Ele já tem site: ofereça deixar o site mais moderno e um atendente de IA no WhatsApp.':'Ele NÃO tem site: mostre com gentileza que sem site ele perde cliente pro concorrente que aparece no Google, e ofereça fazer um site profissional.'} Fale também do atendente de IA no WhatsApp (responde 24h, tira dúvidas, indica produtos/promoções e encaminha o pedido). Cite que tenho portfólio de sites prontos em https://clicouweb.github.io/ . Peça pouco: só se ele topa ver um modelo gratuito, sem compromisso. No máximo 6 linhas. Assine "Renato - Clicou Web".
+
+DADOS DO NEGÓCIO:
+${leadDados(l)}
+
+Entregue só a mensagem final, pronta pra enviar.`;
+  aiOpen('Mensagem de abordagem - '+l.name,p);
+}
+function aiDiagnostico(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const p=`Você é consultor de vendas da Clicou Web. Antes de responder, PESQUISE este negócio no Google, Google Maps e Instagram. Depois me entregue um diagnóstico curto e prático para eu vender um site profissional + atendente de IA no WhatsApp:
+1) 3 dores prováveis de um negócio desse ramo com presença digital fraca ou sem site;
+2) o que um site profissional + atendente de IA resolveria pra ele, na prática;
+3) 3 argumentos de venda específicos do ramo dele;
+4) o melhor gancho pra eu abordar (1 frase).
+Seja objetivo e use só informação real.
+
+DADOS DO NEGÓCIO:
+${leadDados(l)}`;
+  aiOpen('Diagnóstico - '+l.name,p);
+}
+function aiScript(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const p=`Monte um roteiro de ligação de no máximo 2 minutos para eu, Renato da Clicou Web, ligar para o dono do negócio abaixo e oferecer um site profissional + atendente de IA no WhatsApp. Estrutura: abertura cordial, 2 perguntas de descoberta, proposta de valor específica do ramo dele, quebra de 1 objeção comum, e fechamento pedindo pra eu mandar um modelo gratuito no WhatsApp. Linguagem natural, sem jargão, como eu falaria de verdade.
+
+DADOS DO NEGÓCIO:
+${leadDados(l)}`;
+  aiOpen('Script de ligação - '+l.name,p);
+}
+function aiProposta(id){const l=leads.find(x=>x.id===id);if(!l)return;
+  const p=`Escreva uma proposta comercial curta e objetiva da Clicou Web para o cliente abaixo, pronta pra mandar no WhatsApp ou e-mail. Preços de referência (ajuste o tom, não precisa listar tudo se não couber):
+- Site profissional: normalmente R$ 2.500 a R$ 3.000 (posso fazer por R$ 1.500 em casos simples);
+- Hospedagem R$ 50/mês com ajustes inclusos (trocar preço, foto, promoção, produto);
+- Domínio próprio opcional (~R$ 40/ano, pago direto no registro);
+- Atendente de IA no WhatsApp: valor conforme o que o cliente quer.
+Inclua o que está incluso, prazo estimado e pagamento via Pix. Tom profissional, simples e confiável, em português. Assine "Renato - Clicou Web".
+
+DADOS DO CLIENTE:
+${leadDados(l)}`;
+  aiOpen('Proposta - '+l.name,p);
+}
+function aiResumo(){
+  const data=applyFilters();
+  if(!data.length){toast('Nenhum lead pra resumir');return}
+  const lista=data.slice(0,40).map((l,i)=>(i+1)+'. '+l.name+' — '+(l.category||'?')+' — score '+l.score+' — '+(hasSite(l)?'tem site':'SEM site')+' — '+(hasPhone(l)?'tem WhatsApp':'sem contato')+(l.address?(' — '+l.address.split(',').slice(-1)[0].trim()):'')).join('\n');
+  const p=`Você é meu gerente de vendas na Clicou Web (vendo sites + atendente de IA no WhatsApp para pequenos negócios). Abaixo estão meus leads de prospecção. Priorize os 7 melhores pra eu abordar HOJE, em ordem, e pra cada um diga em 1 linha por que é prioridade. Foque em quem NÃO tem site e dá pra contatar. No fim, me dê 1 dica de abordagem pro dia.
+
+MEUS LEADS:
+${lista}`;
+  aiOpen('Resumo inteligente da busca',p);
 }
 
 /* ---------- GERAR SITE (prompt pro Claude Duet) ---------- */
@@ -909,6 +1049,7 @@ document.getElementById('btn-export').onclick=exportCSV;
 document.getElementById('btn-enrich-all').onclick=e=>enrichAll(e.target);
 document.getElementById('btn-add-lead').onclick=openAddLead;
 document.getElementById('btn-gmaps').onclick=()=>{const q=lastQuery||(applyFilters()[0]&&applyFilters()[0].name);if(!q){toast('Faça uma busca primeiro');return}window.open('https://www.google.com/maps/search/'+encodeURIComponent(q),'_blank')};
+document.getElementById('btn-ai-resumo').onclick=aiResumo;
 document.getElementById('btn-clear').onclick=()=>{if(confirm('Apagar TODOS os leads salvos E o histórico de pesquisas?')){leads=[];history=[];save();saveHistory();renderHistory();renderRadar();renderFunnel()}};
 document.getElementById('btn-hist-clear').onclick=()=>{if(confirm('Limpar só o histórico de pesquisas? Os leads ficam salvos.')){history=[];saveHistory();renderHistory();toast('Histórico limpo — leads mantidos')}};
 document.getElementById('btn-savetoken').onclick=()=>{const t=document.getElementById('gh-token').value.trim();localStorage.setItem('clicou_gh_token',t);document.getElementById('token-status').textContent=t?'✅ Chave salva neste navegador.':'Chave removida.';toast(t?'Chave salva':'Chave removida')};
