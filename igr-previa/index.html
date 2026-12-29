@@ -194,12 +194,24 @@ h3{font-size:24px;font-weight:600}
 .oc.vd{cursor:pointer}.oc.vd .p{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:#111214d9;display:grid;place-items:center}.oc.vd .p svg{width:20px;height:20px;fill:#fff}
 .oc.lg{flex-basis:clamp(440px,33vw,480px)}.oc .ds{flex:none;padding:9px 12px 11px;font:500 15px/1.35 Barlow,sans-serif;color:#cfd4da}.oc .ds em{font-style:normal;font-weight:600;color:#fff}
 .oc.vd .pl{display:none}.oc.vd.parado .pl{display:block}.oc.vd.parado .pa{display:none}
+/* linha do tempo da obra em andamento */
+.oc.et{flex-basis:clamp(330px,25vw,370px);overflow:visible;background:none;box-shadow:none}
+.et .no{position:relative;flex:none;display:block;height:46px}.et .no::before{content:"";position:absolute;left:0;right:-14px;top:18px;height:4px;background:#14161a}
+.et.fim .no::before{right:0;background:repeating-linear-gradient(90deg,#14161a 0 12px,transparent 12px 22px)}
+.et .no i{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#14161a;color:var(--cu2);font:800 23px/1 "Barlow Condensed",sans-serif}
+.et .bx{flex:1;display:flex;flex-direction:column;min-height:0;border-radius:6px;overflow:hidden;background:#111214;box-shadow:0 10px 26px #3a240059}
+@media(min-width:1240px){.ob-h{flex-wrap:nowrap;gap:12px 20px}.ob-h>div:first-child{flex:1 1 auto;min-width:0}.ob h2{font-size:41px;white-space:nowrap}.ob-o,.ob-n{flex:none}.ob-o button{padding:0 14px}.ob-n .btn{padding-inline:16px}}
+@media(min-width:1240px) and (max-width:1399px){.ob-o s{display:none}.ob-n{gap:8px}}
+.oc[data-ir]{cursor:pointer}.ob-o s{text-decoration:none}
+.ab.so .ag{display:flex;width:100%;justify-content:center}.ab.so figure{min-width:0}.ab.so figure+figure{display:none}.ab.so .ag img{width:auto;max-width:min(1280px,100%);max-height:78vh;aspect-ratio:auto;object-fit:contain}
+@media(min-width:701px){.ab.so .ag{padding-inline:64px}}
+.ab.so figcaption{background:var(--cu);color:#14161a}
 .ob-d{display:flex;justify-content:center;gap:7px}.ob-d i{width:8px;height:8px;border-radius:8px;background:#14161a55;transition:width .3s,background .3s}.ob-d i.on{width:24px;background:#14161a}
 .ab .ag{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(1500px,100%)}.ab figure{margin:0;position:relative}
 .ab .ag img{width:100%;max-width:none;max-height:none;aspect-ratio:3/2;object-fit:cover}
 .ab figcaption{position:absolute;left:0;top:0;padding:7px 14px 8px;background:#111214;color:#fff;font:800 20px/1 "Barlow Condensed",sans-serif}.ab figure+figure figcaption{background:var(--cu);color:#14161a}
 @media(max-width:700px){
-.oc{flex-basis:min(78vw,310px);height:408px}.oc.lg{flex-basis:min(84vw,350px)}.ob-o,.ob-n{width:100%}.ob-o button{padding:0 13px;font-size:17px}.ob-n .btn{margin-left:auto;padding-inline:14px;white-space:nowrap;font-size:16px}
+.oc{flex-basis:min(78vw,310px);height:408px}.oc.lg,.oc.et{flex-basis:min(84vw,350px)}.ob-o s{display:none}.ob-o{gap:7px}.ob-o,.ob-n{width:100%}.ob-o button{padding:0 13px;font-size:17px}.ob-n .btn{margin-left:auto;padding-inline:14px;white-space:nowrap;font-size:16px}
 .ob-h{gap:10px}.ob-n button{width:44px;height:44px}.ob-n .btn{padding-inline:12px}
 .ab .ag{grid-template-columns:1fr}.lb.ab .pv,.lb.ab .nx{top:auto;bottom:18px}.ob-h p{font-size:16px}}
 @media(max-width:350px){.ob h2{font-size:29px}.ob-n .btn{font-size:15px;padding-inline:9px}.ob-o button{padding:0 9px;font-size:16px}}
@@ -323,8 +335,8 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
 
 <section class="ob" id="antes-depois" aria-label="Antes e depois das obras">
   <div class="ob-h">
-    <div><h2>Antes e depois das obras</h2><p>Duas igrejas reformadas. Toque para ampliar.</p></div>
-    <div class="ob-o" id="ob-o" role="group" aria-label="Escolha a obra"><button data-i="0" data-w="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Forquilha%20e%20gostaria%20de%20um%20or%C3%A7amento." aria-pressed="true">Forquilha, CE</button><button data-i="1" data-w="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Santa%20Rita%20do%20Pardo%20e%20gostaria%20de%20um%20or%C3%A7amento." aria-pressed="false">Santa Rita do Pardo, MS</button></div>
+    <div><h2 id="ob-h2">Antes e depois das obras</h2><p id="ob-p2">Duas igrejas prontas e uma obra em andamento. Toque para ampliar.</p></div>
+    <div class="ob-o" id="ob-o" role="group" aria-label="Escolha a obra"><button data-i="0" data-w="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Forquilha%20e%20gostaria%20de%20um%20or%C3%A7amento." aria-pressed="true">Forquilha<s>, CE</s></button><button data-i="1" data-w="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Santa%20Rita%20do%20Pardo%20e%20gostaria%20de%20um%20or%C3%A7amento." aria-pressed="false">Santa Rita do Pardo<s>, MS</s></button><button data-i="2" data-w="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20obra%20em%20andamento%20em%20Lins%20e%20gostaria%20de%20um%20or%C3%A7amento." data-h="Reforma em andamento" data-p="Lins, SP: as etapas na ordem da obra. Toque para ampliar." aria-pressed="false">Lins<s>, SP</s></button></div>
     <div class="ob-n"><button id="ob-p" aria-label="Voltar">‹</button><button id="ob-n" aria-label="Avançar">›</button><a class="btn" id="ob-w" href="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Forquilha%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero reformar também</a></div>
   </div>
   <div class="ob-t" id="ob-t">
@@ -347,12 +359,23 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <button class="oc" data-o="1" data-n="sr16" data-t="Banheiro" hidden aria-label="Ampliar: Banheiro, antes e depois"><span class="t">Banheiro<i>8/10</i></span><span class="f a"><img src="img/sr16-antes-p.jpg" alt="" loading="lazy" style="--y:55%"><b>Antes</b></span><span class="f d"><img src="img/sr16-depois-p.jpg" alt="" loading="lazy" style="--y:62%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc vd parado" data-o="1" data-c="[[0.0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [6.43, &quot;Cabine&quot;], [9.0, &quot;Mictórios&quot;], [11.77, &quot;Lavatório&quot;], [14.13, &quot;Vista final&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Banheiro masculino"><span class="t">Banheiro masculino<i>9/10</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/banheiro.jpg" data-src="vid/banheiro-v2.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr19" data-t="Sala interna" hidden aria-label="Ampliar: Sala interna, antes e depois"><span class="t">Sala interna<i>10/10</i></span><span class="f a"><img src="img/sr19-antes-p.jpg" alt="" loading="lazy" style="--y:70%"><b>Antes</b></span><span class="f d"><img src="img/sr19-depois-p.jpg" alt="" loading="lazy" style="--y:45%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
+    <button class="oc capa" data-o="2" data-ir="1" hidden aria-label="Ver as etapas da reforma em Lins, SP"><span class="z">Do telhado<span>ao forro.</span><small>Reforma em andamento em Lins,&nbsp;SP</small></span><span class="f"><img src="img/li10-p.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img class="x" src="img/li01-p.jpg" alt="" loading="lazy" style="object-position:8% 50%"></span><span class="y"><span>Etapa 1</span><span>Etapa 10</span></span></button>
+    <button class="oc et" data-o="2" data-n="li01" data-u="1" data-t="Treliças metálicas no lugar" hidden aria-label="Ampliar: etapa 1, Treliças metálicas no lugar"><span class="no"><i>1</i></span><span class="bx"><span class="t">Treliças metálicas no lugar</span><span class="f"><img src="img/li01-p.jpg" alt="" loading="lazy" style="object-position:30% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li02" data-u="2" data-t="Terças sobre as treliças" hidden aria-label="Ampliar: etapa 2, Terças sobre as treliças"><span class="no"><i>2</i></span><span class="bx"><span class="t">Terças sobre as treliças</span><span class="f"><img src="img/li02-p.jpg" alt="" loading="lazy" style="object-position:45% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li03" data-u="3" data-t="Estrutura do telhado montada" hidden aria-label="Ampliar: etapa 3, Estrutura do telhado montada"><span class="no"><i>3</i></span><span class="bx"><span class="t">Estrutura do telhado montada</span><span class="f"><img src="img/li03-p.jpg" alt="" loading="lazy" style="object-position:70% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li04" data-u="4" data-t="Telhas metálicas colocadas" hidden aria-label="Ampliar: etapa 4, Telhas metálicas colocadas"><span class="no"><i>4</i></span><span class="bx"><span class="t">Telhas metálicas colocadas</span><span class="f"><img src="img/li04-p.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li05" data-u="5" data-t="Cobertura fechada" hidden aria-label="Ampliar: etapa 5, Cobertura fechada"><span class="no"><i>5</i></span><span class="bx"><span class="t">Cobertura fechada</span><span class="f"><img src="img/li05-p.jpg" alt="" loading="lazy" style="object-position:40% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li06" data-u="6" data-t="Tubulação na lateral" hidden aria-label="Ampliar: etapa 6, Tubulação na lateral"><span class="no"><i>6</i></span><span class="bx"><span class="t">Tubulação na lateral</span><span class="f"><img src="img/li06-p.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li07" data-u="7" data-t="Piso protegido para a pintura" hidden aria-label="Ampliar: etapa 7, Piso protegido para a pintura"><span class="no"><i>7</i></span><span class="bx"><span class="t">Piso protegido para a pintura</span><span class="f"><img src="img/li07-p.jpg" alt="" loading="lazy" style="object-position:60% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li08" data-u="8" data-t="Pintura das paredes" hidden aria-label="Ampliar: etapa 8, Pintura das paredes"><span class="no"><i>8</i></span><span class="bx"><span class="t">Pintura das paredes</span><span class="f"><img src="img/li08-p.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span></span></button>
+    <button class="oc et" data-o="2" data-n="li09" data-u="9" data-t="Paredes pintadas" hidden aria-label="Ampliar: etapa 9, Paredes pintadas"><span class="no"><i>9</i></span><span class="bx"><span class="t">Paredes pintadas</span><span class="f"><img src="img/li09-p.jpg" alt="" loading="lazy" style="object-position:35% 50%"></span></span></button>
+    <button class="oc et fim" data-o="2" data-n="li10" data-u="10" data-t="Forro modular em montagem" hidden aria-label="Ampliar: etapa 10, Forro modular em montagem"><span class="no"><i>10</i></span><span class="bx"><span class="t">Forro modular em montagem</span><span class="f"><img src="img/li10-p.jpg" alt="" loading="lazy" style="object-position:50% 45%"></span></span></button>
   </div>
   <div class="ob-d" id="ob-d"></div>
 </section>
 <div class="lb ab" id="ab" role="dialog" aria-modal="true" aria-label="Antes e depois ampliado">
   <button class="x" id="ab-x" aria-label="Fechar">×</button><button class="pv" id="ab-p" aria-label="Anterior">‹</button>
-  <div class="ag"><figure><img id="ab-a" alt=""><figcaption>Antes</figcaption></figure><figure><img id="ab-d" alt=""><figcaption>Depois</figcaption></figure></div>
+  <div class="ag"><figure><img id="ab-a" alt=""><figcaption id="ab-c">Antes</figcaption></figure><figure><img id="ab-d" alt=""><figcaption>Depois</figcaption></figure></div>
   <p id="ab-t"></p><button class="nx" id="ab-n" aria-label="Próxima">›</button>
 </div>
 
@@ -640,9 +663,9 @@ D.forEach((b,i)=>b.onclick=()=>foto(i));foto(0);
 <script>
 {
 /* carrossel da obra */
-const $=s=>document.querySelector(s),T=$('#ob-t'),Q=[...T.children],P=$('#ob-d');let K=Q,F=[];let r=0,pausa=false,rt=0,vis=false;
+const $=s=>document.querySelector(s),T=$('#ob-t'),Q=[...T.children],P=$('#ob-d');let K=Q,F=[];const TT=[$('#ob-h2').textContent,$('#ob-p2').textContent];let r=0,pausa=false,rt=0,vis=false;
 const mostra=o=>{Q.forEach(k=>k.hidden=(k.dataset.o||'0')!=o);K=Q.filter(k=>!k.hidden);F=K.filter(k=>k.dataset.n);P.innerHTML=K.map(()=>'<i></i>').join('');T.scrollLeft=0;};mostra('0');
-$('#ob-o').querySelectorAll('button').forEach(b=>b.onclick=()=>{cancelAnimationFrame(r);T.style.scrollSnapType='';espera();mostra(b.dataset.i);marca();$('#ob-w').href=b.dataset.w;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));});
+$('#ob-o').querySelectorAll('button').forEach(b=>b.onclick=()=>{cancelAnimationFrame(r);T.style.scrollSnapType='';espera();mostra(b.dataset.i);marca();$('#ob-w').href=b.dataset.w;$('#ob-h2').textContent=b.dataset.h||TT[0];$('#ob-p2').textContent=b.dataset.p||TT[1];b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));});
 const lim=()=>T.scrollWidth-T.clientWidth,pos=()=>K.map(k=>k.offsetLeft-K[0].offsetLeft);
 const marca=()=>{const n=lim()>4?Math.round(T.scrollLeft/lim()*(K.length-1)):0;[...P.children].forEach((d,j)=>d.classList.toggle('on',j==n));};
 const vai=x=>{cancelAnimationFrame(r);const a=T.scrollLeft,b=Math.max(0,Math.min(lim(),x)),t0=performance.now();T.style.scrollSnapType='none';
@@ -657,8 +680,9 @@ arrasta(T,()=>{cancelAnimationFrame(r);espera();},x=>{x=Math.max(0,Math.min(lim(
 setInterval(()=>{if(vis&&!pausa&&!document.hidden&&!$('#ab').classList.contains('on')&&!K.some(k=>k.vendo))anda(1);},4200);
 /* ampliar */
 const A=$('#ab');let c=0;
-const abre=i=>{c=(i+F.length)%F.length;const k=F[c].dataset;$('#ab-a').src=`img/${k.n}-antes.jpg`;$('#ab-d').src=`img/${k.n}-depois.jpg`;$('#ab-a').alt=k.t+' antes da obra';$('#ab-d').alt=k.t+' depois da obra';$('#ab-t').textContent=k.t;};
+const abre=i=>{c=(i+F.length)%F.length;const k=F[c].dataset;const so=!!k.u;A.classList.toggle('so',so);$('#ab-c').textContent=so?'Etapa '+k.u:'Antes';$('#ab-a').src=so?`img/${k.n}.jpg`:`img/${k.n}-antes.jpg`;$('#ab-a').alt=k.t+(so?', obra em Lins, SP':' antes da obra');if(!so){$('#ab-d').src=`img/${k.n}-depois.jpg`;$('#ab-d').alt=k.t+' depois da obra';}$('#ab-t').textContent=k.t;};
 const fecha=()=>{A.classList.remove('on');F[c].focus({preventScroll:true});};
+Q.filter(k=>k.dataset.ir).forEach(k=>k.onclick=()=>{espera();anda(1);});
 Q.filter(k=>k.dataset.n).forEach(k=>k.onclick=()=>{abre(F.indexOf(k));A.classList.add('on');$('#ab-x').focus();});
 $('#ab-x').onclick=fecha;$('#ab-p').onclick=()=>abre(c-1);$('#ab-n').onclick=()=>abre(c+1);A.addEventListener('click',e=>{if(e.target==A)fecha();});
 document.addEventListener('keydown',e=>{if(!A.classList.contains('on'))return;if(e.key=='Escape')fecha();if(e.key=='ArrowLeft')abre(c-1);if(e.key=='ArrowRight')abre(c+1);});
@@ -681,7 +705,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>vis=e[e.length-1
 </script>
 <script>
 /* mapa das obras: o país acende a partir de Campo Grande, as linhas correm até cada cidade */
-{const $=s=>document.querySelector(s),C={"cg": [299.1, 403.1], "ribas": [312.2, 402.8], "srp": [326.3, 416.7], "fq": [517.4, 143.1], "lins": [373.3, 422.9], "itaim": [424.1, 452.9]},L={"fq": ["Forquilha, CE", "Reforma de igreja", "0"], "srp": ["Santa Rita do Pardo, MS", "Reforma de igreja", "1"], "ribas": ["Ribas do Rio Pardo, MS", "Galpão pronto, da estrutura ao piso", "49"], "lins": ["Lins, SP", "", ""], "itaim": ["Itaim Paulista", "São Paulo, SP", ""]},box=$('#mp'),svg=$('#mp-s'),U=[...$('#mp-u').children],N=[...$('#mp-a').children],P=[...$('#mp-p').children],R=[...box.querySelectorAll('.ro')],B=[...$('#mp-l').children],via=$('#mp-c');
+{const $=s=>document.querySelector(s),C={"cg": [299.1, 403.1], "ribas": [312.2, 402.8], "srp": [326.3, 416.7], "fq": [517.4, 143.1], "lins": [373.3, 422.9], "itaim": [424.1, 452.9]},L={"fq": ["Forquilha, CE", "Reforma de igreja", "0"], "srp": ["Santa Rita do Pardo, MS", "Reforma de igreja", "1"], "ribas": ["Ribas do Rio Pardo, MS", "Galpão pronto, da estrutura ao piso", "49"], "lins": ["Lins, SP", "Reforma em andamento", "2"], "itaim": ["Itaim Paulista", "São Paulo, SP", ""]},box=$('#mp'),svg=$('#mp-s'),U=[...$('#mp-u').children],N=[...$('#mp-a').children],P=[...$('#mp-p').children],R=[...box.querySelectorAll('.ro')],B=[...$('#mp-l').children],via=$('#mp-c');
 const T=[-6,-6,612,644],Z=[246,350,130,108],ZC=[270,381,84,52],ZS=[262,376,200,104],SP=k=>k=='lins'||k=='itaim',vista=k=>k=='fq'?T:SP(k)?ZS:box.clientWidth<600?ZC:Z;let v=[...T],alvo=T,sel='',raf=0,ini=false,mao=false,vis=false,vez=0,prox=1/0;
 const k0=c=>c.dataset.k=='ribas';const pinta=()=>{const W=box.clientWidth,H=box.clientHeight,s=Math.min(W/v[2],H/v[3]),ox=(W-v[2]*s)/2-v[0]*s,oy=(H-v[3]*s)/2-v[1]*s,u=1/s,perto=s>1.900*Math.min(W/T[2],H/T[3]);
  svg.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));$('#mp-u').style.strokeWidth=1.2*u;N.forEach(p=>p.style.strokeWidth=(p.dataset.k==sel?4:2.500)*u);
