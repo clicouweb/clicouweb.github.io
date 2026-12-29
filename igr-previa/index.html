@@ -63,7 +63,7 @@ h3{font-size:24px;font-weight:600}
 .hf{position:relative;min-height:min(100svh,980px);background:linear-gradient(160deg,#ffd679,#e09a1e 45%,#ffcf6b 60%,#b9760f);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
 .hs{position:absolute;inset:0;overflow:hidden;clip-path:polygon(calc(15% + 12px) 0,100% 0,100% 100%,12px 100%)}
 .hs img,.hs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);visibility:hidden}
-.hs .on{visibility:visible}
+.hs .on,.hs .aw{visibility:visible}.oc img.aw{transform:none!important}.reel .aw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hp{position:absolute;z-index:2;left:54%;top:46%;width:84px;height:84px;margin:-42px;border:0;border-radius:50%;background:var(--cu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314161a'%3E%3Cpath d='M8 5v14l11-7Z'/%3E%3C/svg%3E") center/42px no-repeat;box-shadow:0 8px 26px #0009;cursor:pointer}.hp[hidden]{display:none}
 .oc.vd.parado .p{width:60px;height:60px;background:var(--cu)}.oc.vd.parado .p svg{width:28px;height:28px;fill:#14161a}
 @media(max-width:820px){.hp{left:50%;top:54%;width:72px;height:72px;margin:-36px}}
@@ -315,7 +315,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
   <div class="hf">
     <div class="hs" id="hs">
       <img src="img/capa1.jpg" alt="Pergolado metálico com deck de madeira na área gourmet" style="--o:58% 40%" fetchpriority="high">
-      <video data-src="vid/abertura-v2.mp4" data-poster="vid/abertura-v2.jpg" muted playsinline preload="none" aria-label="Voo da frente da igreja até a cobertura, em Forquilha, CE" style="--o:50% 50%"></video>
+      <video data-w="vid/abertura.webp" data-src="vid/abertura-v2.mp4" data-poster="vid/abertura-v2.jpg" muted playsinline preload="none" aria-label="Voo da frente da igreja até a cobertura, em Forquilha, CE" style="--o:50% 50%"></video>
       <div class="br" id="br"></div>
     </div>
     <button class="hp" id="hp" aria-label="Tocar o vídeo" hidden></button>
@@ -344,7 +344,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <div class="ob-n"><button id="ob-p" aria-label="Voltar">‹</button><button id="ob-n" aria-label="Avançar">›</button><a class="btn" id="ob-w" href="https://wa.me/5567981710667?text=Ol%C3%A1!%20Vi%20no%20site%20a%20reforma%20da%20igreja%20em%20Forquilha%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Quero reformar também</a></div>
   </div>
   <div class="ob-t" id="ob-t">
-    <button class="oc vd parado lg" data-o="0" data-c="[[0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [3.8, &quot;Vista de cima&quot;], [6.4, &quot;Cobertura&quot;]]" aria-label="Tocar ou pausar o vídeo: Fachada e cobertura"><span class="t">Fachada e cobertura<i>1/9</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/cobertura.jpg" data-src="vid/cobertura.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Cobertura termoacústica de poli-isocianurato em Forquilha, CE.</em> I.G.R Construções pelo Brasil. Serviço realizado em 2025/2026.</span></button>
+    <button data-d="17.033" class="oc vd parado lg" data-o="0" data-c="[[0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [3.8, &quot;Vista de cima&quot;], [6.4, &quot;Cobertura&quot;]]" aria-label="Tocar ou pausar o vídeo: Fachada e cobertura"><span class="t">Fachada e cobertura<i>1/9</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/cobertura.jpg" data-w="vid/cobertura.webp" data-src="vid/cobertura.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Cobertura termoacústica de poli-isocianurato em Forquilha, CE.</em> I.G.R Construções pelo Brasil. Serviço realizado em 2025/2026.</span></button>
     <button class="oc capa" data-o="0" data-n="fq01" data-t="Fachada" aria-label="Ampliar: fachada, antes e depois"><span class="z">Renovada do<span>muro ao altar.</span><small>Reforma em Forquilha, CE</small></span><span class="f"><img src="img/fq01-depois-p.jpg" alt="" loading="lazy" style="--y:50%"><img class="x" src="img/fq01-antes-p.jpg" alt="" loading="lazy" style="--y:50%"></span><span class="y"><span>Antes</span><span>Depois</span></span></button>
     <button class="oc" data-o="0" data-n="fq03" data-t="Muro e grades" aria-label="Ampliar: Muro e grades, antes e depois"><span class="t">Muro e grades<i>3/9</i></span><span class="f a"><img src="img/fq03-antes-p.jpg" alt="" loading="lazy" style="--y:50%"><b>Antes</b></span><span class="f d"><img src="img/fq03-depois-p.jpg" alt="" loading="lazy" style="--y:50%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Forquilha, CE</em></span></button>
     <button class="oc" data-o="0" data-n="fq05" data-t="Recuo da frente" aria-label="Ampliar: Recuo da frente, antes e depois"><span class="t">Recuo da frente<i>4/9</i></span><span class="f a"><img src="img/fq05-antes-p.jpg" alt="" loading="lazy" style="--y:50%"><b>Antes</b></span><span class="f d"><img src="img/fq05-depois-p.jpg" alt="" loading="lazy" style="--y:50%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Forquilha, CE</em></span></button>
@@ -361,10 +361,10 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <button class="oc" data-o="1" data-n="sr05" data-t="Corredor externo" hidden aria-label="Ampliar: Corredor externo, antes e depois"><span class="t">Corredor externo<i>6/10</i></span><span class="f a"><img src="img/sr05-antes-p.jpg" alt="" loading="lazy" style="--y:45%"><b>Antes</b></span><span class="f d"><img src="img/sr05-depois-p.jpg" alt="" loading="lazy" style="--y:55%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr11" data-t="Salão principal" hidden aria-label="Ampliar: Salão principal, antes e depois"><span class="t">Salão principal<i>7/10</i></span><span class="f a"><img src="img/sr11-antes-p.jpg" alt="" loading="lazy" style="--y:60%"><b>Antes</b></span><span class="f d"><img src="img/sr11-depois-p.jpg" alt="" loading="lazy" style="--y:60%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr16" data-t="Banheiro" hidden aria-label="Ampliar: Banheiro, antes e depois"><span class="t">Banheiro<i>8/10</i></span><span class="f a"><img src="img/sr16-antes-p.jpg" alt="" loading="lazy" style="--y:55%"><b>Antes</b></span><span class="f d"><img src="img/sr16-depois-p.jpg" alt="" loading="lazy" style="--y:62%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
-    <button class="oc vd parado" data-o="1" data-c="[[0.0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [6.43, &quot;Cabine&quot;], [9.0, &quot;Mictórios&quot;], [11.77, &quot;Lavatório&quot;], [14.13, &quot;Vista final&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Banheiro masculino"><span class="t">Banheiro masculino<i>9/10</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/banheiro.jpg" data-src="vid/banheiro-v2.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
+    <button data-d="16.9" class="oc vd parado" data-o="1" data-c="[[0.0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [6.43, &quot;Cabine&quot;], [9.0, &quot;Mictórios&quot;], [11.77, &quot;Lavatório&quot;], [14.13, &quot;Vista final&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Banheiro masculino"><span class="t">Banheiro masculino<i>9/10</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/banheiro.jpg" data-w="vid/banheiro.webp" data-src="vid/banheiro-v2.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr19" data-t="Sala interna" hidden aria-label="Ampliar: Sala interna, antes e depois"><span class="t">Sala interna<i>10/10</i></span><span class="f a"><img src="img/sr19-antes-p.jpg" alt="" loading="lazy" style="--y:70%"><b>Antes</b></span><span class="f d"><img src="img/sr19-depois-p.jpg" alt="" loading="lazy" style="--y:45%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc capa" data-o="2" data-ir="1" hidden aria-label="Ver as etapas da reforma em Lins, SP"><span class="z">Do telhado<span>às luzes.</span><small>Reforma em andamento em Lins,&nbsp;SP</small></span><span class="f"><img src="vid/lins.jpg" alt="" loading="lazy" style="object-position:58% 50%"><img class="x" src="img/ln01-p.jpg" alt="" loading="lazy" style="object-position:8% 50%"></span><span class="y"><span>Estrutura</span><span>Salão</span></span></button>
-    <button class="oc vd parado lg" data-o="2" data-c="[[0, &quot;Estrutura&quot;], [3.0, &quot;Cobertura&quot;], [4.73, &quot;Forro&quot;], [6.47, &quot;Salão&quot;], [9.13, &quot;Luzes&quot;], [11.3, &quot;Vista geral&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Da estrutura ao salão"><span class="t">Da estrutura ao salão<i>14 s</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/lins.jpg" data-src="vid/lins.mp4"></video><b>Estrutura</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Reforma em andamento em Lins, SP.</em> Estrutura metálica, cobertura, forro mineral e luzes.</span></button>
+    <button data-d="13.7" class="oc vd parado lg" data-o="2" data-c="[[0, &quot;Estrutura&quot;], [3.0, &quot;Cobertura&quot;], [4.73, &quot;Forro&quot;], [6.47, &quot;Salão&quot;], [9.13, &quot;Luzes&quot;], [11.3, &quot;Vista geral&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Da estrutura ao salão"><span class="t">Da estrutura ao salão<i>14 s</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/lins.jpg" data-w="vid/lins.webp" data-src="vid/lins.mp4"></video><b>Estrutura</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Reforma em andamento em Lins, SP.</em> Estrutura metálica, cobertura, forro mineral e luzes.</span></button>
     <div class="oc sr" data-o="2" hidden><span class="t">Serviços da obra</span><ul><li>Estrutura metálica</li><li>Cobertura</li><li>Tubulação</li><li>Elétrica</li><li>Pintura</li><li>Forro mineral</li></ul></div>
     <button class="oc et" data-o="2" data-n="ln01" data-u="1" data-t="Treliças metálicas no lugar" hidden aria-label="Ampliar: etapa 1, Treliças metálicas no lugar"><span class="no"><i>1</i></span><span class="bx"><span class="t">Treliças metálicas no lugar</span><span class="f"><img src="img/ln01-p.jpg" alt="" loading="lazy" style="object-position:30% 50%"></span></span></button>
     <button class="oc et" data-o="2" data-n="ln02" data-u="2" data-t="Terças sobre as treliças" hidden aria-label="Ampliar: etapa 2, Terças sobre as treliças"><span class="no"><i>2</i></span><span class="bx"><span class="t">Terças sobre as treliças</span><span class="f"><img src="img/ln02-p.jpg" alt="" loading="lazy" style="object-position:45% 50%"></span></span></button>
@@ -385,7 +385,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <button class="oc et" data-o="2" data-n="ln17" data-u="17" data-t="Escavação no terreno" hidden aria-label="Ampliar: etapa 17, Escavação no terreno"><span class="no"><i>17</i></span><span class="bx"><span class="t">Escavação no terreno</span><span class="f"><img src="img/ln17-p.jpg" alt="" loading="lazy" style="object-position:88% 50%"></span></span></button>
     <button class="oc et fim" data-o="2" data-n="ln18" data-u="18" data-t="Fachada pintada" hidden aria-label="Ampliar: etapa 18, Fachada pintada"><span class="no"><i>18</i></span><span class="bx"><span class="t">Fachada pintada</span><span class="f"><img src="img/ln18-p.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span></span></button>
     <button class="oc capa" data-o="3" data-ir="1" hidden aria-label="Ver os serviços, as etapas e o resultado da reforma no Itaim Paulista"><span class="z">Telhado, paredes<span>e corredores.</span><small>Reforma parcial concluída no Itaim&nbsp;Paulista, São&nbsp;Paulo</small></span><span class="f"><img src="img/if01-p.jpg" alt="" loading="lazy" style="object-position:50% 60%"><img class="x" src="img/ip06-p.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="y"><span>Antes</span><span>Depois</span></span></button>
-    <button class="oc vd parado lg" data-o="3" data-c="[[0.0, &quot;Telhado antes&quot;], [1.73, &quot;Telhado pintado&quot;], [3.73, &quot;Vista do telhado&quot;], [5.57, &quot;Massa nas paredes&quot;], [6.7, &quot;Corredor em obra&quot;], [8.77, &quot;Corredor pronto&quot;], [10.63, &quot;Corredor interno&quot;], [12.37, &quot;Parede externa&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Da obra ao resultado"><span class="t">Da obra ao resultado<i>14 s</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/itaim.jpg" data-src="vid/itaim.mp4"></video><b>Telhado antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Reforma parcial concluída no Itaim Paulista.</em> Telhado, corredores e paredes, durante a obra e depois.</span></button>
+    <button data-d="14.233" class="oc vd parado lg" data-o="3" data-c="[[0.0, &quot;Telhado antes&quot;], [1.73, &quot;Telhado pintado&quot;], [3.73, &quot;Vista do telhado&quot;], [5.57, &quot;Massa nas paredes&quot;], [6.7, &quot;Corredor em obra&quot;], [8.77, &quot;Corredor pronto&quot;], [10.63, &quot;Corredor interno&quot;], [12.37, &quot;Parede externa&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Da obra ao resultado"><span class="t">Da obra ao resultado<i>14 s</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/itaim.jpg" data-w="vid/itaim.webp" data-src="vid/itaim.mp4"></video><b>Telhado antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="ds"><em>Reforma parcial concluída no Itaim Paulista.</em> Telhado, corredores e paredes, durante a obra e depois.</span></button>
     <div class="oc sr" data-o="3" hidden><span class="t">Serviços da obra</span><ul><li>Substituição de calhas, rufos e pingadeira</li><li>Pintura das telhas termoacústicas com tinta emborrachada: 294 m²</li><li>Sistema hidrossanitário para captar a água da chuva das calhas</li><li>Pintura interna da igreja e do corredor</li><li>Pintura externa do corredor</li><li>Troca de portas</li></ul></div>
     <button class="oc et" data-o="3" data-n="ip01" data-u="1" data-l="Itaim Paulista, São Paulo" data-t="Fechamento do arco da porta" hidden aria-label="Ampliar: etapa 1, Fechamento do arco da porta"><span class="no"><i>1</i></span><span class="bx"><span class="t">Fechamento do arco da porta</span><span class="f"><img src="img/ip01-p.jpg" alt="" loading="lazy" style="object-position:42% 50%"></span></span></button>
     <button class="oc et" data-o="3" data-n="ip02" data-u="2" data-l="Itaim Paulista, São Paulo" data-t="Arco fechado e porta no lugar" hidden aria-label="Ampliar: etapa 2, Arco fechado e porta no lugar"><span class="no"><i>2</i></span><span class="bx"><span class="t">Arco fechado e porta no lugar</span><span class="f"><img src="img/ip02-p.jpg" alt="" loading="lazy" style="object-position:45% 50%"></span></span></button>
@@ -605,14 +605,14 @@ let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:tr
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
 const vids=[['DMTE','Garagem no Jd. Seminário: da estrutura à cobertura'],['DSZ9','O processo: cobertura de alto padrão em poliuretano'],['DHeF','Cobertura de 112 m² – Clínica Veterinária Amor em Patinhas'],['DHe0','Cobertura em balanço de 23 m² com calhas embutidas'],['DGd7','Cobertura tubular com tela de sombreamento'],['DIuh','Cobertura de garagem com estrutura metálica'],['DNBX','Cobertura de 30 m² com forro imitando madeira']];
 const track=$('#track'),dots=$('#dots');
-track.innerHTML=vids.map(([k,t])=>`<figure class="reel"><video src="vid/${/DGd7|DHe0/.test(k)?'vid':'e'}_${k}.mp4" muted loop playsinline preload="none" aria-label="${t}"></video><img class="cp" src="vid/c_${k}${k=='DSZ9'?2:''}.jpg" alt="" loading="lazy" width="540" height="960"><figcaption>${t}</figcaption></figure>`).join('');
+track.innerHTML=vids.map(([k,t])=>`<figure class="reel"><video src="vid/${/DGd7|DHe0/.test(k)?'vid':'e'}_${k}.mp4" data-w="vid/r_${k}.webp" muted loop playsinline preload="none" aria-label="${t}"></video><img class="cp" src="vid/c_${k}${k=='DSZ9'?2:''}.jpg" alt="" loading="lazy" width="540" height="960"><figcaption>${t}</figcaption></figure>`).join('');
 dots.innerHTML=vids.map(()=>'<i></i>').join('');
 {
 const R=[...track.children],V=R.map(f=>f.querySelector('video')),U=R.length,dica=$('#dica');
 let sel=-1,raf=0,mao=false,vis=false,quis=false,mouse=false,prox=0,ft=0,visto=false;
 const lim=()=>track.scrollWidth-track.clientWidth,pos=()=>R.map(f=>f.offsetLeft-R[0].offsetLeft);
-const toca=()=>V.forEach((v,j)=>{if(j==sel&&vis&&!quis)VT.toca(v,()=>j==sel&&vis&&!quis,()=>{});else if(!v.paused)v.pause();});
-V.forEach((v,j)=>{v.onplaying=()=>R[j].classList.remove('parado');v.onpause=()=>R[j].classList.add('parado');R[j].classList.add('parado');});
+const toca=m=>V.forEach((v,j)=>{if(j==sel&&vis&&!quis)VT[m===1?'mao':'toca'](v,()=>j==sel&&vis&&!quis,()=>{});else{if(!v.paused)v.pause();if(v._w||v._k){VT.para(v);R[j].classList.add('parado');}}});
+V.forEach((v,j)=>{v.onplaying=()=>R[j].classList.remove('parado');v.addEventListener('anima',v.onplaying);v.onpause=()=>{if(!v._w)R[j].classList.add('parado');};R[j].classList.add('parado');});
 const marca=i=>{if(i==sel)return;sel=i;quis=false;R.forEach((f,j)=>f.classList.toggle('on',j==i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==i));};
 const espera=ms=>prox=performance.now()+ms;
 const anda=(x,ms,fim)=>{cancelAnimationFrame(raf);mao=false;const a=track.scrollLeft,b=Math.max(0,Math.min(lim(),x)),t0=performance.now();track.style.scrollSnapType='none';
@@ -620,14 +620,14 @@ const anda=(x,ms,fim)=>{cancelAnimationFrame(raf);mao=false;const a=track.scroll
 const vai=i=>{i=(i+U)%U;marca(i);toca();espera(8000);anda(pos()[i],560);};
 /* qual vídeo está em destaque depois que a pessoa desliza */
 const perto=x=>{if(lim()>4&&x>=lim()-6)return U-1;const p=pos();return p.reduce((m,a,j)=>Math.abs(a-x)<Math.abs(p[m]-x)?j:m,0);};
-track.addEventListener('scroll',()=>{if(!mao)return;marca(perto(track.scrollLeft));clearTimeout(ft);ft=setTimeout(toca,140);},{passive:true});
+track.addEventListener('scroll',()=>{if(!mao)return;marca(perto(track.scrollLeft));clearTimeout(ft);ft=setTimeout(()=>toca(),140);},{passive:true});
 const pega=()=>{cancelAnimationFrame(raf);track.style.scrollSnapType='';mao=true;visto=true;dica.classList.remove('on');espera(12000);};
 track.addEventListener('touchstart',pega,{passive:true});track.addEventListener('touchmove',()=>espera(12000),{passive:true});
 track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)pega();},{passive:true});
 arrasta(track,pega,x=>vai(perto(Math.max(0,Math.min(lim(),x)))));
 $('#rv-p').onclick=()=>{pega();vai(sel-1);espera(12000);};$('#rv-n').onclick=()=>{pega();vai(sel+1);espera(12000);};
 track.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();pega();vai(sel+s);espera(12000);}});
-R.forEach((f,i)=>f.onclick=()=>{if(i==sel){quis=!V[i].paused;toca();}else{pega();vai(i);}espera(12000);});
+R.forEach((f,i)=>f.onclick=()=>{if(i==sel){quis=!V[i].paused||!!V[i]._w;toca(1);}else{pega();vai(i);}espera(12000);});
 track.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')mouse=true;});track.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')mouse=false;});
 /* primeira vez na tela: os vídeos dão um passo para o lado e voltam, com o aviso */
 const mostra=()=>{if(visto||lim()<=4)return;visto=true;dica.querySelector('b').textContent=matchMedia('(pointer:coarse)').matches?'Deslize para o lado':'Arraste para o lado';dica.classList.add('on');espera(9000);
@@ -652,38 +652,55 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script>
-/* há celular que só toca vídeo depois de um toque (economia de bateria ou de dados): mostra o botão e tenta de novo no primeiro toque */
-const VT=(()=>{const P=new Map();
- const toca=(v,quer,trava)=>{v.muted=v.defaultMuted=true;const q=v.play();if(q)q.then(()=>{P.delete(v);trava(false);}).catch(e=>{if(e.name=='AbortError')return;P.set(v,[quer,trava]);trava(true);});};
- const outra=e=>{if(e.target.closest&&e.target.closest('.reel,.oc.vd,#hp,#hl'))return;[...P].forEach(([v,[q,t]])=>{if(q())toca(v,q,t);});};
+/* há celular que recusa tocar vídeo sozinho, mesmo sem som (iPhone com pouca energia): nesse caso entra uma versão animada em imagem; se nem ela abrir, aparece o botão de tocar */
+const VT=(()=>{const P=new Map(),G={};
+ const pega=u=>G[u]||(G[u]=fetch(u).then(r=>r.ok?r.blob():Promise.reject()).catch(e=>{delete G[u];throw e;}));
+ const para=v=>{clearInterval(v._r);clearTimeout(v._g);v._k=0;if(v._w){v._w.remove();URL.revokeObjectURL(v._w.src);v._w=null;}};
+ const anima=(v,quer,trava)=>{if(v._w||v._k)return;const s=v._k={},p0=v.currentTime;pega(v.dataset.w).then(b=>{if(v._k!=s)return;const m=new Image();m.className='aw';m.alt='';m.src=URL.createObjectURL(b);return m.decode().catch(()=>{if(!m.complete||!m.naturalWidth)throw 0;}).then(()=>{
+   if(v._k!=s||!quer()||v.currentTime>p0+.05){URL.revokeObjectURL(m.src);if(v._k==s)v._k=0;return;}
+   v._k=0;v._w=m;if(!v.paused)v.pause();m.style.zIndex=v.style.zIndex;v.after(m);P.delete(v);const t0=performance.now();v._r=setInterval(()=>{if(!quer()){para(v);trava(false);if(v.onpause)v.onpause();}else v.dispatchEvent(new CustomEvent('anda',{detail:(performance.now()-t0)/1000}));},200);
+   v.dispatchEvent(new CustomEvent('anima'));trava(false);});}).catch(()=>{if(v._k!=s)return;v._k=0;P.set(v,[quer,trava]);trava(true);});};
+ const falha=(v,quer,trava)=>{if(!quer())return;if(v.dataset.w)anima(v,quer,trava);else{P.set(v,[quer,trava]);trava(true);}};
+ const toca=(v,quer,trava)=>{if(v._w&&!v._m)return;v.muted=v.defaultMuted=true;v.autoplay=true;const a=v.currentTime,q=v.play();let n=0;
+  /* aceitou tocar mas não saiu do lugar: espera a rede um pouco e troca pela imagem */
+  clearTimeout(v._g);const ve=()=>{if(v._w||v._k||!quer()||v.currentTime!=a)return;if(v.paused&&n>0)return;if(v.readyState>2||++n>5)falha(v,quer,trava);else v._g=setTimeout(ve,1000);};v._g=setTimeout(ve,1200);
+  if(q)q.then(()=>{P.delete(v);para(v);trava(false);}).catch(e=>{if(e.name!='AbortError'){clearTimeout(v._g);falha(v,quer,trava);}});};
+ /* toque direto no quadro: aí o celular deixa, então vale o vídeo de verdade */
+ const mao=(v,quer,trava)=>{v._m=1;toca(v,quer,trava);v._m=0;};
+ const outra=e=>{if(e.target.closest&&e.target.closest('.reel,.oc.vd,#hs,#hp,#hl'))return;[...P].forEach(([v,[q,t]])=>{if(q())toca(v,q,t);});};
  ['click','touchend','keydown'].forEach(n=>document.addEventListener(n,outra,{capture:true,passive:true}));
- return {toca,espera:(v,q,t)=>P.set(v,[q,t])};})();
+ /* descobre cedo se o celular recusa vídeo, para já ir buscando a imagem da abertura */
+ const sonda=u=>{const p=document.createElement('video');p.muted=p.defaultMuted=true;p.playsInline=true;p.src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMzbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAAZAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAl10cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAAZAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAGQAAAAAAABAAAAAAHVbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAEABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABgG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAUBzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMAUDxImSABAAVoy4DksgAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAANIAAADSAAAABhzdHRzAAAAAAAAAAEAAAAEAAAEAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAEAAAAAQAAACRzdHN6AAAAAAAAAAAAAAAEAAAADgAAAAkAAAAKAAAACQAAABRzdGNvAAAAAAAAAAEAAANjAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDEAAAAIZnJlZQAAADJtZGF0AAAACmWIhA/yYoAAiS4AAAAFQZo4H+oAAAAGQZpUB3qAAAAABUGaYDfU";const q=p.play();if(q)q.then(()=>p.pause()).catch(e=>{if(e.name=='NotAllowedError')pega(u).catch(()=>{});});};
+ return {toca,para,mao,sonda};})();
 </script>
 <script>
 {
 /* abertura: a foto entra atrás de uma barra dourada, com movimento lento, e reveza com o vídeo */
 const S=document.querySelector('#hs'),F=[...S.querySelectorAll('img,video')],V=F[1],K=document.querySelector('#hp'),leve=navigator.connection&&navigator.connection.saveData,Z=document.querySelector('#br'),D=[...document.querySelectorAll('#hl button')],N=document.querySelector('#hn'),T=['Pergolado com deck','Cobertura termoacústica, Forquilha, CE'];
-let c=-1,z=0,t=0,ocup=false,cp=0,limpo=false,perto=true,trav=false;const E='cubic-bezier(.65,0,.2,1)',daqui=(f,ms)=>{clearTimeout(t);t=setTimeout(f,ms);};
+let c=-1,z=0,t=0,ocup=false,cp=0,limpo=false,perto=true,trav=false;const E='cubic-bezier(.65,0,.2,1)',FOTO=3000,daqui=(f,ms)=>{clearTimeout(t);t=setTimeout(f,ms);};
 const capa=()=>cp||(cp=new Promise((ok,no)=>{const m=new Image();m.onload=()=>{V.poster=m.src;ok();};m.onerror=()=>{cp=0;no();};m.src=V.dataset.poster;}));
 const prepara=()=>{if(V.dataset.src){V.muted=V.defaultMuted=true;V.src=V.dataset.src;V.preload='auto';delete V.dataset.src;}};
-const trava=x=>{trav=x;K.hidden=!(x&&c==1&&limpo);if(x&&c==1&&limpo)daqui(prox,15000);};
-const toca=()=>{prepara();if(V.error)V.load();VT.toca(V,()=>true,trava);};
-/* enquanto a barra passa (ou com a foto na frente) o vídeo espera no primeiro quadro; depois toca inteiro */
-V.addEventListener('playing',()=>{if(!limpo||c!=1){V.pause();V.currentTime=0;}else{K.hidden=true;daqui(prox,25000);}});
-V.addEventListener('ended',()=>{if(c==1)daqui(prox,900);});V.addEventListener('error',()=>{if(c==1)daqui(prox,6000);});
-K.onclick=()=>{limpo=true;daqui(prox,25000);toca();};
-/* o vídeo só começa a baixar depois que a página abriu */
-addEventListener('load',()=>setTimeout(()=>{capa().catch(()=>{});if(!leve){prepara();if(V.paused&&c!=1)VT.espera(V,()=>true,trava);}},1500));
-const volta=()=>{if(c!=1||!limpo||V.ended)return;if(document.hidden||!perto)V.pause();else if(!leve&&!trav)toca();};
+const quer=()=>c==1&&limpo,trava=x=>{trav=x;K.hidden=!(x&&quer());if(x&&quer())daqui(prox,15000);};
+const toca=()=>{if(!V.paused||V._w)return;prepara();if(V.error)V.load();VT.toca(V,quer,trava);};
+/* o vídeo espera parado no primeiro quadro enquanto a barra passa e só recebe a ordem de tocar quando já está inteiro na frente */
+V.addEventListener('playing',()=>{K.hidden=true;daqui(prox,25000);});
+V.addEventListener('anima',()=>{K.hidden=true;daqui(prox,10000);});
+V.addEventListener('ended',()=>{if(c==1)daqui(prox,900);});V.addEventListener('error',()=>{if(c==1&&!V._w)daqui(prox,12000);});
+const mao=()=>{if(!quer()||!V.paused)return;daqui(prox,25000);prepara();VT.mao(V,quer,trava);};
+K.onclick=mao;S.onclick=()=>{if(V._w||trav)mao();};
+/* a foto abre primeiro; logo depois já busca o voo */
+const adianta=()=>{capa().catch(()=>{});if(!leve){VT.sonda(V.dataset.w);prepara();}};
+if(document.readyState=='complete')adianta();else addEventListener('load',adianta);
+const volta=()=>{if(!quer()||V.ended)return;if(document.hidden||!perto)V.pause();else if(!leve&&!trav)toca();};
 document.addEventListener('visibilitychange',volta);if('IntersectionObserver' in window)new IntersectionObserver(e=>{perto=e[e.length-1].isIntersecting;volta();}).observe(S);
 async function foto(i){if(i==c||ocup)return;ocup=true;clearTimeout(t);const n=F[i],v=F[c],f=n==V;K.hidden=true;
- try{await(f?capa():n.decode());}catch(_){if(f||!n.naturalWidth){ocup=false;daqui(()=>foto(c?0:1),9000);return;}}
- limpo=false;c=i;n.style.zIndex=++z;Z.style.zIndex=z+1;n.classList.add('on');Z.style.visibility='visible';
- if(f){if(V.readyState)V.currentTime=0;if(!leve)toca();}else n.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:11000,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
- Z.animate([{clipPath:'polygon(0 0,12% 0,-8% 100%,-20% 100%)'},{clipPath:'polygon(125% 0,137% 0,117% 100%,105% 100%)'}],{duration:1300,easing:E});
- const a=n.animate([{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,125% 0,105% 100%,-20% 100%)'}],{duration:1300,easing:E});
+ try{await(f?capa():n.decode());}catch(_){if(f||!n.naturalWidth){ocup=false;daqui(()=>foto(c?0:1),6000);return;}}
+ limpo=false;trav=false;c=i;n.style.zIndex=++z;Z.style.zIndex=z+1;n.classList.add('on');Z.style.visibility='visible';
+ if(f){if(V.readyState)V.currentTime=0;}else n.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:FOTO+4000,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
+ Z.animate([{clipPath:'polygon(0 0,12% 0,-8% 100%,-20% 100%)'},{clipPath:'polygon(125% 0,137% 0,117% 100%,105% 100%)'}],{duration:1100,easing:E});
+ const a=n.animate([{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,125% 0,105% 100%,-20% 100%)'}],{duration:1100,easing:E});
  D.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));N.textContent=T[i];
- a.onfinish=()=>{Z.style.visibility='hidden';if(v)v.classList.remove('on');if(v==V)V.pause();ocup=false;limpo=true;if(!f)daqui(prox,9000);else if(leve||trav)trava(true);else{daqui(prox,25000);toca();}};}
+ a.onfinish=()=>{Z.style.visibility='hidden';if(v)v.classList.remove('on');if(v==V){V.pause();VT.para(V);}ocup=false;limpo=true;if(!f)daqui(prox,FOTO);else if(leve)trava(true);else{daqui(prox,25000);toca();}};}
 const prox=()=>{if(document.hidden||scrollY>innerHeight){daqui(prox,3000);return;}foto(c?0:1);};
 D.forEach((b,i)=>b.onclick=()=>foto(i));foto(0);
 [...document.querySelector('#hx').children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],{duration:800,delay:180+i*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
@@ -722,13 +739,15 @@ Q.filter(k=>k.classList.contains('vd')).forEach(V=>{const m=V.querySelector('vid
 /* se o celular não deixar tocar sozinho, o quadro fica um tempo parado com o botão, sem passar adiante */
 const segura=()=>{V.vendo=true;clearTimeout(sg);sg=setTimeout(()=>{if(m.paused)V.vendo=false;},9000);};
 const toca=()=>{if(!m.src)m.src=m.dataset.src;VT.toca(m,()=>naTela&&!quis&&!leve,x=>{if(x)segura();});};
-m.ontimeupdate=()=>{let i=C.length-1;while(i&&m.currentTime+.3<C[i][0])i--;b.textContent=C[i][1];};
+const nome=s=>{let i=C.length-1;while(i&&s+.3<C[i][0])i--;if(b.textContent!=C[i][1])b.textContent=C[i][1];};m.ontimeupdate=()=>nome(m.currentTime);
+/* versão animada em imagem: mesma contagem dos nomes, e o carrossel espera uma volta */
+const dur=+V.dataset.d||15;m.addEventListener('anima',()=>{V.vendo=true;V.classList.remove('parado');});m.addEventListener('anda',e=>{const s=e.detail%dur;nome(s);if(e.detail>dur-1)V.vendo=false;});
 m.addEventListener('timeupdate',()=>{if(m.duration-m.currentTime<.7)V.vendo=false;});
 /* se o vídeo não abrir direto do servidor, baixa inteiro e toca */
 m.onerror=()=>{if(!m.src||m.src.startsWith('blob:'))return;V.vendo=false;fetch(m.dataset.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{m.src=URL.createObjectURL(b);if(!quis)toca();}).catch(()=>{});};
-m.onplay=()=>{V.vendo=true;V.classList.remove('parado');};m.onpause=()=>V.classList.add('parado');
-V.onclick=()=>{V.vendo=false;if(m.paused){quis=false;toca();}else{quis=true;m.pause();}};
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{naTela=e[e.length-1].isIntersecting;if(naTela&&leve&&m.paused)segura();if(naTela){if(!quis&&!leve){V.vendo=true;toca();}}else{V.vendo=false;if(!m.paused)m.pause();}},{threshold:.5}).observe(V);});
+m.onplay=()=>{V.vendo=true;V.classList.remove('parado');};m.onpause=()=>{if(!m._w)V.classList.add('parado');};
+V.onclick=()=>{V.vendo=false;if(m._w){quis=true;VT.para(m);m.onpause();}else if(m.paused){quis=false;if(!m.src)m.src=m.dataset.src;VT.mao(m,()=>naTela&&!quis,x=>{if(x)segura();});}else{quis=true;m.pause();}};
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{naTela=e[e.length-1].isIntersecting;if(naTela&&leve&&m.paused)segura();if(naTela){if(!quis&&!leve){V.vendo=true;toca();}}else{V.vendo=false;if(!m.paused)m.pause();if(m._w){VT.para(m);m.onpause();}}},{threshold:.5}).observe(V);});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting,{threshold:.5}).observe(T);
 }
 </script>
