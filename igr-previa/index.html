@@ -64,6 +64,9 @@ h3{font-size:24px;font-weight:600}
 .hs{position:absolute;inset:0;overflow:hidden;clip-path:polygon(calc(15% + 12px) 0,100% 0,100% 100%,12px 100%)}
 .hs img,.hs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--o,50% 50%);visibility:hidden}
 .hs .on{visibility:visible}
+.hp{position:absolute;z-index:2;left:54%;top:46%;width:84px;height:84px;margin:-42px;border:0;border-radius:50%;background:var(--cu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2314161a'%3E%3Cpath d='M8 5v14l11-7Z'/%3E%3C/svg%3E") center/42px no-repeat;box-shadow:0 8px 26px #0009;cursor:pointer}.hp[hidden]{display:none}
+.oc.vd.parado .p{width:60px;height:60px;background:var(--cu)}.oc.vd.parado .p svg{width:28px;height:28px;fill:#14161a}
+@media(max-width:820px){.hp{left:50%;top:54%;width:72px;height:72px;margin:-36px}}
 .hs .br{position:absolute;inset:0;visibility:hidden;background:linear-gradient(180deg,#ffe3a1,#f0ab2c 50%,#ffd36f)}
 .hl{position:absolute;right:0;bottom:26px;display:flex;align-items:center;background:#111214e6;color:#fff;font:600 19px/1.1 "Barlow Condensed",sans-serif;padding:4px 92px 4px 18px}
 .hl button{width:40px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -295,9 +298,10 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
   <div class="hf">
     <div class="hs" id="hs">
       <img src="img/capa1.jpg" alt="Pergolado metálico com deck de madeira na área gourmet" style="--o:58% 40%" fetchpriority="high">
-      <video data-src="vid/abertura.mp4" data-poster="vid/abertura.jpg" muted playsinline preload="none" aria-label="Voo sobre a cobertura da igreja em Forquilha, CE" style="--o:50% 50%"></video>
+      <video data-src="vid/abertura-v2.mp4" data-poster="vid/abertura-v2.jpg" muted playsinline preload="none" aria-label="Voo da frente da igreja até a cobertura, em Forquilha, CE" style="--o:50% 50%"></video>
       <div class="br" id="br"></div>
     </div>
+    <button class="hp" id="hp" aria-label="Tocar o vídeo" hidden></button>
     <div class="hl" id="hl"><button aria-label="Ver foto 1" aria-pressed="true"></button><button aria-label="Ver o vídeo da cobertura" aria-pressed="false"></button><span id="hn">Pergolado com deck</span></div>
   </div>
     <div class="facts">
@@ -340,7 +344,7 @@ footer nav{display:flex;gap:18px}footer a{text-decoration:none}footer a:hover{co
     <button class="oc" data-o="1" data-n="sr05" data-t="Corredor externo" hidden aria-label="Ampliar: Corredor externo, antes e depois"><span class="t">Corredor externo<i>6/10</i></span><span class="f a"><img src="img/sr05-antes-p.jpg" alt="" loading="lazy" style="--y:45%"><b>Antes</b></span><span class="f d"><img src="img/sr05-depois-p.jpg" alt="" loading="lazy" style="--y:55%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr11" data-t="Salão principal" hidden aria-label="Ampliar: Salão principal, antes e depois"><span class="t">Salão principal<i>7/10</i></span><span class="f a"><img src="img/sr11-antes-p.jpg" alt="" loading="lazy" style="--y:60%"><b>Antes</b></span><span class="f d"><img src="img/sr11-depois-p.jpg" alt="" loading="lazy" style="--y:60%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr16" data-t="Banheiro" hidden aria-label="Ampliar: Banheiro, antes e depois"><span class="t">Banheiro<i>8/10</i></span><span class="f a"><img src="img/sr16-antes-p.jpg" alt="" loading="lazy" style="--y:55%"><b>Antes</b></span><span class="f d"><img src="img/sr16-depois-p.jpg" alt="" loading="lazy" style="--y:62%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
-    <button class="oc vd parado" data-o="1" data-c="[[0.0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [6.43, &quot;Cabine&quot;], [9.0, &quot;Mictórios&quot;], [11.77, &quot;Lavatório&quot;], [14.13, &quot;Vista final&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Banheiro masculino"><span class="t">Banheiro masculino<i>9/10</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/banheiro.jpg" data-src="vid/banheiro.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
+    <button class="oc vd parado" data-o="1" data-c="[[0.0, &quot;Antes&quot;], [1.8, &quot;Depois&quot;], [6.43, &quot;Cabine&quot;], [9.0, &quot;Mictórios&quot;], [11.77, &quot;Lavatório&quot;], [14.13, &quot;Vista final&quot;]]" hidden aria-label="Tocar ou pausar o vídeo: Banheiro masculino"><span class="t">Banheiro masculino<i>9/10</i></span><span class="f"><video muted loop playsinline preload="none" poster="vid/banheiro.jpg" data-src="vid/banheiro-v2.mp4"></video><b>Antes</b><span class="p"><svg class="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
     <button class="oc" data-o="1" data-n="sr19" data-t="Sala interna" hidden aria-label="Ampliar: Sala interna, antes e depois"><span class="t">Sala interna<i>10/10</i></span><span class="f a"><img src="img/sr19-antes-p.jpg" alt="" loading="lazy" style="--y:70%"><b>Antes</b></span><span class="f d"><img src="img/sr19-depois-p.jpg" alt="" loading="lazy" style="--y:45%"><b>Depois</b></span><span class="r"><em>I.G.R Construções</em><em>Santa Rita do Pardo, MS</em></span></button>
   </div>
   <div class="ob-d" id="ob-d"></div>
@@ -554,7 +558,7 @@ dots.innerHTML=vids.map(()=>'<i></i>').join('');
 const R=[...track.children],V=R.map(f=>f.querySelector('video')),U=R.length,dica=$('#dica');
 let sel=-1,raf=0,mao=false,vis=false,quis=false,mouse=false,prox=0,ft=0,visto=false;
 const lim=()=>track.scrollWidth-track.clientWidth,pos=()=>R.map(f=>f.offsetLeft-R[0].offsetLeft);
-const toca=()=>V.forEach((v,j)=>{if(j==sel&&vis&&!quis){v.muted=true;const p=v.play();if(p)p.catch(()=>{});}else if(!v.paused)v.pause();});
+const toca=()=>V.forEach((v,j)=>{if(j==sel&&vis&&!quis)VT.toca(v,()=>j==sel&&vis&&!quis,()=>{});else if(!v.paused)v.pause();});
 V.forEach((v,j)=>{v.onplaying=()=>R[j].classList.remove('parado');v.onpause=()=>R[j].classList.add('parado');R[j].classList.add('parado');});
 const marca=i=>{if(i==sel)return;sel=i;quis=false;R.forEach((f,j)=>f.classList.toggle('on',j==i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j==i));};
 const espera=ms=>prox=performance.now()+ms;
@@ -595,24 +599,39 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
 }
 </script>
 <script>
+/* há celular que só toca vídeo depois de um toque (economia de bateria ou de dados): mostra o botão e tenta de novo no primeiro toque */
+const VT=(()=>{const P=new Map();
+ const toca=(v,quer,trava)=>{v.muted=v.defaultMuted=true;const q=v.play();if(q)q.then(()=>{P.delete(v);trava(false);}).catch(e=>{if(e.name=='AbortError')return;P.set(v,[quer,trava]);trava(true);});};
+ const outra=e=>{if(e.target.closest&&e.target.closest('.reel,.oc.vd,#hp,#hl'))return;[...P].forEach(([v,[q,t]])=>{if(q())toca(v,q,t);});};
+ ['click','touchend','keydown'].forEach(n=>document.addEventListener(n,outra,{capture:true,passive:true}));
+ return {toca,espera:(v,q,t)=>P.set(v,[q,t])};})();
+</script>
+<script>
 {
-/* abertura: a foto entra atrás de uma barra dourada, com movimento lento, e reveza com a segunda */
-const S=document.querySelector('#hs'),F=[...S.querySelectorAll('img,video')],V=F[1],leve=navigator.connection&&navigator.connection.saveData,Z=document.querySelector('#br'),D=[...document.querySelectorAll('#hl button')],N=document.querySelector('#hn'),T=['Pergolado com deck','Cobertura termoacústica, Forquilha, CE'];
-let c=-1,z=0,t=0,ocup=false,cp=0;
-const capa=()=>cp||(cp=new Promise((ok,no)=>{const m=new Image();m.onload=()=>{V.poster=m.src;ok();};m.onerror=()=>{cp=0;no();};m.src=V.dataset.poster;})),prepara=()=>{if(V.dataset.src){V.muted=true;V.src=V.dataset.src;V.preload='auto';delete V.dataset.src;}};
+/* abertura: a foto entra atrás de uma barra dourada, com movimento lento, e reveza com o vídeo */
+const S=document.querySelector('#hs'),F=[...S.querySelectorAll('img,video')],V=F[1],K=document.querySelector('#hp'),leve=navigator.connection&&navigator.connection.saveData,Z=document.querySelector('#br'),D=[...document.querySelectorAll('#hl button')],N=document.querySelector('#hn'),T=['Pergolado com deck','Cobertura termoacústica, Forquilha, CE'];
+let c=-1,z=0,t=0,ocup=false,cp=0,limpo=false,perto=true,trav=false;const E='cubic-bezier(.65,0,.2,1)',daqui=(f,ms)=>{clearTimeout(t);t=setTimeout(f,ms);};
+const capa=()=>cp||(cp=new Promise((ok,no)=>{const m=new Image();m.onload=()=>{V.poster=m.src;ok();};m.onerror=()=>{cp=0;no();};m.src=V.dataset.poster;}));
+const prepara=()=>{if(V.dataset.src){V.muted=V.defaultMuted=true;V.src=V.dataset.src;V.preload='auto';delete V.dataset.src;}};
+const trava=x=>{trav=x;K.hidden=!(x&&c==1&&limpo);if(x&&c==1&&limpo)daqui(prox,15000);};
+const toca=()=>{prepara();if(V.error)V.load();VT.toca(V,()=>true,trava);};
+/* enquanto a barra passa (ou com a foto na frente) o vídeo espera no primeiro quadro; depois toca inteiro */
+V.addEventListener('playing',()=>{if(!limpo||c!=1){V.pause();V.currentTime=0;}else{K.hidden=true;daqui(prox,25000);}});
+V.addEventListener('ended',()=>{if(c==1)daqui(prox,900);});V.addEventListener('error',()=>{if(c==1)daqui(prox,6000);});
+K.onclick=()=>{limpo=true;daqui(prox,25000);toca();};
 /* o vídeo só começa a baixar depois que a página abriu */
-addEventListener('load',()=>setTimeout(()=>{capa().catch(()=>{});if(!leve)prepara();},2500));
-document.addEventListener('visibilitychange',()=>{if(c==1&&!leve){if(document.hidden)V.pause();else if(!V.ended)V.play().catch(()=>{});}});
-const E='cubic-bezier(.65,0,.2,1)';
-async function foto(i){if(i==c||ocup)return;ocup=true;clearTimeout(t);const n=F[i],v=F[c];const f=n==V;
- try{if(f){await capa();if(!leve){prepara();V.currentTime=0;await Promise.race([V.play(),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});}}else await n.decode();}catch(_){if(f||!n.naturalWidth){ocup=false;t=setTimeout(()=>foto(c?0:1),9000);return;}}
- n.style.zIndex=++z;Z.style.zIndex=z+1;n.classList.add('on');Z.style.visibility='visible';
- if(!f)n.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:11000,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
+addEventListener('load',()=>setTimeout(()=>{capa().catch(()=>{});if(!leve){prepara();if(V.paused&&c!=1)VT.espera(V,()=>true,trava);}},1500));
+const volta=()=>{if(c!=1||!limpo||V.ended)return;if(document.hidden||!perto)V.pause();else if(!leve&&!trav)toca();};
+document.addEventListener('visibilitychange',volta);if('IntersectionObserver' in window)new IntersectionObserver(e=>{perto=e[e.length-1].isIntersecting;volta();}).observe(S);
+async function foto(i){if(i==c||ocup)return;ocup=true;clearTimeout(t);const n=F[i],v=F[c],f=n==V;K.hidden=true;
+ try{await(f?capa():n.decode());}catch(_){if(f||!n.naturalWidth){ocup=false;daqui(()=>foto(c?0:1),9000);return;}}
+ limpo=false;c=i;n.style.zIndex=++z;Z.style.zIndex=z+1;n.classList.add('on');Z.style.visibility='visible';
+ if(f){if(V.readyState)V.currentTime=0;if(!leve)toca();}else n.animate([{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:11000,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
  Z.animate([{clipPath:'polygon(0 0,12% 0,-8% 100%,-20% 100%)'},{clipPath:'polygon(125% 0,137% 0,117% 100%,105% 100%)'}],{duration:1300,easing:E});
  const a=n.animate([{clipPath:'polygon(0 0,0 0,-20% 100%,-20% 100%)'},{clipPath:'polygon(0 0,125% 0,105% 100%,-20% 100%)'}],{duration:1300,easing:E});
- c=i;D.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));N.textContent=T[i];
- a.onfinish=()=>{Z.style.visibility='hidden';if(v)v.classList.remove('on');if(v==V)V.pause();ocup=false;t=setTimeout(prox,f?(V.paused&&!V.ended?6000:Math.max(1500,(V.duration-V.currentTime)*1000+900)):9000);};}
-const prox=()=>{if(document.hidden||scrollY>innerHeight){t=setTimeout(prox,3000);return;}foto(c?0:1);};
+ D.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));N.textContent=T[i];
+ a.onfinish=()=>{Z.style.visibility='hidden';if(v)v.classList.remove('on');if(v==V)V.pause();ocup=false;limpo=true;if(!f)daqui(prox,9000);else if(leve||trav)trava(true);else{daqui(prox,25000);toca();}};}
+const prox=()=>{if(document.hidden||scrollY>innerHeight){daqui(prox,3000);return;}foto(c?0:1);};
 D.forEach((b,i)=>b.onclick=()=>foto(i));foto(0);
 [...document.querySelector('#hx').children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],{duration:800,delay:180+i*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
 }
@@ -645,15 +664,17 @@ document.addEventListener('keydown',e=>{if(!A.classList.contains('on'))return;if
 let tx=0;A.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});A.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)abre(c+(d<0?1:-1));});
 /* vídeos: só baixam e tocam quando o quadro aparece */
 const leve=navigator.connection&&navigator.connection.saveData;
-Q.filter(k=>k.classList.contains('vd')).forEach(V=>{const m=V.querySelector('video'),b=V.querySelector('b'),C=JSON.parse(V.dataset.c);let quis=false;
-const toca=()=>{if(!m.src)m.src=m.dataset.src;m.muted=true;const q=m.play();if(q)q.catch(()=>V.vendo=false);};
+Q.filter(k=>k.classList.contains('vd')).forEach(V=>{const m=V.querySelector('video'),b=V.querySelector('b'),C=JSON.parse(V.dataset.c);let quis=false,naTela=false,sg=0;
+/* se o celular não deixar tocar sozinho, o quadro fica um tempo parado com o botão, sem passar adiante */
+const segura=()=>{V.vendo=true;clearTimeout(sg);sg=setTimeout(()=>{if(m.paused)V.vendo=false;},9000);};
+const toca=()=>{if(!m.src)m.src=m.dataset.src;VT.toca(m,()=>naTela&&!quis&&!leve,x=>{if(x)segura();});};
 m.ontimeupdate=()=>{let i=C.length-1;while(i&&m.currentTime+.3<C[i][0])i--;b.textContent=C[i][1];};
 m.addEventListener('timeupdate',()=>{if(m.duration-m.currentTime<.7)V.vendo=false;});
 /* se o vídeo não abrir direto do servidor, baixa inteiro e toca */
 m.onerror=()=>{if(!m.src||m.src.startsWith('blob:'))return;V.vendo=false;fetch(m.dataset.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{m.src=URL.createObjectURL(b);if(!quis)toca();}).catch(()=>{});};
-m.onplay=()=>V.classList.remove('parado');m.onpause=()=>V.classList.add('parado');
+m.onplay=()=>{V.vendo=true;V.classList.remove('parado');};m.onpause=()=>V.classList.add('parado');
 V.onclick=()=>{V.vendo=false;if(m.paused){quis=false;toca();}else{quis=true;m.pause();}};
-if('IntersectionObserver' in window)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){if(!quis&&!leve){V.vendo=true;toca();}}else{V.vendo=false;if(!m.paused)m.pause();}},{threshold:.5}).observe(V);});
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{naTela=e[e.length-1].isIntersecting;if(naTela&&leve&&m.paused)segura();if(naTela){if(!quis&&!leve){V.vendo=true;toca();}}else{V.vendo=false;if(!m.paused)m.pause();}},{threshold:.5}).observe(V);});
 if('IntersectionObserver' in window)new IntersectionObserver(e=>vis=e[e.length-1].isIntersecting,{threshold:.5}).observe(T);
 }
 </script>
