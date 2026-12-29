@@ -113,7 +113,7 @@ textarea{resize:vertical;min-height:120px}
 .lead .acts{display:flex;gap:7px;flex-wrap:wrap}
 .stage-sel{font-size:.78rem;padding:6px 8px;border-radius:8px;width:auto}
 /* funnel */
-.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
 .col h4{font-size:.85rem;margin-bottom:10px;display:flex;justify-content:space-between;color:var(--text)}
 .col h4 span{background:#16203b;border-radius:999px;padding:1px 9px;font-size:.75rem;color:var(--mut)}
@@ -579,14 +579,14 @@ function cardHTML(l){
       <a class="btn btn-gh btn-sm" href="${leadMapUrl(l)}" target="_blank" title="Ver no Google Maps">📍 Ver</a>
       ${(l.social||l.instagram)?'':'<a class="btn btn-gh btn-sm" href="'+findInstaUrl(l)+'" target="_blank" title="Procurar o Instagram no Google">🔎 Achar Insta</a>'}
       <select class="stage-sel" onchange="setStage('${l.id}',this.value)">
-        ${['mapa','avaliacoes','site','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
+        ${['mapa','avaliacoes','site','enviado','pronto'].map(s=>`<option value="${s}" ${l.stage===s?'selected':''}>${stageName(s)}</option>`).join('')}
       </select>
       <button class="btn btn-gh btn-sm" onclick="delLead('${l.id}')">🗑</button>
     </div></div>`;
 }
 function esc(s){return (s==null?'':String(s)).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}
 function site(u){return /^https?:/.test(u)?u:'https://'+u}
-function stageName(s){return {mapa:'Mapa',avaliacoes:'Avaliações',site:'Site/Social',pronto:'Pronto'}[s]}
+function stageName(s){return {mapa:'Mapa',avaliacoes:'Avaliações',site:'Site/Social',enviado:'Enviado ao cliente',pronto:'Pronto'}[s]}
 
 function drawMap(data){
   const pts=data.filter(l=>l.lat&&l.lon);
@@ -602,7 +602,7 @@ function drawMap(data){
 
 /* ---------- FUNIL ---------- */
 function renderFunnel(){
-  const stages=['mapa','avaliacoes','site','pronto'];const f=document.getElementById('funnel');
+  const stages=['mapa','avaliacoes','site','enviado','pronto'];const f=document.getElementById('funnel');
   f.innerHTML=stages.map(s=>{const items=leads.filter(l=>l.stage===s);
     return `<div class="col" data-stage="${s}" ondragover="event.preventDefault()" ondrop="dropCard(event,'${s}')">
       <h4>${stageName(s)} <span>${items.length}</span></h4>
@@ -885,7 +885,7 @@ async function publishDemo(id){
     const s=slug(l.name);const path='demos/'+s+'/index.html';
     await ghPublish(path,demoHTML(l),token);
     const url='https://clicouweb.github.io/demos/'+s+'/';
-    l.demoUrl=url;save();
+    l.demoUrl=url;if(l.stage!=='pronto')l.stage='enviado';save();renderFunnel();
     stt.innerHTML=`✅ <b>Publicado!</b> O link fica no ar em ~1 min:<div class="wa-prev" style="background:#eef6ff;border-color:#bfdbfe"><a href="${url}" target="_blank" style="font-weight:700">${url}</a></div>
       <div class="row"><button class="btn btn-gh btn-sm" onclick="copyText('${url}')">📋 Copiar link</button>
       <button class="btn btn-wa btn-sm" onclick="closeModal();waMsg('${id}')">💬 Mandar no WhatsApp (com o link)</button></div>`;
